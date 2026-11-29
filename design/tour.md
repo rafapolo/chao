@@ -1,6 +1,6 @@
 # Tour: o roteiro
 
-O tour é um passeio de cerca de 3 minutos pelo Chão, com quadro de cinema. Um ponteiro desenhado
+O tour é um passeio de no máximo 2 minutos (120 s) pelo Chão, com quadro de cinema. Um ponteiro desenhado
 clica nos controles de verdade (fonte, legenda, busca, linha do tempo), então o tour também
 ensina a usar a página.
 
@@ -10,7 +10,7 @@ ensina a usar a página.
   - o chip **▶ tour**, embaixo à direita, ao lado de `sobre`;
   - `?tour=1`, que mostra um convite (**Começar o tour**) sobre o mapa. O clique começa o tour e
     libera o som, que o navegador não toca sem um gesto. Clicar fora ou Esc deixa só o mapa;
-  - `&t=<segundos>` (por exemplo `?tour=1&t=90`), que começa perto desse ponto. As cenas
+  - `&t=<segundos>` (por exemplo `?tour=1&t=60`), que começa perto desse ponto. As cenas
     anteriores rodam instantâneas e em silêncio, para deixar o estado certo.
 
   Depois de aberto, `tour` e `t` saem do endereço: recarregar abre o mapa, não o filme.
@@ -59,19 +59,16 @@ Para mudar algo, edite este arquivo e peça a mudança no código.
 
 | # | tempo | câmera | o que acontece | kicker · frase |
 |---|---|---|---|---|
-| 0 | 0–14 s | Brasil inteiro, aproximando devagar | Lavoura principal em 2024; a legenda aparece | **Chão · 1974–2024** · *O que se planta e se cria em cada um dos {5.570} municípios do Brasil, ano a ano.* Aos 7 s: **lavoura principal · 2024** · *Cada município na cor da família de lavouras que ocupa mais área.* |
-| 1 | 14–28 s | voa para o Sul (RS, PR, SC) | o ponteiro clica **Soma**, digita "soja" na busca da legenda e clica **Soja**; o ano vai a 1974 | **soja · 1974 (área colhida)** · *{54}% da soja do país estava no Rio Grande do Sul, e {26}% no Paraná.* |
-| 2 | 28–45 s | desliza do Sul até o Centro-Oeste | a linha do tempo aparece, o ponteiro clica ▶, de 1974 a 2024 em 13 s | **linha do tempo** · *▶ toca os anos. Olhe a soja subir para o Cerrado.* Aos 10,5 s: **soja · 1974–2024** · *De {5,1} para {46,2} milhões de hectares. O centro da área andou {920} km para o norte.* |
-| 3 | 45–58 s | voa até Sorriso | o ponteiro clica a busca de município e digita "Sorriso"; a ficha abre | **Sorriso (MT) · 2024** · *{600} mil hectares de soja: a maior área do país.* |
-| 4 | 58–72 s | Sorriso e vizinhos | a ficha fecha; o ponteiro clica a fonte **Satélite**; de 1985 a 2024 em 7 s | **satélite · MapBiomas · 1985–2024** · *Do alto, a vegetação nativa de Sorriso foi de {692} para {238} mil hectares.* |
-| 5 | 72–86 s | voa ao Matopiba (oeste da BA ao sul do MA) | volta a **Declarado**; de 1990 a 2024 em 6 s | **Matopiba · 1990–2024** · *Maranhão, Tocantins, Piauí e Bahia: de {0,4} para {5,8} milhões de hectares de soja.* |
-| 6 | 86–102 s | Brasil inteiro, depois desliza para o Norte | busca "bovino" na legenda e clica **Bovino**; de 1974 a 2024 em 8 s | **rebanho bovino · 1974–2024** · *De {92} para {238} milhões de cabeças. O Norte tinha {4,6}% do gado; hoje tem {27}%.* |
-| 7 | 102–118 s | voa a São Félix do Xingu (PA) | aos 7 s o ponteiro clica a aba **Terra** e a fonte **Desmatamento** (km² no ano, 2002) | **São Félix do Xingu (PA) · 2024** · *O maior rebanho do país: {2,5} milhões de cabeças.* Aos 7 s: **desmatamento · PRODES · 2002–2025** · *E o município que mais desmatou desde 2002: {12,9} mil km².* |
-| 8 | 118–132 s | recua para a Amazônia e o Cerrado | de 2002 a 2025 em 8 s | **PRODES · todos os biomas** · *{73} mil km² desmatados em 2002, {20} mil em 2012, nova alta em 2022 e {15,6} mil em 2025, o menor da série.* |
-| 9 | 132–146 s | o arco do desmatamento | aba **Clima**, fonte **Fogo**, ano 2024 | **fogo · INPE · 2024** · *{278} mil focos de calor, o maior número desde 2010. São Félix do Xingu de novo em primeiro: {7.356}.* |
-| 10 | 146–160 s | voa ao Rio Grande do Sul | **Declarado**, soja, medida **Produção**; 2021, depois 2022 | **Rio Grande do Sul · 2021 → 2022** · *A seca levou {54}% da colheita de soja: de {20,4} para {9,4} milhões de toneladas.* |
-| 11 | 160–172 s | Brasil inteiro | busca "arroz" na legenda e clica **Arroz**, medida Área; de 1980 a 2024 em 6 s | **arroz · 1980–2024** · *A área de arroz caiu de {6,2} para {1,6} milhões de hectares, e a colheita não caiu: cada hectare rende {4,2} vezes mais.* |
-| 12 | 172–182 s | Brasil inteiro, afastando devagar | volta à **Principal** em 2024 | **Chão** · *Cinquenta anos de campo, município a município. Agora é com você: escolha uma cultura, um ano, um lugar.* |
+| 0 | 0–12 s | Brasil inteiro, aproximando devagar | Lavoura principal em 2024; a legenda aparece | **Chão · 1974–2024** · *O que se planta e se cria em cada um dos {5.570} municípios do Brasil, ano a ano.* Aos 5,6 s: **lavoura principal · 2024** · *Cada município na cor da família de lavouras que ocupa mais área.* |
+| 1 | 12–24 s | voa para o Sul (RS, PR, SC) | o ponteiro clica **Soma**, digita "soja" na busca da legenda e clica **Soja**; o ano vai a 1974 | **soja · 1974 (área colhida)** · *{54}% da soja do país estava no Rio Grande do Sul, e {26}% no Paraná.* |
+| 2 | 24–38 s | desliza do Sul até o Centro-Oeste | a linha do tempo aparece, o ponteiro clica ▶, de 1974 a 2024 em 10,5 s | **linha do tempo** · *▶ toca os anos. Olhe a soja subir para o Cerrado.* Aos 7,8 s: **soja · 1974–2024** · *De {5,1} para {46,2} milhões de hectares. O centro da área andou {920} km para o norte.* |
+| 3 | 38–48 s | voa até Sorriso | o ponteiro clica a busca de município e digita "Sorriso"; a ficha abre | **Sorriso (MT) · 2024** · *{600} mil hectares de soja: a maior área do país.* |
+| 4 | 48–60 s | Sorriso e vizinhos | a ficha fecha; o ponteiro clica a fonte **Satélite**; de 1985 a 2024 em 7 s | **satélite · MapBiomas · 1985–2024** · *Do alto, a vegetação nativa de Sorriso foi de {692} para {238} mil hectares.* |
+| 5 | 60–73 s | Brasil inteiro, depois desliza para o Norte | busca "bovino" na legenda e clica **Bovino**; volta a **Declarado** sem ponteiro; de 1974 a 2024 em 6,5 s | **rebanho bovino · 1974–2024** · *De {92} para {238} milhões de cabeças. O Norte tinha {4,6}% do gado; hoje tem {27}%.* |
+| 6 | 73–87 s | voa a São Félix do Xingu (PA) | aos 5 s o ponteiro clica a aba **Terra** e a fonte **Desmatamento** (km² no ano, 2002) | **São Félix do Xingu (PA) · 2024** · *O maior rebanho do país: {2,5} milhões de cabeças.* Aos 5 s: **desmatamento · PRODES · 2002–2025** · *E o município que mais desmatou desde 2002: {12,9} mil km².* |
+| 7 | 87–99 s | recua para a Amazônia e o Cerrado | de 2002 a 2025 em 8,5 s | **PRODES · todos os biomas** · *{73} mil km² desmatados em 2002, {20} mil em 2012, nova alta em 2022 e {15,6} mil em 2025, o menor da série.* |
+| 8 | 99–109 s | o arco do desmatamento | aba **Clima**, fonte **Fogo**, ano 2024 | **fogo · INPE · 2024** · *{278} mil focos de calor, o maior número desde 2010. São Félix do Xingu de novo em primeiro: {7.356}.* |
+| 9 | 109–119 s | Brasil inteiro, afastando devagar | volta à **Principal** em 2024 | **Chão** · *Cinquenta anos de campo, município a município. Agora é com você: escolha uma cultura, um ano, um lugar.* |
 
 ## Som
 
@@ -88,15 +85,15 @@ O botão **♪**, ao lado de **✕ esc**, liga e desliga o som. A escolha fica e
 
 | cena | nota |
 |---|---|
-| 0, 12 | ré |
+| 0, 9 | ré |
 | 1, 2 | fá |
-| 3, 4, 5 | lá |
-| 6, 7 | sol |
-| 8, 9 | dó (abaixo) |
-| 10, 11 | mi |
+| 3, 4 | lá |
+| 5, 6 | sol |
+| 7, 8 | dó (abaixo) |
 
 ## Fora do tour
 
+- Matopiba, seca de 2022 no RS e arroz: saíram no corte para 2 minutos; a conferência segue em [achados.md](achados.md).
 - Crédito e imóvel do CAR: os cortes de privacidade pedem nota.
 - Cana: cresce, mas no mesmo lugar.
 - Lista Suja e Censo: fortes, mas de um ano só.

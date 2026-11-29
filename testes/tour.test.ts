@@ -13,17 +13,20 @@ for (const motor of ESCOLHIDOS) {
     afterAll(async () => { await nav?.close(); });
 
     test("?tour=1 abre o convite, sai do endereço e não baixa nada antes do clique", async () => {
-      const x = await abre(nav, "?tour=1&t=170");
+      const x = await abre(nav, "?tour=1&t=112");
       const p = x.p;
       expect(await p.isVisible("#tour-convite")).toBe(true);
       expect(p.url()).not.toContain("tour");
       // sem parâmetros sobrando, a página abre na lavoura principal, como sempre
       expect(await roda<boolean>(p, "return T.est.disputa")).toBe(true);
       expect(await roda<boolean>(p, "return !!T.SOB.terra || !!T.SOB.fogo")).toBe(false);
-      // &t=170: as cenas anteriores passam na hora, e o fim chega em poucos segundos
+      // &t=112: as cenas anteriores passam na hora, e o fim chega em poucos segundos
       await p.click("#tour-convite button");
-      await p.waitForFunction(() => (window as any).tour.cena() === 12 && document.getElementById("tour-frase")!.textContent!.includes("Agora é com você"), null, { timeout: 60_000 });
-      expect(await p.evaluate(() => getComputedStyle(document.querySelector(".painel")!).opacity)).toBe("0");
+      await p.waitForFunction(() => (window as any).tour.cena() === 9 && document.getElementById("tour-frase")!.textContent!.includes("Agora é com você"), null, { timeout: 60_000 });
+      // o salto deixa o painel da cena do fogo ainda sumindo: espera a transição
+      await p.waitForFunction(() => getComputedStyle(document.querySelector(".painel")!).opacity === "0", null, { timeout: 3000 });
+      // o filme inteiro, com a saída, cabe em 2 minutos
+      expect(await p.evaluate(() => (window as any).tour.total())).toBeLessThanOrEqual(119_300);
       await p.waitForFunction(() => !(window as any).tour.ativo(), null, { timeout: 60_000 });
       expect(await roda<string>(p, "return T.est.modo + T.est.disputa + T.est.ano")).toBe("pamtrue2024");
       expect(p.url()).not.toContain("tour");
@@ -42,10 +45,11 @@ for (const motor of ESCOLHIDOS) {
         await p.waitForFunction(() => !(window as any).tour.ativo());
       };
       // as referências estão em design/achados.md (parquets do pipeline)
-      await confere(36, /De 5,1 para 46,2 milhões de hectares/);
-      await confere(48, /^600 mil hectares de soja: a maior área do país/);
-      await confere(118, /nova alta em 2022 \(28 mil\) e 15,6 mil em 2025, o menor da série/);
-      await confere(146, /A seca levou 5\d% da colheita/);
+      await confere(31, /De 5,1 para 46,2 milhões de hectares/);
+      await confere(38, /^600 mil hectares de soja: a maior área do país/);
+      await confere(87, /nova alta em 2022 \(28 mil\) e 15,6 mil em 2025, o menor da série/);
+      await confere(60, /De 9\d para 238 milhões de cabeças/);
+      await confere(99, /278 mil focos de calor, o maior número desde 2010/);
       expect(x.erros).toEqual([]);
       await fecha(x);
     }, LENTO);

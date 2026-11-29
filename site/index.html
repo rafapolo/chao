@@ -456,7 +456,7 @@
 </aside>
 
 <div class="rodape">
-  <button class="chip" id="abre-tour" aria-label="Tour de 3 minutos">tour</button>
+  <button class="chip" id="abre-tour" aria-label="Tour de 2 minutos">tour</button>
   <button class="chip" id="abre-tempo" aria-pressed="true" aria-controls="tempo" aria-label="Mostrar ou esconder a linha do tempo"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 12.5h11M3 12V8M5.5 12V5M8 12V7M10.5 12V3"/></svg><span id="chip-ano">2024</span></button>
   <button class="chip" id="abre-sobre" aria-haspopup="dialog">sobre</button>
 </div>
@@ -511,7 +511,7 @@
     <button id="tour-parar" aria-label="Parar o tour">✕ esc</button>
   </div>
 </div>
-<div id="tour-convite" hidden><button><b>Começar o tour</b><small>3 minutos, com som</small></button></div>
+<div id="tour-convite" hidden><button><b>Começar o tour</b><small>2 minutos, com som</small></button></div>
 <noscript><div id="sem-js">Este mapa precisa de JavaScript para abrir os dados. Ligue o JavaScript no navegador e recarregue a página.</div></noscript>
 
 <script id="b-malha" type="text/plain" data-src="dados/malha.55dbd97fd0ec.bin"></script>
@@ -3234,7 +3234,7 @@
   $('carregando').remove();
   pede();
   /* ---------- tour ----------
-     Um passeio de ~3 min com quadro de cinema, em que um ponteiro clica nos controles de
+     Um passeio de no máximo 2 min com quadro de cinema, em que um ponteiro clica nos controles de
      verdade. Roteiro em design/tour.md; a conferência de cada número em design/achados.md.
      As cenas ficam em cenas(). Os números são contados aqui, dos blocos carregados. */
   const tour = (() => {
@@ -3370,6 +3370,13 @@
       if (aba.getAttribute('aria-selected') !== 'true') await clica(aba);
       await clica(modosEl.querySelector(`button[data-modo="${id}"]`));
     }
+    // a mesma troca sem o ponteiro, sem gastar tempo de filme; a legenda da cena anterior sai junto com o mapa dela
+    function modoJa(id) {
+      $('tour-leg').classList.remove('on');
+      const md = MODOS.find(x => x.id === id), aba = modosEl.querySelector(`.grupo-modos[data-sec="${md.sec}"]`);
+      if (aba.getAttribute('aria-selected') !== 'true') aba.click();
+      modosEl.querySelector(`button[data-modo="${id}"]`).click();
+    }
     // a lavoura ou criação pela busca da legenda; a escolha troca a seleção inteira
     async function item(i, busca) {
       mostra('legenda');
@@ -3379,12 +3386,6 @@
       est.itens = [i];
       b.value = '';
       aoMudarSelecao();
-    }
-    async function medida(v) {
-      mostra('painel');
-      await clica($('metrica'), false);
-      $('metrica').value = v;
-      $('metrica').dispatchEvent(new Event('change'));
     }
     const icone = on => $('icone-tocar').setAttribute('d', on ? 'M3 2h3.5v12H3zM9.5 2H13v12H9.5z' : 'M3 1.5v13l11-6.5z');
     // a linha do tempo corre pelo relógio do tour (para no ano pedido, nunca no LSPA)
@@ -3430,17 +3431,17 @@
       const AMZ = caixa(m => MALHA.A.amazonia[m] === 1);
       return [
         // 0 · abertura: a lavoura principal de 2024, o Brasil inteiro
-        { dur: 14000, run: async () => {
+        { dur: 12200, run: async () => {
           voa(alvo(BR), 2500);
           await legenda('Chão · 1974–2024', `O que se planta e se cria em cada um dos ${fmt(NM)} municípios do Brasil, ano a ano.`);
           await em(2600);
-          deriva(1.08, 11000);
-          await em(7000);
+          deriva(1.08, 9400);
+          await em(5600);
           mostra('legenda');
           await legenda('lavoura principal · 2024', 'Cada município na cor da família de lavouras que ocupa mais área.');
         } },
         // 1 · a soja em 1974: era do Sul
-        { dur: 14000, run: async () => {
+        { dur: 11500, run: async () => {
           mostra('legenda');
           voa(alvo(caixaUF('RS', 'SC', 'PR')), 3000);
           await clica($('alterna-disputa').querySelector('[data-d="0"]'));
@@ -3451,20 +3452,20 @@
           semPonteiro();
         } },
         // 2 · cinquenta anos de linha do tempo: a soja sobe para o Cerrado
-        { dur: 17000, run: async () => {
+        { dur: 14500, run: async () => {
           mostra('tempo');
           await legenda('linha do tempo', '▶ toca os anos. Olhe a soja subir para o Cerrado.');
           await clica($('tocar'), false);
           semPonteiro();
-          desliza(caixaUF('RS', 'MT', 'GO', 'MS', 'BA', 'TO'), 13000);
-          anos(1974, 2024, 13000).catch(e => { if (!(e instanceof Parado)) console.error('tour:', e); });   // corre junto com a frase
-          await em(10500);
+          desliza(caixaUF('RS', 'MT', 'GO', 'MS', 'BA', 'TO'), 10500);
+          anos(1974, 2024, 10500).catch(e => { if (!(e instanceof Parado)) console.error('tour:', e); });   // corre junto com a frase
+          await em(7800);
           const v0 = porMun(SOJA, 1974), v1 = porMun(SOJA, 2024);
           const lat = v => soma(v.map((x, m) => x * M.mun.slat[m])) / soma(v);
           await legenda('soja · 1974–2024', `De ${mi(soma(v0))} para ${mi(soma(v1))} milhões de hectares. O centro da área andou ${fmt(Math.round((lat(v1) - lat(v0)) * 111.2 / 10) * 10)} km para o norte.`);
         } },
         // 3 · Sorriso, pela busca de município: a ficha abre
-        { dur: 13000, run: async () => {
+        { dur: 10000, run: async () => {
           mostra('painel');
           await digita($('busca-mun'), 'Sorriso');
           const antes = { ...vista };
@@ -3479,7 +3480,7 @@
             : `${mil(v[SORRISO])} mil hectares de soja. A maior área do país é ${nomeMun(top)}.`);
         } },
         // 4 · do satélite: a vegetação nativa de Sorriso
-        { dur: 14000, run: async () => {
+        { dur: 11500, run: async () => {
           seleciona(-1);
           await modo('sat');
           mostra('tempo');
@@ -3490,37 +3491,27 @@
           deriva(0.75, 9000);
           await anos(1985, 2024, 7500);
         } },
-        // 5 · o Matopiba
-        { dur: 14000, run: async () => {
-          await modo('pam');
-          mostra('tempo');
-          semPonteiro();
-          const UFS_MTP = ['MA', 'TO', 'PI', 'BA'], noMtp = m => UFS_MTP.includes(M.mun.uf[m]);
-          voa(alvo(caixaUF(...UFS_MTP)), 3000);
-          await legenda('Matopiba · 1990–2024', `Maranhão, Tocantins, Piauí e Bahia: de ${mi(soma(porMun(SOJA, 1990), noMtp))} para ${mi(soma(porMun(SOJA, 2024), noMtp))} milhões de hectares de soja.`);
-          await em(3500);
-          await anos(1990, 2024, 6500);
-        } },
-        // 6 · o gado vai para o Norte
-        { dur: 16000, run: async () => {
+        // 5 · o gado vai para o Norte
+        { dur: 13500, run: async () => {
+          modoJa('pam');
           voa(alvo(BR), 3000);
           await item(BOI, 'bovino');
           semPonteiro();
           mostra('tempo');
           const v0 = porMun(BOI, 1974, 'q'), v1 = porMun(BOI, 2024, 'q');
           await legenda('rebanho bovino · 1974–2024', `De ${fmt(soma(v0) / 1e6)} para ${fmt(soma(v1) / 1e6)} milhões de cabeças. O Norte tinha ${fmt(soma(v0, NORTE) / soma(v0) * 100, 1)}% do gado; hoje tem ${pct(soma(v1, NORTE), soma(v1))}%.`);
-          await anos(1974, 2024, 8000);
+          await anos(1974, 2024, 6500);
           desliza(caixaUF('PA', 'RO', 'AC', 'TO', 'MT', 'AM'), 3500, 1.0);
         } },
-        // 7 · São Félix do Xingu: o maior rebanho, o maior desmatamento
-        { dur: 16000, run: async () => {
+        // 6 · São Félix do Xingu: o maior rebanho, o maior desmatamento
+        { dur: 14000, run: async () => {
           mostra();
           voa(alvo(caixaMun(SFX, 2.2)), 3000);
           const b = porMun(BOI, 2024, 'q'), top = maior(b);
           await legenda('São Félix do Xingu (PA) · 2024', top === SFX
             ? `O maior rebanho do país: ${mi(b[SFX])} milhões de cabeças.`
             : `${mi(b[SFX])} milhões de cabeças. O maior rebanho é o de ${nomeMun(top)}.`);
-          await em(7000);
+          await em(5200);
           await modo('desm');
           semPonteiro();
           const d = new Float64Array(NM);
@@ -3531,63 +3522,39 @@
             ? `E o município que mais desmatou desde 2002: ${mil(d[SFX], 1)} mil km².`
             : `${mil(d[SFX], 1)} mil km² desmatados desde 2002. Quem mais desmatou foi ${nomeMun(td)}.`);
         } },
-        // 8 · o desmatamento do país, de 2002 a 2025
-        { dur: 14000, run: async () => {
+        // 7 · o desmatamento do país, de 2002 a 2025
+        { dur: 11500, run: async () => {
           mostra('tempo');
           voa(alvo(AMZ, 1.0), 3000);
           const t = {};
           for (let a = 2002; a <= 2025; a++) t[a] = soma(prodes(a));
           const menor = Object.keys(t).every(a => t[a] >= t[2025]);
           await legenda('PRODES · todos os biomas', `${mil(t[2002])} mil km² desmatados em 2002, ${mil(t[2012])} mil em 2012, nova alta em 2022 (${mil(t[2022])} mil) e ${mil(t[2025], 1)} mil em 2025${menor ? ', o menor da série' : ''}.`);
-          await anos(2002, 2025, 9000);
+          await anos(2002, 2025, 8500);
         } },
-        // 9 · 2024, o ano do fogo
-        { dur: 14000, run: async () => {
+        // 8 · 2024, o ano do fogo
+        { dur: 10300, run: async () => {
           await modo('fogo');
           semPonteiro();
           mostra();
           defineAno(2024);
-          deriva(1.12, 12000);
+          deriva(1.12, 7500);
           const f = {};
           for (let a = 2010; a <= 2024; a++) f[a] = focos(a);
           const t = a => soma(f[a]), top = maior(f[2024]);
           const desde = Object.keys(f).filter(a => a < 2024 && t(a) > t(2024)).map(Number);
           await legenda('fogo · INPE · 2024', `${mil(t(2024))} mil focos de calor${desde.length && Math.max(...desde) === 2010 ? ', o maior número desde 2010' : ''}. ${top === SFX ? 'São Félix do Xingu de novo em primeiro' : `Em primeiro, ${nomeMun(top)}`}: ${fmt(f[2024][top])}.`);
         } },
-        // 10 · a seca de 2022 no Rio Grande do Sul
-        { dur: 14000, run: async () => {
-          await modo('pam');
-          voa(alvo(caixaUF('RS')), 3000);
-          await item(SOJA, 'soja');
-          await medida('q');
-          semPonteiro();
-          mostra('tempo');
-          defineAno(2021);
-          const RS = m => M.mun.uf[m] === 'RS', q0 = soma(porMun(SOJA, 2021, 'q'), RS), q1 = soma(porMun(SOJA, 2022, 'q'), RS);
-          await legenda('Rio Grande do Sul · 2021 → 2022', `A seca levou ${pct(q0 - q1, q0)}% da colheita de soja: de ${mi(q0)} para ${mi(q1)} milhões de toneladas.`);
-          await em(8000);
-          defineAno(2022); som.ano();
-        } },
-        // 11 · menos arroz, e a colheita não caiu
-        { dur: 12000, run: async () => {
-          voa(alvo(BR), 2500);
-          await item(ARROZ, 'arroz');
-          await medida('pct');
-          semPonteiro();
-          mostra('tempo');
-          const a0 = soma(porMun(ARROZ, 1980)), a1 = soma(porMun(ARROZ, 2024)), q0 = soma(porMun(ARROZ, 1980, 'q')), q1 = soma(porMun(ARROZ, 2024, 'q'));
-          await legenda('arroz · 1980–2024', `A área de arroz caiu de ${mi(a0)} para ${mi(a1)} milhões de hectares, e a colheita não caiu: cada hectare rende ${fmt(q1 / a1 / (q0 / a0), 1)} vezes mais.`);
-          await anos(1980, 2024, 5500);
-        } },
-        // 12 · fecho: de volta à lavoura principal
+        // 9 · fecho: de volta à lavoura principal
         { dur: 10000, run: async () => {
+          modoJa('pam');
           mostra('legenda');
-          await clica($('alterna-disputa').querySelector('[data-d="1"]'));
-          semPonteiro();
+          voa(alvo(BR), 2500);
+          $('alterna-disputa').querySelector('[data-d="1"]').click();
           defineAno(2024);
-          await voa(alvo(BR), 2500);
           await legenda('Chão', 'Cinquenta anos de campo, município a município. Agora é com você: escolha uma cultura, um ano, um lugar.');
-          deriva(0.94, 6500);
+          await em(2600);
+          deriva(0.94, 7000);
         } },
       ];
     }
@@ -3597,7 +3564,7 @@
       let ctx = null, mestre = null, filtro = null, bordao = [], acorde = [], acG = null, ligado = true, soando = false;
       try { ligado = localStorage.getItem('chao-som') !== '0'; } catch { /* sem armazenamento */ }
       const RE = 73.42;   // ré grave
-      const NOTA = [0, 3, 3, 7, 7, 7, 5, 5, -2, -2, 4, 4, 0];   // semitons acima de ré, por cena
+      const NOTA = [0, 3, 3, 7, 7, 5, 5, -2, -2, 0];   // semitons acima de ré, por cena
       const hz = s => RE * Math.pow(2, s / 12);
       const alvoGanho = () => ligado && soando && tourAtivo ? 0.5 : 0;
       const rampa = (p, v, s) => { const t = ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + s); };
@@ -3790,7 +3757,7 @@
       conv.onclick = e => { fecha(); if (e.target.closest('button')) iniciar(PEDE_TOUR.t); };
       conv.querySelector('button').focus();
     }
-    return { iniciar, parar, ativo: () => tourAtivo, cena: () => cenaAtual, filme: () => filme() };
+    return { iniciar, parar, ativo: () => tourAtivo, cena: () => cenaAtual, filme: () => filme(), total: () => TOTAL };
   })();
   window.tour = tour;
 

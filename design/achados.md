@@ -29,10 +29,12 @@ Ranqueados por força da história e confiança no número.
 
 ## Fora do tour
 
+- **Matopiba (4), seca no RS (9) e arroz (10).** Saíram em 2026-11-29, quando o tour passou de 3 para
+  2 minutos: são histórias à parte do arco soja, gado, desmatamento e fogo.
 - **Cana.** Foi de 2,1 para 10,1 M ha, mas fica no mesmo SP de sempre: a história é menos
   geográfica.
 - **Café.** Sem quantidade antes de 2001.
 - **Proagro.** Quase vazio antes de 2016, e as safras de crédito pedem explicação demais para
-  3 minutos.
+  2 minutos.
 - **Crédito e imóvel do CAR.** São fortes, mas os cortes de privacidade e a amostra das glebas
   pedem nota de rodapé.
