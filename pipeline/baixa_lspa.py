@@ -11,10 +11,10 @@ Lê br_ibge_lspa.sidra, tabela 1618, no último levantamento do espelho. Medido 
     mês: para atualizar, rode este script de novo (depois de o rodado raspar o mês) e remonte.
   - Produtos em safras (milho 1ª e 2ª, feijão 1ª a 3ª, amendoim, batata-inglesa) e o café em
     arábica e canephora somam no item da PAM, que não separa.
-  - Gergelim e canola não têm item na PAM e ficam de fora (DE_PARA com None). Produto novo no
+  - Gergelim e canola entraram na PAM em 2025 (antes ficavam de fora, com None no DE_PARA). Produto novo no
     LSPA sem linha no DE_PARA quebra a montagem de propósito.
-Conferência: soja do MT na Safra 2025 = 12,79 M ha; e, item a item, a Safra 2025 contra a PAM 2024
-(a PAM 2025 ainda não está no espelho).
+Conferência: soja do MT na Safra 2025 = 12,79 M ha; e, item a item, a Safra 2025 contra a PAM 2025
+(no espelho desde 2026-12: as duas pesquisas medem o mesmo ano).
 """
 import polars as pl
 
@@ -25,8 +25,8 @@ if __name__ != "__main__":   # importar rodaria as extrações no beelink
 
 DE_PARA = {
     "Algodão herbáceo": "T|Algodão herbáceo (em caroço)", "Amendoim": "T|Amendoim (em casca)", "Arroz": "T|Arroz (em casca)",
-    "Aveia": "T|Aveia (em grão)", "Canola": None, "Centeio": "T|Centeio (em grão)", "Cevada": "T|Cevada (em grão)",
-    "Feijão": "T|Feijão (em grão)", "Gergelim": None, "Girassol": "T|Girassol (em grão)", "Mamona": "T|Mamona (baga)",
+    "Aveia": "T|Aveia (em grão)", "Canola": "T|Canola", "Centeio": "T|Centeio (em grão)", "Cevada": "T|Cevada (em grão)",
+    "Feijão": "T|Feijão (em grão)", "Gergelim": "T|Gergelim", "Girassol": "T|Girassol (em grão)", "Mamona": "T|Mamona (baga)",
     "Milho": "T|Milho (em grão)", "Soja": "T|Soja (em grão)", "Sorgo": "T|Sorgo (em grão)", "Trigo": "T|Trigo (em grão)",
     "Triticale": "T|Triticale (em grão)", "Banana": "P|Banana (cacho)", "Batata - inglesa": "T|Batata-inglesa",
     "Cacau": "P|Cacau (em amêndoa)", "Café arábica": "P|Café (em grão) Total", "Café canephora": "P|Café (em grão) Total",
@@ -59,9 +59,10 @@ lspa = (df.filter(pl.col("item").is_not_null())
         .sort("sigla_uf", "ano", "item"))
 lspa.write_parquet("dados/lspa_uf.parquet")
 
-# conferência: a PAM do espelho vai até 2024 (medido em 2026-10-26), então a Safra 2025 do LSPA
-# é comparada com a PAM 2024, item a item no Brasil: ordem de grandeza, não igualdade
-pam = (pl.read_parquet("dados/producao.parquet").filter(pl.col("ano") == 2024)
+# conferência: a Safra 2025 do LSPA contra a última PAM (2025 desde 2026-12; era 2024), item a
+# item no Brasil: ordem de grandeza, não igualdade
+ULT = pl.read_parquet("dados/producao.parquet").filter(pl.col("item").str.starts_with("T|"))["ano"].max()
+pam = (pl.read_parquet("dados/producao.parquet").filter(pl.col("ano") == ULT)
        .group_by("item").agg(pl.col("area").sum().alias("pam_2024")))
 c = (lspa.filter(pl.col("ano") == 2025).group_by("item").agg(pl.col("area_plantada").sum().alias("lspa_2025"))
      .join(pam, on="item", how="left").with_columns((pl.col("lspa_2025") / pl.col("pam_2024") - 1).alias("dif")))
@@ -69,5 +70,5 @@ soja_mt = lspa.filter((pl.col("sigla_uf") == "MT") & (pl.col("item") == "T|Soja 
 print(f"mês {lspa['mes'][0]}: {lspa.height} linhas, {lspa['item'].n_unique()} itens, safras {sorted(lspa['ano'].unique())}")
 print(f"soja MT 2025: LSPA {soja_mt['area_plantada'][0] / 1e6:.2f} M ha (esperado 12,79)")
 fora = c.filter((pl.col("pam_2024") > 100_000) & (pl.col("dif").abs() > 0.10)).sort("pam_2024", descending=True)
-print(f"{fora.height} de {c.filter(pl.col('pam_2024') > 100_000).height} itens com mais de 100 mil ha mudam mais de 10% contra a PAM 2024:")
+print(f"{fora.height} de {c.filter(pl.col('pam_2024') > 100_000).height} itens com mais de 100 mil ha mudam mais de 10% contra a PAM {ULT}:")
 print(fora)

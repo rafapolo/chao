@@ -186,9 +186,13 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
   retratos de cada coleta: conte caso distinto, senão os trabalhadores dobram. Ações fiscais
   de 2020 a 2026. **Sem o corte de 5**, por decisão (`tasks/done/decisoes_pendentes.md`, item 9).
   No mapa, círculo na sede (`emSedes`), não cor.
-- **LSPA** (`baixa_lspa.py`): só por UF, e muda a cada levantamento mensal. A PAM do espelho
-  vai até 2024, então o LSPA acrescenta 2025 e 2026 ao modo Declarado, só na soma de lavouras
-  em % da área rural (`lspaVale`): a UF inteira pinta com a mesma cor. Vai no bloco `cad`.
+- **LSPA** (`baixa_lspa.py`): só por UF, e muda a cada levantamento mensal. Entra nos anos depois da
+  última PAM (`M.anos.pam`, a PAM de 2025 chegou ao espelho em 2026-12; o LSPA dá 2026), só no
+  modo Declarado, na soma de lavouras em % da área rural (`lspaVale`): a UF inteira pinta com a
+  mesma cor. Vai no bloco `cad`. A PPM e a PAM podem ter últimos anos diferentes: o JS lê o da
+  PAM em `M.anos.pam`, nunca `M.anos.prod[1] - 1`.
+- **DuckDB do beelink** (atualizado em 2026-12): não aceita mais `PIVOT` sobre CTE nem lambda
+  `x -> …`. Use agregação condicional (`sum(v) FILTER (WHERE k = …)`) e `lambda x: …`.
 - **Desmembramentos:** 1.624 municípios foram instalados depois de 1974. Antes de existir, o
   filho não tem dado, e o pai traz o território inteiro da época, desenhado menor na malha
   atual.

@@ -62,7 +62,8 @@ COPY (
     UNION ALL SELECT id_municipio, 'pousio', sum(area) FROM br_sfb_sicar.area_pousio GROUP BY 1
     UNION ALL SELECT id_municipio, 'vegetacao_nativa', sum(area) FROM br_sfb_sicar.vegetacao_nativa GROUP BY 1
     UNION ALL SELECT id_municipio, 'consolidada', sum(area) FROM br_sfb_sicar.area_consolidada GROUP BY 1),
-  p AS (PIVOT soma ON k USING sum(v) GROUP BY id_municipio)
+  -- PIVOT sobre CTE saiu do DuckDB novo do beelink (2026-12): agregação condicional, mesmas colunas
+  p AS (SELECT id_municipio, sum(v) FILTER (WHERE k = 'app') AS app, sum(v) FILTER (WHERE k = 'consolidada') AS consolidada, sum(v) FILTER (WHERE k = 'pousio') AS pousio, sum(v) FILTER (WHERE k = 'reserva_legal') AS reserva_legal, sum(v) FILTER (WHERE k = 'vegetacao_nativa') AS vegetacao_nativa FROM soma GROUP BY 1)
   SELECT * FROM i FULL JOIN p USING (id_municipio)
 ) TO '{saida}' (FORMAT parquet);
 """)

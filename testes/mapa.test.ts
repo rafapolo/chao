@@ -523,7 +523,8 @@ for (const motor of ESCOLHIDOS) {
       expect(await x.p.locator("#tit-legenda").textContent()).toContain("LSPA");
       // em ha, a linha do tempo volta a parar na última PAM
       await x.p.selectOption("#metrica", "area");
-      expect(await roda<number>(x.p, "return T.est.ano")).toBeLessThan(F.ano - 1);
+      expect(await roda<number>(x.p, "return T.est.ano")).toBe(await roda<number>(x.p, "return T.M.anos.pam"));
+      expect(await roda<number>(x.p, "return T.M.anos.pam")).toBeLessThan(F.ano);
       expect(x.erros).toEqual([]);
       await fecha(x);
     }, LENTO);

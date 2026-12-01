@@ -934,9 +934,9 @@
 
   function anosDoModo() {
     switch (est.modo) {
-      case 'pam': return ITENS[est.itens[0]]?.area ? [A0, lspaVale() ? M.lspa.anos[1] : M.anos.prod[1] - 1] : [A0, M.anos.prod[1]];
+      case 'pam': return ITENS[est.itens[0]]?.area ? [A0, lspaVale() ? M.lspa.anos[1] : M.anos.pam] : [A0, M.anos.prod[1]];
       case 'sat': return M.anos.mb;
-      case 'cmp': return [M.anos.mb[0], M.anos.prod[1] - 1];
+      case 'cmp': return [M.anos.mb[0], M.anos.pam];
       case 'exp': return [2000, 2020];
       case 'gleba': case 'perda': return M.anos.safra;
       case 'gs': return M.anos.gsafra;
@@ -1319,7 +1319,7 @@
      o total da UF não caberia na escala dos municípios. A lavoura principal não ganha esses
      anos (por UF ela perde o sentido). */
   const lspaVale = () => est.modo === 'pam' && !est.disputa && est.metrica === 'pct' && !!CAD && ITENS[est.itens[0]]?.area;
-  const lspaAno = (a = est.ano) => lspaVale() && a > M.anos.prod[1] - 1;
+  const lspaAno = (a = est.ano) => lspaVale() && a > M.anos.pam;
   const LSPA_ITENS = new Set(M.lspa.itens);
   const MESES_LSPA = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
   const lspaMes = () => `${MESES_LSPA[+M.lspa.mes.slice(4) - 1]} de ${M.lspa.mes.slice(0, 4)}`;
@@ -2370,7 +2370,7 @@
     return nomes + ' · ' + mt;
   }
   const NOTAS = {
-    pam: () => (est.disputa ? `<b>Lavoura principal:</b> cada município na cor da família de lavouras que ocupa mais área no ano (cereais, oleaginosas, frutas…). Abra uma família na legenda para ver e desligar cada lavoura; tire uma e veja o que vem por baixo. A contagem é de municípios no recorte. ` : '') + `Área plantada e produção <b>declaradas</b> ao IBGE (Produção Agrícola e da Pecuária Municipal). A área rural de cada município exclui setor censitário urbano de 2010, mancha urbana, terra indígena e UC de proteção integral. De 1974 a 1987 a área é a <b>colhida</b>: a PAM só pergunta a plantada desde 1988. Município que ainda não existia recebe a parte do território de origem: o total do grupo comparável (AMC) repartido pela área rural. Valor só a partir de 1994 (antes, em moeda da época); produção das lavouras permanentes só a partir de 2001, quando o IBGE trocou a unidade das frutas.` + (lspaVale() ? ` Depois de ${M.anos.prod[1] - 1}, a <b>previsão</b> do Levantamento Sistemático da Produção Agrícola (LSPA, IBGE, levantamento de ${lspaMes()}): só por estado, e o número muda a cada mês. Lavoura sem levantamento mensal fica apagada.` : ''),
+    pam: () => (est.disputa ? `<b>Lavoura principal:</b> cada município na cor da família de lavouras que ocupa mais área no ano (cereais, oleaginosas, frutas…). Abra uma família na legenda para ver e desligar cada lavoura; tire uma e veja o que vem por baixo. A contagem é de municípios no recorte. ` : '') + `Área plantada e produção <b>declaradas</b> ao IBGE (Produção Agrícola e da Pecuária Municipal). A área rural de cada município exclui setor censitário urbano de 2010, mancha urbana, terra indígena e UC de proteção integral. De 1974 a 1987 a área é a <b>colhida</b>: a PAM só pergunta a plantada desde 1988. Município que ainda não existia recebe a parte do território de origem: o total do grupo comparável (AMC) repartido pela área rural. Valor só a partir de 1994 (antes, em moeda da época); produção das lavouras permanentes só a partir de 2001, quando o IBGE trocou a unidade das frutas.` + (lspaVale() ? ` Depois de ${M.anos.pam}, a <b>previsão</b> do Levantamento Sistemático da Produção Agrícola (LSPA, IBGE, levantamento de ${lspaMes()}): só por estado, e o número muda a cada mês. Lavoura sem levantamento mensal fica apagada.` : ''),
     sat: () => `Área vista pelo <b>satélite</b> (MapBiomas, coleção 11, pixel de 30 m). O satélite separa soja, cana, arroz, algodão, café, citros e dendê; milho, feijão, trigo e o resto entram juntos em "outras temporárias" ou "outras perenes".` + aviso(),
     cmp: () => `Razão entre a área vista pelo satélite e a declarada ao IBGE, para a mesma classe. Laranja, limão e tangerina são comparados juntos com "citros"; culturas sem classe própria, contra a soma das outras. Municípios com menos de 50 ha declarados ficam de fora. Divergência grande costuma ser safrinha (o milho de 2ª safra ocupa a terra da soja), área declarada desatualizada ou classe que o satélite confunde.` + aviso(),
     exp: () => `Área que <b>virou</b> a classe da cultura na década (1990→2000, 2000→2010, 2010→2020), pela transição do MapBiomas. Use a origem para separar o que veio de floresta, de cerrado ou de pastagem.` + aviso(),
@@ -2987,7 +2987,7 @@
     const m = est.mun, f = $('ficha');
     if (m < 0) return;
     const km2 = M.mun.km2[m], rural = RURAL_KM2[m], a = est.ano;
-    const aP = Math.min(a, M.anos.prod[1] - 1);
+    const aP = Math.min(a, M.anos.pam);
     let h = `<div class="cab-ficha"><button class="fechar" aria-label="Fechar ficha">×</button>
       <h2>${M.mun.nome[m]}</h2>
       <div class="sub">${M.mun.uf[m]} · ${M.mun.bioma[m] || '—'} · ${fmt(km2)} km² · código IBGE ${M.mun.id[m]}</div>
@@ -3035,7 +3035,7 @@
     const it = ITENS[iSerie];
     if (it && it.area) {
       const s = serieItem(it.i), pts = [], ptsSat = [];
-      for (let y = A0; y < M.anos.prod[1]; y++) pts.push([y, s.area[m * NA + y - A0]]);
+      for (let y = A0; y <= M.anos.pam; y++) pts.push([y, s.area[m * NA + y - A0]]);
       const series = [{ nome: it.nome + ' declarado (IBGE)', cor: COR.acento, pts }];
       if (it.mb !== undefined && BA) {
         const sc = serieClasse(it.mb);
@@ -3093,7 +3093,7 @@
     }
 
     // extração vegetal e silvicultura (PEVS): o açaí extraído ao lado do plantado
-    const aE = Math.min(a, M.anos.prod[1] - 1);
+    const aE = Math.min(a, M.anos.pam);
     const pevs = ITENS.filter(x => x.g === 'E' || x.g === 'S').map(x => [x, serieItem(x.i).q[m * NA + aE - A0]])
       .filter(([, v]) => v > 0).sort((x, y) => y[1] - x[1]);
     if (pevs.length) {

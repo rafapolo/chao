@@ -27,7 +27,7 @@ lg = roda("censo_agro_longo", """
 COPY (
   SELECT id_localidade id_municipio, id_tabela, recorte, id_variavel, valor, simbolo,
          list_filter([id_categoria_1, id_categoria_2, id_categoria_3, id_categoria_4, id_categoria_5, id_categoria_6, id_categoria_7],
-                     x -> x IS NOT NULL) cats
+                     lambda x: x IS NOT NULL) cats
   FROM br_ibge_censo_agropecuario.sidra_municipio
 ) TO '{saida}' (FORMAT parquet);
 """)
