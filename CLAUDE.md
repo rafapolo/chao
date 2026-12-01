@@ -47,6 +47,7 @@ Este repositório não guarda dado: `pipeline/dados/` fica fora do git.
 | `baixa_lspa.py` | `br_ibge_lspa.sidra` (tabela 1618, último levantamento) | `lspa_uf` |
 | `baixa_culturas.py` | `br_ibge_pam.*` (colhida e plantada de todo ano, até 2025) + `br_ibge_ipca.mes_brasil` | `culturas`, `ipca` |
 | `baixa_imovel.py` | CAR (SICAR) × SICOR e Proagro, embargos (IBAMA, ICMBio), polígonos do PRODES/DETER, TI/UC, florestas públicas (CNFP), polígonos do INCRA (SIGEF, assentamentos); cruzamento no beelink, só agregados voltam | `imovel_mun`, `imovel_ano` |
+| `checa_carteira.py` | a lista do cliente (CAR, CPF/CNPJ, polígonos) × camadas públicas: embargos, autos, PRODES/DETER, TI/UC, CNFP, INCRA, CAR, Lista Suja; nada do SICOR. Não entra na página | pasta local fora do git (CSV, GeoJSON, TRACES, HTML, manifesto) |
 
 `baixa_producao.py` também traz a PEVS (itens `E|` extração e `S|` silvicultura) e vacas
 ordenhadas e ovinos tosquiados da PPM. As armadilhas medidas estão no docstring de cada script
