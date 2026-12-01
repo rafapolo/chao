@@ -90,6 +90,7 @@ writeFileSync(join(DIST, "index.html"), html);
 // ── 3. Blocos e arquivos estáticos ──────────────────────────────────────────
 cpSync(join(SITE, "dados"), join(DIST, "dados"), { recursive: true });
 cpSync(join(SITE, "cultura"), join(DIST, "cultura"), { recursive: true });
+cpSync(join(SITE, "series"), join(DIST, "series"), { recursive: true });
 for (const f of ["favicon.svg", ".nojekyll", "sitemap.xml"]) cpSync(join(SITE, f), join(DIST, f));
 
 // ── 4. Tamanhos ─────────────────────────────────────────────────────────────

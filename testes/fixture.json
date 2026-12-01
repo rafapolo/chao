@@ -96,5 +96,28 @@
   "mun": "5107925",
   "ano": 2021,
   "va_agro": 4271404000.0
+ },
+ "produt": {
+  "mun": "5107925",
+  "ano": 2016,
+  "desvio": -15,
+  "tend": 3359.960383351532,
+  "perda": {
+   "mun": "4322202",
+   "ano": 2005,
+   "desvio": -68
+  },
+  "linhas": 1362679,
+  "lavouras": 45
+ },
+ "risco": {
+  "mun": "5107925",
+  "rk": 48,
+  "rk_proagro": null,
+  "rk_seca": 59,
+  "rk_desm": 36,
+  "rk_des": null,
+  "rk_fogo": 40,
+  "sem_des": "1100015"
  }
 }
