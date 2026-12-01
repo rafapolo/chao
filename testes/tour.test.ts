@@ -34,6 +34,25 @@ for (const motor of ESCOLHIDOS) {
       await fecha(x);
     }, LENTO);
 
+    // o WebKit do Playwright não toca áudio sem tela: lá, só confere o botão
+    test("♪ liga o som fora do tour, M desliga, e ele dorme com o mapa parado", async () => {
+      const x = await abre(nav, "");
+      const p = x.p;
+      expect(await p.isVisible("#btSom")).toBe(true);
+      await p.click("#btSom");
+      expect(await p.getAttribute("#btSom", "aria-pressed")).toBe("true");
+      expect(await p.evaluate(() => (window as any).tour.somAmbiente())).toBe(true);
+      if (motor !== "webkit") {
+        // sobe e para em 0,22, abaixo do tour (0,5). Antes do 1º quadro de áudio, .value lê o padrão (1)
+        await p.waitForFunction(() => { const g = (window as any).tour.ganho(); return g > 0.2 && g < 0.25; }, null, { timeout: 8000 });
+      }
+      await p.keyboard.press("m");
+      expect(await p.getAttribute("#btSom", "aria-pressed")).toBe("false");
+      expect(await p.evaluate(() => (window as any).tour.somAmbiente())).toBe(false);
+      expect(x.erros).toEqual([]);
+      await fecha(x);
+    }, LENTO);
+
     test("os números das legendas saem dos blocos", async () => {
       const x = await abre(nav, "");
       const p = x.p;

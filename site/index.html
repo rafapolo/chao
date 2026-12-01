@@ -494,13 +494,13 @@
 </section>
 
 <aside class="ficha" id="ficha" aria-label="Ficha do município"></aside>
-<!-- canto de cima (platonizar + webdoc): ▶ Tour · Sobre · ♪ · PT|EN. O ♪ nasce escondido: o chao só tem som
-     dentro do tour (o botão de som fica na moldura do filme). Sem PT|EN: a página só existe em português. -->
+<!-- canto de cima (platonizar + webdoc): ▶ Tour · culturas · Sobre · ♪. O ♪ liga o som ambiente, fora do tour
+     (nasce escondido e aparece onde há Web Audio); no tour vale o ♪ da moldura. Sem PT|EN: a página só existe em português. -->
 <div id="canto">
   <button type="button" class="chip" id="btTour" aria-label="Tour de 2 minutos">tour</button>
   <a class="chip" id="btCulturas" href="cultura/" title="Uma página para cada uma das 83 culturas">culturas</a>
   <button type="button" class="chip" id="btNotas" aria-haspopup="dialog">sobre</button>
-  <button type="button" class="chip" id="btSom" aria-label="Som (M)" aria-pressed="false" hidden>♪</button>
+  <button type="button" class="chip" id="btSom" aria-label="Ligar o som do mapa (M)" aria-pressed="false" title="Som do mapa (M)" hidden>♪</button>
 </div>
 <div class="topo">
   <button class="so-celular" id="abre-painel">Filtros</button>
@@ -525,7 +525,7 @@
   <form method="dialog"><button class="fechar" aria-label="Fechar">×</button></form>
   <h2 id="sobre-tit">Sobre os dados</h2>
   <div class="nota" id="nota"></div>
-  <p class="fino">Teclado: <kbd>espaço</kbd> toca a linha do tempo · <kbd>←</kbd> <kbd>→</kbd> trocam o ano · <kbd>/</kbd> busca um município · <kbd>Esc</kbd> fecha a ficha.</p>
+  <p class="fino">Teclado: <kbd>espaço</kbd> toca a linha do tempo · <kbd>←</kbd> <kbd>→</kbd> trocam o ano · <kbd>/</kbd> busca um município · <kbd>M</kbd> liga o som · <kbd>Esc</kbd> fecha a ficha.</p>
   <p class="fino">Fontes: IBGE (PAM, PPM, PEVS, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC). Todas pelo espelho do projeto rodado.</p>
 </dialog>
 <div class="tip" id="tip"></div>
@@ -3597,18 +3597,20 @@
 
     /* ---------- som: bordão e acorde por cena, feitos no navegador ---------- */
     const som = (() => {
-      let ctx = null, mestre = null, filtro = null, bordao = [], acorde = [], acG = null, ligado = true, soando = false;
+      let ctx = null, mestre = null, filtro = null, bordao = [], acorde = [], acG = null, ligado = true, soando = false, amb = false, dormindo = false;
       try { ligado = localStorage.getItem('chao-som') !== '0'; } catch { /* sem armazenamento */ }
       const RE = 73.42;   // ré grave
       const NOTA = [0, 3, 3, 7, 7, 5, 5, -2, -2, 0];   // semitons acima de ré, por cena
       const hz = s => RE * Math.pow(2, s / 12);
-      const alvoGanho = () => ligado && soando && tourAtivo ? 0.5 : 0;
-      const rampa = (p, v, s) => { const t = ctx.currentTime; p.cancelScheduledValues(t); p.setValueAtTime(p.value, t); p.linearRampToValueAtTime(v, t + s); };
+      // no tour, 0,5; fora dele (som ambiente, botão ♪), mais baixo, e mudo quando o mapa dorme
+      const alvoGanho = () => !ligado || !soando ? 0 : tourAtivo ? 0.5 : amb && !dormindo ? 0.22 : 0;
+      // setTarget parte do valor real do motor de áudio: ler p.value (Firefox devolve o padrão, 1) estourava o começo
+      const rampa = (p, v, s) => { const t = ctx.currentTime; p.cancelScheduledValues(t); p.setTargetAtTime(v, t, s / 3); };
       function inicia() {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
         try { ctx = new AC(); } catch { return; }
-        mestre = ctx.createGain(); mestre.gain.value = 0; mestre.connect(ctx.destination);
+        mestre = ctx.createGain(); mestre.gain.setValueAtTime(0, 0); mestre.connect(ctx.destination);   // no Firefox, .value = 0 ainda lê 1 na 1ª rampa e estoura
         filtro = ctx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 300; filtro.Q.value = 2; filtro.connect(mestre);
         bordao = [-7, 7].map(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sawtooth'; o.detune.value = d; o.frequency.value = RE; g.gain.value = 0.14; o.connect(g).connect(filtro); o.start(); return o; });
         acG = ctx.createGain(); acG.gain.value = 0; acG.connect(mestre);
@@ -3649,10 +3651,48 @@
           setTimeout(() => c.close().catch(() => {}), s * 1000 + 200);
         },
         alternar() { ligado = !ligado; try { localStorage.setItem('chao-som', ligado ? '1' : '0'); } catch { /* sem armazenamento */ } if (ctx) rampa(mestre.gain, alvoGanho(), 0.4); },
+        // som ambiente: o mesmo bordão seguindo o mapa do visitante; nasce dentro do clique no ♪
+        ambiente(on) {
+          amb = on; dormindo = false;
+          if (!on) { if (!tourAtivo) this.parar(false); return; }
+          if (!ctx) inicia(); if (!ctx) return;
+          ctx.resume?.(); soando = true;
+          if (!ligado) this.alternar();
+          rampa(mestre.gain, alvoGanho(), 2);
+        },
+        dorme() { if (!ctx || dormindo) return; dormindo = true; rampa(mestre.gain, alvoGanho(), 3); },
+        acorda() { if (!ctx || !dormindo) return; dormindo = false; ctx.resume?.(); rampa(mestre.gain, alvoGanho(), 1.5); },
+        ganho: () => ctx ? mestre.gain.value : 0,
         ligado: () => ligado,
         temAudio: () => !!(window.AudioContext || window.webkitAudioContext),
       };
     })();
+
+    /* ---------- som fora do tour: segue a câmera, o ano e a fonte do visitante ----------
+       Parado 60 s, dorme; mexeu no mapa, acorda. Vale até desligar no ♪ ou na tecla M. */
+    let ambOn = false, ambRaf = 0, ambMexeu = 0, ambDorme = false, ambCam = '', ambAno = 0, ambModo = '', kAmb = 1;
+    function ambLaco() {
+      ambRaf = requestAnimationFrame(ambLaco);
+      if (tourAtivo) return;
+      const agora = performance.now(), cam = `${vista.k.toPrecision(4)} ${Math.round(vista.x)} ${Math.round(vista.y)}`;
+      let mexeu = false;
+      if (cam !== ambCam) { ambCam = cam; som.camera(vista.k / kAmb); mexeu = true; }
+      if (est.ano !== ambAno) { if (ambAno) som.ano(); ambAno = est.ano; mexeu = true; }
+      if (est.modo !== ambModo) { som.cena(Math.max(0, MODOS.findIndex(md => md.id === est.modo)) % 10); ambModo = est.modo; mexeu = true; }
+      if (mexeu) { ambMexeu = agora; if (ambDorme) { ambDorme = false; som.acorda(); } }
+      else if (!ambDorme && agora - ambMexeu > 60000) { ambDorme = true; som.dorme(); }
+    }
+    function ambiente(on) {
+      ambOn = on;
+      $('btSom').setAttribute('aria-pressed', on);
+      $('btSom').setAttribute('aria-label', on ? 'Desligar o som do mapa (M)' : 'Ligar o som do mapa (M)');
+      cancelAnimationFrame(ambRaf);
+      som.ambiente(on);
+      if (!on) return;
+      kAmb = alvo(BR).k; ambCam = ''; ambAno = 0; ambModo = ''; ambDorme = false; ambMexeu = performance.now();
+      ambLaco();
+      marcaSom();
+    }
 
     function progresso() {
       const f = Math.min(1, filme() / TOTAL), resta = Math.ceil(TOTAL * (1 - f) / 1000);
@@ -3741,6 +3781,8 @@
       pular = 0; tV = 0; cenaAtual = -1;
       cancelAnimationFrame(anim); cancelAnimationFrame(raf);
       som.parar(fim);
+      // o som ambiente volta depois que o do tour se apaga
+      if (ambOn) setTimeout(() => { if (ambOn && !tourAtivo) ambiente(true); }, fim ? 3300 : 700);
       icone(false);
       const s = salvo;
       // o mapa fica onde a câmera do tour estava; o resto volta como era antes
@@ -3776,6 +3818,13 @@
     $('tour-som').onclick = () => { som.alternar(); marcaSom(); };
     $('tour-som').hidden = !som.temAudio();
     marcaSom();
+    $('btSom').hidden = !som.temAudio();
+    $('btSom').onclick = () => ambiente(!ambOn);
+    // M liga e desliga o som: no tour, o do filme; fora dele, o do mapa
+    document.addEventListener('keydown', e => {
+      if (e.key.toLowerCase() !== 'm' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest?.('input, select, textarea')) return;
+      if (tourAtivo) $('tour-som').click(); else if (som.temAudio()) ambiente(!ambOn);
+    });
     // Esc para o tour antes de qualquer outro ouvinte (o da página fecharia a ficha)
     document.addEventListener('keydown', e => {
       if (e.key !== 'Escape' || !tourAtivo) return;
@@ -3793,7 +3842,7 @@
       conv.onclick = e => { fecha(); if (e.target.closest('button')) iniciar(PEDE_TOUR.t); };
       conv.querySelector('button').focus();
     }
-    return { iniciar, parar, ativo: () => tourAtivo, cena: () => cenaAtual, filme: () => filme(), total: () => TOTAL };
+    return { iniciar, parar, ambiente, somAmbiente: () => ambOn, ganho: () => som.ganho(), ativo: () => tourAtivo, cena: () => cenaAtual, filme: () => filme(), total: () => TOTAL };
   })();
   window.tour = tour;
 

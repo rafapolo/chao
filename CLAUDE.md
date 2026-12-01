@@ -64,7 +64,7 @@ python3 baixa_culturas.py && python3 monta_culturas.py   # ../site/cultura/<slug
 cd .. && bun run build       # site/ -> dist/: HTML, CSS e JS minificados + service worker (é o que o Pages publica)
 
 cd .. && bun install && bun run preparar   # uma vez: chromium, firefox, webkit
-bun test                                   # 133 testes nos 3 motores (3 pulados: offline no WebKit, file:// fora do Chromium), ~3 min; CHAO_MOTORES=chromium para um só
+bun test                                   # 155 testes nos 3 motores (3 pulados: offline no WebKit, file:// fora do Chromium), ~3 min; CHAO_MOTORES=chromium para um só
 bun testes/_perf.ts                        # primeiro mapa e tudo pronto com rede 4G simulada
 ```
 
