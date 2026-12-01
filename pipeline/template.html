@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chão</title>
 <meta name="description" content="O campo brasileiro, município a município: o que se planta e se cria, a terra, o dinheiro, o clima e quem vive dele.">
+<link rel="canonical" href="https://rafapolo.github.io/chao/">
 <meta name="theme-color" content="#121211">
+<meta property="og:title" content="Chão">
+<meta property="og:description" content="O campo brasileiro, município a município: o que se planta e se cria, a terra, o dinheiro, o clima e quem vive dele.">
+<meta property="og:image" content="https://rafapolo.github.io/chao/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121211'/%3E%3Cpath d='M16 27.5V14.5' stroke='%23c3c2b7' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 16c0-6.2 3.6-9.8 10.2-9.8 0 6.4-3.7 9.8-10.2 9.8z' fill='%23b9a43f'/%3E%3Cpath d='M16 20.5c0-5.2-3-8.3-8.8-8.3 0 5.2 3.1 8.3 8.8 8.3z' fill='%2326bf9e'/%3E%3C/svg%3E">
 <style>
   /* JetBrains Mono (SIL OFL 1.1), subconjunto variável embutido — a mesma face de
@@ -88,7 +94,7 @@
   }
   .modos { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
   .modos button {
-    text-align: left; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+    text-align: center; padding: 6px 8px; border-radius: 6px; cursor: pointer;
     background: transparent; border: 1px solid var(--linha); font-size: 12px; line-height: 1.25;
   }
   .modos button:hover { border-color: var(--ink-3); }
@@ -139,7 +145,7 @@
   .legenda .cat i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
   /* ---------- legenda: painel à direita ---------- */
   .painel-legenda {
-    position: fixed; top: 12px; right: 12px; width: 270px; max-height: calc(100% - 12px - 58px); z-index: 3;
+    position: fixed; top: 54px; right: 12px; width: 270px; max-height: calc(100% - 54px - 58px); z-index: 3;
     background: var(--painel); border: 1px solid var(--linha); border-radius: 10px;
     display: flex; flex-direction: column; overflow: hidden;
   }
@@ -200,9 +206,22 @@
     font-family: "Mono", monospace; font-size: 11px; letter-spacing: .04em; }
   .chip:hover { border-color: var(--ink-3); }
   .rodape { position: fixed; right: 12px; bottom: 12px; z-index: 3; display: flex; gap: 6px; }
+  /* canto de cima (platonizar): ▶ Tour · Sobre · ♪, com os chips do site; a legenda e a ficha começam abaixo dele */
+  #canto { position: fixed; z-index: 3; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right));
+    display: flex; gap: 6px; align-items: center; }
+  .ficha.aberta ~ #canto { right: 404px; }
+  #canto .chip:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+  #btSom[hidden] { display: none; }
+  a.chip { text-decoration: none; color: var(--ink); display: inline-flex; align-items: center; }
+  .ficha .nota a { color: var(--s5); }
+  .leg-cultura { display: inline-block; margin: 2px 0 10px; font-size: 12.5px; color: var(--s5); }
+  .leg-cultura[hidden] { display: none; }
+  .painel header a, .painel p a { color: var(--s5); white-space: nowrap; }
+  @media (max-width: 600px) { #btCulturas { display: none; } }   /* no celular, o link fica nos Filtros */
+  body.em-tour #canto { display: none !important; }
   .chip svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
   .chip[aria-pressed="true"] { border-color: var(--acento); }
-  #abre-sobre::before { content: "?" / ""; display: grid; place-items: center; width: 13px; height: 13px;
+  #btNotas::before { content: "?" / ""; display: grid; place-items: center; width: 13px; height: 13px;
     border: 1.2px solid currentColor; border-radius: 50%; font-size: 8.5px; line-height: 1; }
   .sobre { max-width: 560px; width: calc(100vw - 40px); max-height: calc(100dvh - 40px); padding: 26px 26px 20px;
     background: var(--painel); color: var(--ink); border: 1px solid var(--linha); border-radius: 10px; }
@@ -244,7 +263,7 @@
 
   /* ---------- ficha do município ---------- */
   .ficha {
-    position: fixed; top: 12px; right: 12px; bottom: 58px; width: 380px; z-index: 3;
+    position: fixed; top: 12px; right: 12px; bottom: 58px; width: 380px; z-index: 4;
     background: var(--painel); border: 1px solid var(--linha); border-radius: 10px;
     overflow-y: auto; padding: 0 16px 16px; display: none;
   }
@@ -308,7 +327,7 @@
   @media (min-width: 601px) and (max-width: 1000px) {
     .painel { width: 280px; max-height: calc(100% - 146px); }
     .painel-legenda { width: 232px; }
-    .ficha.aberta ~ .painel-legenda { right: 12px; }
+    .ficha.aberta ~ .painel-legenda, .ficha.aberta ~ #canto { right: 12px; }
     .ficha { width: 340px; z-index: 4; }
     .tempo, body:has(.ficha.aberta) .tempo { left: 12px; right: 12px; bottom: 54px; width: auto; margin: 0; }
   }
@@ -326,13 +345,17 @@
     .ficha { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 70vh; border-radius: 14px 14px 0 0; z-index: 7; }
     /* como no swissviz: botões de folha no alto, ferramentas numa pílula embaixo à
        direita, uma folha de baixo por vez e nenhum texto abaixo de 12px */
-    .topo { left: 8px; right: 8px; top: 8px; justify-content: flex-end; }
-    .topo button { height: 36px; }
+    /* Filtros e Legenda à esquerda; o canto (tour, sobre) à direita, na mesma linha; alvos de 44 px */
+    .topo { left: max(8px, env(safe-area-inset-left)); right: auto; top: max(8px, env(safe-area-inset-top)); justify-content: flex-start; }
+    .topo button { height: 44px; }
+    #canto, .ficha.aberta ~ #canto { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); gap: 4px; }
+    #canto .chip, .rodape .chip { height: 44px; border-radius: 22px; min-width: 44px; justify-content: center; }
+    .tocar { width: 44px; height: 44px; }
     .topo [aria-pressed="true"] { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 14%, var(--painel)); }
-    .ficha.aberta ~ .topo { right: 8px; }
+    .ficha.aberta ~ .topo { right: auto; }
     .so-celular { display: inline-block; }
     /* sem o painel à vista, o celular precisa saber o que está pintado */
-    .rotulo-celular { display: block; position: fixed; top: 52px; left: 10px; right: 10px; z-index: 2;
+    .rotulo-celular { display: block; position: fixed; top: calc(60px + env(safe-area-inset-top)); left: 10px; right: 10px; z-index: 2;
       font-size: 13px; font-weight: 600; line-height: 1.3; text-shadow: 0 1px 2px var(--fundo); }
     .painel-legenda, .ficha.aberta ~ .painel-legenda {
       top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 58vh; max-height: none;
@@ -411,7 +434,7 @@
   #tour-convite b::before { content: ""; display: inline-block; margin-right: 9px; border-left: 11px solid var(--acento);
     border-top: 7px solid transparent; border-bottom: 7px solid transparent; }
   #tour-convite small { color: var(--ink-3); font: 11px "Mono", monospace; }
-  #abre-tour::before { content: ""; border-left: 7px solid var(--acento); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  #btTour::before { content: ""; border-left: 7px solid var(--acento); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
   @media (max-width: 600px) { body.touring .rodape, body.touring .tempo { display: none; } }
 </style>
 
@@ -421,7 +444,7 @@
   <header>
     <h1>Chão</h1>
     <button class="recolhe" id="recolhe-painel" aria-expanded="true" aria-controls="painel" aria-label="Recolher os filtros"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 9L7 4.5 11.5 9"/></svg></button>
-    <p>O campo brasileiro, município a município: produção, terra, dinheiro, clima e gente.</p>
+    <p>O campo brasileiro, município a município: produção, terra, dinheiro, clima e gente. <a href="cultura/">83 culturas, uma a uma</a></p>
   </header>
   <div class="rolagem">
     <div class="secao">
@@ -455,9 +478,7 @@
 </aside>
 
 <div class="rodape">
-  <button class="chip" id="abre-tour" aria-label="Tour de 2 minutos">tour</button>
   <button class="chip" id="abre-tempo" aria-pressed="true" aria-controls="tempo" aria-label="Mostrar ou esconder a linha do tempo"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 12.5h11M3 12V8M5.5 12V5M8 12V7M10.5 12V3"/></svg><span id="chip-ano">2024</span></button>
-  <button class="chip" id="abre-sobre" aria-haspopup="dialog">sobre</button>
 </div>
 <section class="tempo" id="tempo" aria-label="Linha do tempo">
   <button class="tocar" id="tocar" aria-label="Tocar a linha do tempo"><svg viewBox="0 0 16 16"><path id="icone-tocar" d="M3 1.5v13l11-6.5z"/></svg></button>
@@ -472,6 +493,14 @@
 </section>
 
 <aside class="ficha" id="ficha" aria-label="Ficha do município"></aside>
+<!-- canto de cima (platonizar + webdoc): ▶ Tour · Sobre · ♪ · PT|EN. O ♪ nasce escondido: o chao só tem som
+     dentro do tour (o botão de som fica na moldura do filme). Sem PT|EN: a página só existe em português. -->
+<div id="canto">
+  <button type="button" class="chip" id="btTour" aria-label="Tour de 2 minutos">tour</button>
+  <a class="chip" id="btCulturas" href="cultura/" title="Uma página para cada uma das 83 culturas">culturas</a>
+  <button type="button" class="chip" id="btNotas" aria-haspopup="dialog">sobre</button>
+  <button type="button" class="chip" id="btSom" aria-label="Som (M)" aria-pressed="false" hidden>♪</button>
+</div>
 <div class="topo">
   <button class="so-celular" id="abre-painel">Filtros</button>
   <button class="so-celular" id="abre-legenda" aria-controls="painel-legenda">Legenda</button>
@@ -484,6 +513,7 @@
     </div>
     <div class="legenda" id="legenda">
       <div id="leg-escala"></div>
+      <a class="leg-cultura" id="leg-cultura" hidden></a>
       <input class="busca" id="busca-item" type="search" placeholder="Buscar: soja, café, bovinos…" autocomplete="off" aria-label="Buscar cultura ou criação">
       <div id="leg-arvore"></div>
       <div id="leg-extra"></div>
@@ -1591,7 +1621,7 @@
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     enquadra();
-    kMin = vista.k * 0.6;
+    kMin = vista.k * 0.95;   // o país inteiro quase enche a tela: afastar mais só sobraria fundo
     pede();
   }
 
@@ -1684,7 +1714,7 @@
   let ROTULOS = [];
   function desenhaRotulos() {
     ROTULOS = [];
-    if (vista.k < kMin * 5) return;   // ~3× o enquadramento do país: nível de região
+    if (vista.k < kMin * 3.15) return;   // ~3× o enquadramento do país: nível de região
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.font = '500 11.5px system-ui, -apple-system, "Segoe UI", sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -1827,7 +1857,7 @@
   }, { passive: false });
   cv.addEventListener('dblclick', e => zoomEm(e.clientX, e.clientY, 2));
   function zoomEm(sx, sy, f) {
-    const k = Math.min(Math.max(vista.k * f, kMin), kMin * 400);
+    const k = Math.min(Math.max(vista.k * f, Math.min(kMin, vista.k)), kMin * 250);
     f = k / vista.k;
     vista.x = sx - (sx - vista.x) * f; vista.y = sy - (sy - vista.y) * f; vista.k = k;
     prende(); pede();
@@ -2108,7 +2138,7 @@
     if (m >= 0) { seleciona(m); voaPara(GEO.caixa.slice(4 * m, 4 * m + 4)); pede(); e.target.value = ''; }
   });
 
-  $('abre-sobre').onclick = () => $('sobre').showModal();
+  $('btNotas').onclick = () => $('sobre').showModal();
   $('abre-tempo').onclick = () => {
     const t = $('tempo');
     t.hidden = !t.hidden;
@@ -2309,6 +2339,10 @@
     $('leg-extra').innerHTML = `<div class="extra">${extras.join('')}</div>`;
     $('tit-legenda').textContent = tituloLegenda();
     $('rotulo-celular').textContent = tituloLegenda();
+    // uma lavoura só na soma: o link para a página dela (monta_culturas.py, mesmo slug)
+    const uma = !est.disputa && est.itens.length === 1 && ITENS[est.itens[0]].area ? ITENS[est.itens[0]] : null;
+    $('leg-cultura').hidden = !uma;
+    if (uma) { $('leg-cultura').href = `cultura/${uma.slug}/`; $('leg-cultura').textContent = `Tudo sobre ${uma.nome.toLowerCase()} →`; }
     $('nota').innerHTML = NOTAS[est.modo]();
   }
   function tituloLegenda() {
@@ -2978,6 +3012,8 @@
       h += '<div class="barras">' + lav.slice(0, 8).map(([i, v]) =>
         barra(ITENS[i].nome, v, max, `${curto(v)} ha`, est.itens.includes(i) ? COR.acento : COR.ink3)).join('') + '</div>';
       const tot = lav.reduce((s, [, v]) => s + v, 0);
+      // cada lavoura tem uma página própria (pipeline/monta_culturas.py, o slug é o mesmo)
+      h += '<div class="nota">Páginas: ' + lav.slice(0, 5).map(([i]) => `<a href="cultura/${ITENS[i].slug}/">${ITENS[i].nome.toLowerCase()}</a>`).join(', ') + '</div>';
       h += `<div class="nota">${lav.length} lavouras, ${curto(tot)} ha somados — ${fmt(tot / (rural * 100) * 100, 1)}% da área rural (a soma passa de 100% onde há duas safras no ano).</div>`;
       // a previsão do LSPA para a UF, na maior lavoura do município (sem dado por município)
       const iL = lav.map(([i]) => i).find(i => LSPA_ITENS.has(i));
@@ -3643,7 +3679,7 @@
       // o tour vira uma entrada no histórico: o voltar do navegador o encerra
       try { history.pushState({ tour: true }, '', location.href); } catch { /* file:// */ }
       para();
-      document.body.classList.add('touring');
+      document.body.classList.add('touring', 'em-tour');
       inertes0 = interfaceDaPagina().map(el => [el, el.inert]);
       interfaceDaPagina().forEach(el => { el.inert = true; });
       $('tour').hidden = false;
@@ -3715,7 +3751,7 @@
       $('recolhe-painel').setAttribute('aria-label', s.painel ? 'Abrir os filtros' : 'Recolher os filtros');
       dobraLegenda(s.legenda);
       $('tempo').hidden = s.tempo; $('abre-tempo').setAttribute('aria-pressed', !s.tempo);
-      document.body.classList.remove('touring', ...PARTES.map(x => 'tour-' + x));
+      document.body.classList.remove('touring', 'em-tour', ...PARTES.map(x => 'tour-' + x));
       inertes0.forEach(([el, v]) => { el.inert = v; });
       tourAtivo = false;
       inertes();
@@ -3733,7 +3769,7 @@
       pede();
     }
 
-    $('abre-tour').onclick = () => iniciar();
+    $('btTour').onclick = () => iniciar();
     $('tour-parar').onclick = () => parar();
     const marcaSom = () => { $('tour-som').classList.toggle('mudo', !som.ligado()); $('tour-som').setAttribute('aria-pressed', som.ligado()); };
     $('tour-som').onclick = () => { som.alternar(); marcaSom(); };

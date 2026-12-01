@@ -58,7 +58,7 @@ for (const motor of ESCOLHIDOS) {
       const x = await abre(nav, "?f=sat&c=cana&a=2003&mun=3550308");
       const p = x.p;
       const antes = await roda<string>(p, ESTADO);
-      await p.click("#abre-tour");
+      await p.click("#btTour");
       await p.waitForFunction(() => (window as any).tour.cena() >= 1, null, { timeout: 60_000 });
       await p.keyboard.press("Escape");
       await p.waitForFunction(() => !(window as any).tour.ativo());

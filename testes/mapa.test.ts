@@ -475,7 +475,7 @@ for (const motor of ESCOLHIDOS) {
       const x = await abre(nav, "?c=soja&a=2020");
       expect(await x.p.locator("#modos button[data-modo] svg").count()).toBe(await x.p.locator("#modos button[data-modo]").count());
       expect(await x.p.locator("#sobre").isVisible()).toBe(false);
-      await x.p.click("#abre-sobre");
+      await x.p.click("#btNotas");
       expect(await x.p.locator("#sobre").isVisible()).toBe(true);
       expect((await x.p.locator("#sobre #nota").textContent())!.length).toBeGreaterThan(100);
       await x.p.click("#sobre .fechar");
