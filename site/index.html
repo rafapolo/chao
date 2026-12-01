@@ -295,9 +295,9 @@
   .ficha .sel-ficha { width: 100%; margin-bottom: 8px; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--linha); background: var(--fundo); }
   .ficha .vazio { color: var(--ink-3); font-size: 12px; }
   .ficha .fontes { margin-top: 18px; color: var(--ink-3); font-size: 11px; }
-  .ficha .carrega-extras { display: block; width: 100%; margin-top: 14px; padding: 9px 10px; border-radius: 6px; cursor: pointer;
+  .ficha .carrega-extras, .ficha .carrega-plantar { display: block; width: 100%; margin-top: 14px; padding: 9px 10px; border-radius: 6px; cursor: pointer;
     border: 1px dashed var(--ink-3); background: none; color: var(--ink-2); text-align: left; font-size: 12px; min-height: 40px; }
-  .ficha .carrega-extras:hover { border-color: var(--acento); color: var(--ink); }
+  .ficha .carrega-extras:hover, .ficha .carrega-plantar:hover { border-color: var(--acento); color: var(--ink); }
   .ficha details { border-top: 1px solid var(--linha); margin-top: 12px; }
   .ficha summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 8px;
     font-family: "Mono", monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3);
@@ -437,6 +437,55 @@
   #tour-convite small { color: var(--ink-3); font: 11px "Mono", monospace; }
   #btTour::before { content: ""; border-left: 7px solid var(--acento); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
   @media (max-width: 600px) { body.touring .rodape, body.touring .tempo { display: none; } }
+
+  /* ---------- ficha: o que plantar aqui e comparação com pares ---------- */
+  .ficha .pl { display: grid; grid-template-columns: 1fr 74px 74px; gap: 0 6px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--linha); font-size: 12px; }
+  .ficha .pl > span { text-align: right; font-family: "Mono", monospace; font-size: 11.5px; color: var(--ink-2); }
+  .ficha .pl > span.forte { color: var(--ink); font-weight: 600; }
+  .ficha .pl.cab { padding: 0 0 4px; } .ficha .pl.cab > * { font-size: 11px; color: var(--ink-3); font-weight: 400; }
+  .ficha .pl a { color: var(--s5); }
+  .ficha .pl small { grid-column: 1 / -1; color: var(--ink-2); font-size: 11px; line-height: 1.45; }
+  .ficha .pl em { font-style: normal; color: var(--acento); white-space: nowrap; }
+  .ficha .pl-resto:not(.todas) { display: none; }
+  .ficha .pares { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .ficha .pares th { font-weight: 400; color: var(--ink-3); font-size: 11px; text-align: right; padding: 0 0 4px 6px; vertical-align: bottom; }
+  .ficha .pares td { text-align: right; font-family: "Mono", monospace; font-size: 11px; color: var(--ink-2); padding: 4px 0 4px 6px; border-top: 1px solid var(--linha); white-space: nowrap; }
+  .ficha .pares th:first-child, .ficha .pares tbody th { text-align: left; padding-left: 0; }
+  .ficha .pares tbody th { font-size: 11.5px; color: var(--ink); border-top: 1px solid var(--linha); padding: 4px 0; line-height: 1.3; vertical-align: baseline; }
+  .ficha .pares tbody small { color: var(--ink-3); font-size: 10.5px; }
+  .ficha .pares td:nth-child(2) { color: var(--ink); font-weight: 600; }
+  .ficha .imprimir { margin-top: 8px; padding: 5px 10px; min-height: 30px; border-radius: 6px; border: 1px solid var(--linha); background: none; color: var(--ink-2); cursor: pointer; font-size: 12px; }
+  .ficha .imprimir:hover { border-color: var(--acento); color: var(--ink); }
+  .so-impressao { display: none; }
+  @media (max-width: 600px) { .ficha .imprimir { min-height: 44px; } .ficha .pl small, .ficha .pares th, .ficha .pares td, .ficha .pares tbody th, .ficha .pares tbody small { font-size: 12px; } }
+
+  /* ---------- relatório do município: a ficha impressa, em papel claro ----------
+     os tokens claros valem por html.imprime (posta no beforeprint, antes de remontar a
+     ficha), porque os gráficos levam a cor escrita; o @media print cuida do leiaute */
+  html.imprime { color-scheme: light; --fundo: #fff; --painel: #fff; --linha: #d5d4ce; --ink: #111; --ink-2: #333; --ink-3: #5f5e58;
+    --acento: #b3450f; --semdado: #ecebe6; --s4: #c25c1c; --s5: #8a3d10; --c1: #1c5cab; --c2: #b3450f; --c3: #12724f; --c0: #8d8c84; }
+  @media print {
+    @page { margin: 14mm 13mm; }
+    html:has(.ficha.aberta), html:has(.ficha.aberta) body { height: auto; overflow: visible; background: #fff; }
+    body:has(.ficha.aberta) > *:not(.ficha) { display: none !important; }
+    .ficha.aberta { position: static; width: auto; height: auto; overflow: visible; border: 0; border-radius: 0; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .ficha .cab-ficha { position: static; margin: 0; padding: 0 0 8px; }
+    .ficha .temas, .ficha .fechar, .ficha .imprimir, .ficha .carrega-extras, .ficha .carrega-plantar, .ficha .sel-ficha, .ficha .pl-mais, .ficha summary::after { display: none; }
+    .ficha .pl-resto:not(.todas) { display: block; }
+    .ficha summary { break-after: avoid; color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
+    .ficha details { border-top: 0; }
+    .ficha .pl, .ficha .barra, .ficha tr, .ficha .kv > span, .ficha svg { break-inside: avoid; }
+    .ficha svg { max-width: 150mm; }
+    .so-impressao { display: block; font-size: 11.5px; line-height: 1.5; margin-bottom: 8px; }
+    .so-impressao b { font-weight: 650; }
+  }
+
+  /* ---------- embed=1: só o mapa, para iframe ---------- */
+  #embed-credito { position: fixed; left: 10px; bottom: 10px; z-index: 3; max-width: calc(100% - 20px); padding: 4px 9px; border-radius: 6px;
+    background: color-mix(in srgb, var(--painel) 88%, transparent); color: var(--ink-2); font-size: 12px; text-decoration: none; }
+  #embed-credito:hover { color: var(--ink); }
+  body.embed :is(.painel, .painel-legenda, .rodape, .tempo, .topo, .ficha, .rotulo-celular, #canto, #tour-convite) { display: none !important; }
+  .sobre code { display: block; margin-top: 4px; padding: 6px 8px; border: 1px solid var(--linha); border-radius: 4px; overflow-x: auto; white-space: nowrap; color: var(--ink-2); }
 </style>
 
 <canvas id="mapa" aria-label="Mapa dos municípios do Brasil"></canvas>
@@ -526,8 +575,10 @@
   <h2 id="sobre-tit">Sobre os dados</h2>
   <div class="nota" id="nota"></div>
   <p class="fino">Teclado: <kbd>espaço</kbd> toca a linha do tempo · <kbd>←</kbd> <kbd>→</kbd> trocam o ano · <kbd>/</kbd> busca um município · <kbd>M</kbd> liga o som · <kbd>Esc</kbd> fecha a ficha.</p>
-  <p class="fino">Fontes: IBGE (PAM, PPM, PEVS, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC). Todas pelo espelho do projeto rodado.</p>
+  <p class="fino">Para pôr o mapa em outra página, acrescente <kbd>embed=1</kbd> ao endereço: some tudo menos o mapa, com a cultura, o ano e o recorte que a URL já diz (<kbd>uf=RJ</kbd> mostra um estado, <kbd>mun=</kbd> aproxima um município).<code>&lt;iframe src="https://rafapolo.github.io/chao/?embed=1&amp;c=cafe&amp;a=2025&amp;uf=MG" width="100%" height="480" style="border:0" title="Chão"&gt;&lt;/iframe&gt;</code></p>
+  <p class="fino">Fontes: IBGE (PAM, PPM, PEVS, Censo Agropecuário, IPCA, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC). Todas pelo espelho do projeto rodado.</p>
 </dialog>
+<a id="embed-credito" target="_blank" rel="noopener" hidden></a>
 <div class="tip" id="tip"></div>
 <div class="rotulo-celular" id="rotulo-celular" aria-hidden="true"></div>
 <div id="carregando">carregando dados…</div>
@@ -563,6 +614,7 @@
 <script id="b-gente" type="text/plain" data-etapa="sob-demanda" data-src="dados/gente.eedea21298a9.bin"></script>
 <script id="b-imovel" type="text/plain" data-etapa="sob-demanda" data-src="dados/imovel.8dae424b0f3e.bin"></script>
 <script id="b-censo" type="text/plain" data-etapa="sob-demanda" data-src="dados/censo.d4d44bedd98e.bin"></script>
+<script id="b-plantar" type="text/plain" data-etapa="sob-demanda" data-src="dados/plantar.2a53d83abf28.bin"></script>
 <script>
 (async function () {
   'use strict';
@@ -578,6 +630,9 @@
     return { t };
   })();
   let tourAtivo = false;
+  // ?embed=1: só o mapa, para iframe (sem painel, legenda, linha do tempo nem ficha)
+  const EMBED = new URLSearchParams(location.search).get('embed') === '1';
+  if (EMBED) { document.body.classList.add('embed'); $('embed-credito').hidden = false; }
 
   /* ---------- leitura dos blocos ----------
      u32 tamanho do cabeçalho | cabeçalho JSON | arrays com os bytes em planos
@@ -790,7 +845,7 @@
   }
   // quantidade e valor: medidas que não são área, criações (sem área) e a ficha
   const MEDIDAS_QV = ['q', 'v', 'rend', 'dens', 'porcab'];
-  const precisaQV = () => est.mun >= 0 || (est.modo === 'pam' && !est.disputa
+  const precisaQV = () => (est.mun >= 0 && !EMBED) || (est.modo === 'pam' && !est.disputa
     && (MEDIDAS_QV.includes(est.metrica) || est.itens.some(i => !ITENS[i].area)));
   // os blocos sob demanda que o estado atual pede
   function blocosDoEstado() {
@@ -1601,6 +1656,7 @@
   const celular = () => matchMedia('(max-width: 600px)').matches;
   function areaUtil() {
     // o retângulo que sobra entre painel, ficha e linha do tempo
+    if (EMBED) return { x0: 0, y0: 0, x1: W, y1: H };
     if (celular()) return { x0: 0, y0: 50, x1: W, y1: H - 96 };
     const fichaAberta = $('ficha').classList.contains('aberta');
     // a legenda flutua à direita, ao lado da ficha quando ela está aberta
@@ -2346,6 +2402,13 @@
     if (uma) { $('leg-cultura').href = `cultura/${uma.slug}/`; $('leg-cultura').textContent = `Tudo sobre ${uma.nome.toLowerCase()} →`; }
     $('nota').innerHTML = NOTAS[est.modo]();
   }
+  // o rodapé do mapa embutido: o que está pintado, e o mesmo estado no mapa inteiro
+  function creditoEmbed() {
+    const p = new URLSearchParams(location.search);
+    p.delete('embed');
+    $('embed-credito').href = location.pathname + '?' + p;
+    $('embed-credito').textContent = `${tituloLegenda()} · ${$('ano-txt').textContent}${nomeRecorte() === 'Brasil' ? '' : ' · ' + nomeRecorte()} — Chão ↗`;
+  }
   function tituloLegenda() {
     const it = ITENS[est.itens[0]], nomes = nomeSelecao();
     const mt = [...$('metrica').options].find(o => o.value === est.metrica)?.text || '';
@@ -2533,6 +2596,7 @@
     if (emCelulas() || est.glebas) CEL = celulasAtuais();
     if (est.modo === 'pam') montaLegenda();   // a contagem e os totais da árvore mudam a cada ano
     desenhaFaixa(); pede(); gravaUrl();
+    if (EMBED) creditoEmbed();
     if (est.mun >= 0) montaFicha();
   }
   $('ano').addEventListener('input', e => {
@@ -2634,6 +2698,7 @@
   let legendaAuto = false;
   function seleciona(m) {
     est.mun = m;
+    if (EMBED) { gravaUrl(); return pede(); }
     const f = $('ficha');
     if (m < 0) {
       f.classList.remove('aberta'); f.innerHTML = ''; fichaChave = '';
@@ -2675,9 +2740,9 @@
   /* Crédito e economia na ficha: pedem os blocos da 3ª etapa ao abrir a ficha */
   /* Os blocos da 3ª etapa não são baixados só porque a ficha abriu: cada seção
      aparece se o bloco já veio (pelo modo, ou pelo botão no fim da ficha). */
-  const EXTRAS = ['credrs', 'econ', 'terra', 'fogo', 'clima', 'calend', 'mercado', 'emis', 'gente', 'imovel', 'censo'];
+  const EXTRAS = ['credrs', 'econ', 'terra', 'fogo', 'clima', 'calend', 'mercado', 'emis', 'gente', 'imovel', 'censo', 'plantar'];
   const NOME_EXTRA = { credrs: 'crédito', econ: 'economia', terra: 'desmatamento e terra', fogo: 'fogo', clima: 'clima',
-    mercado: 'exportação', emis: 'emissões', gente: 'trabalho e famílias', calend: 'calendário', imovel: 'imóvel (CAR)', censo: 'censo agropecuário' };
+    mercado: 'exportação', emis: 'emissões', gente: 'trabalho e famílias', calend: 'calendário', imovel: 'imóvel (CAR)', censo: 'censo agropecuário', plantar: 'o que plantar e pares' };
   /* Calendário na ficha: uma linha por cultura (as 6 com mais operações datadas),
      12 colunas de mês; a opacidade de cada célula é a parte das operações que
      planta (cor cheia) ou colhe (contorno) naquele mês. */
@@ -2742,6 +2807,178 @@
     }
     return l;
   }
+  /* ---------- o que plantar aqui e comparação com pares (bloco plantar) ----------
+     Seções próprias da ficha. Tudo da PAM de 5 anos, em R$ do último ano: p_ha é R$ por
+     hectare colhido e p_t o preço × 1000 por unidade do item (t ou mil frutos). */
+  const PEQUENA = 3;   // a PAM arredonda a área para o hectare: abaixo disto, R$/m² é ruído
+  let cachePlantar = { chave: '' };
+  function vizinhosDe(m) {
+    const A = SOB.plantar.A;
+    let o = 0;
+    for (let k = 0; k < m; k++) o += A.viz_n[k];
+    return [...A.viz.subarray(o, o + A.viz_n[m])];
+  }
+  // meses de pico (metade do maior ou mais) em faixas: "set–nov", que podem virar o ano;
+  // um mês de buraco entre dois de pico conta como pico
+  function mesesPico(v) {
+    const mx = Math.max(...v), pico = v.map(x => mx > 0 && x >= mx / 2);
+    const on = pico.map((x, i) => x || (pico[(i + 11) % 12] && pico[(i + 1) % 12]));
+    if (!on.some(Boolean)) return '';
+    if (on.every(Boolean)) return 'o ano todo';
+    const f = [];
+    for (let i = 0; i < 12; i++) if (on[i] && !on[(i + 11) % 12]) {
+      let j = i;
+      while (on[(j + 1) % 12]) j++;
+      f.push(i === j ? MESES[i] : `${MESES[i]}${j === i + 1 ? ' e ' : '–'}${MESES[j % 12]}`);
+    }
+    return f.join(', ');
+  }
+  const sinal = x => { const p = Math.round((x - 1) * 100); return `${p > 0 ? '+' : p < 0 ? '−' : ''}${fmt(Math.abs(p))}%`; };
+  const reais = v => fmt(v, 2) === '—' ? '—' : v.toLocaleString('pt-BR', { minimumFractionDigits: v < 100 ? 2 : 0, maximumFractionDigits: v < 100 ? 2 : 0 });
+  function linhaLavoura(r) {
+    const A = SOB.plantar.A, n = A.p_n[r] % 6, n0 = A.p_n[r] / 6 | 0, nq = A.p_nq[r] % 6, nq0 = A.p_nq[r] / 6 | 0;
+    return { i: A.p_i[r], m: A.p_m[r], anos: A.p_anos[r], n, soma: LUT[A.p_area[r]], area: LUT[A.p_area[r]] / n,
+      m2: LUT[A.p_ha[r]] / 1e4, kg: LUT[A.p_t[r]] / 1e6,
+      // tendência só com 3 anos ou mais em cada metade da década
+      tArea: n >= 3 && n0 >= 3 ? LUT[A.p_area[r]] / n / (LUT[A.p_area0[r]] / n0) : 0, area0: n0 ? LUT[A.p_area0[r]] / n0 : 0,
+      tPreco: nq >= 3 && nq0 >= 3 ? LUT[A.p_t[r]] / LUT[A.p_t0[r]] : 0 };
+  }
+  function dadosPlantar(m) {
+    const chave = m + '|' + !!SOB.calend;
+    if (cachePlantar.chave === chave) return cachePlantar;
+    const { A, meta } = SOB.plantar, viz = vizinhosDe(m), vs = new Set(viz), por = new Map();
+    for (let r = 0; r < A.p_m.length; r++) {
+      const meu = A.p_m[r] === m;
+      if (!meu && !vs.has(A.p_m[r])) continue;
+      const l = linhaLavoura(r), e = por.get(l.i) || { i: l.i, aqui: null, viz: [] };
+      if (meu) e.aqui = l; else e.viz.push(l);
+      por.set(l.i, e);
+    }
+    // calendário do SICOR: as datas daqui, ou a soma dos vizinhos (células já publicadas)
+    const cal = new Map();
+    if (SOB.calend) {
+      const C = SOB.calend.A;
+      for (let r = 0; r < C.p.length; r++) {
+        const meu = C.m[r] === m;
+        if (!meu && !vs.has(C.m[r])) continue;
+        const k = (meu ? 'a' : 'v') + C.p[r] + (C.f[r] ? 'c' : 'p');
+        if (!cal.has(k)) cal.set(k, Array(12).fill(0));
+        cal.get(k)[C.mes[r] - 1] += C.n[r];
+      }
+    }
+    const meses = i => {
+      const ps = meta.sicor[i] || [];
+      for (const q of ['a', 'v']) {
+        const soma = f => Array.from({ length: 12 }, (_, k) => ps.reduce((s, p) => s + (cal.get(q + p + f)?.[k] || 0), 0));
+        const planta = mesesPico(soma('p'));
+        if (planta) return { planta, colhe: mesesPico(soma('c')), viz: q === 'v' };
+      }
+      return null;
+    };
+    const lista = [...por.values()].map(e => {
+      // nos vizinhos: receita somada ÷ área somada, para talhão pequeno não puxar a conta
+      const sa = e.viz.reduce((s, l) => s + l.soma, 0), rec = e.viz.reduce((s, l) => s + l.soma * l.m2, 0);
+      const cq = e.viz.filter(l => l.kg > 0), pq = cq.reduce((s, l) => s + l.soma * l.m2 / l.kg, 0);
+      e.vm2 = sa > 0 ? rec / sa : NaN;
+      e.vkg = pq > 0 ? cq.reduce((s, l) => s + l.soma * l.m2, 0) / pq : NaN;
+      e.ref = e.aqui || { area: e.viz.reduce((s, l) => s + l.area, 0), m2: e.vm2, kg: e.vkg, anos: Math.max(...e.viz.map(l => l.anos)), tArea: 0, tPreco: 0 };
+      if (!e.aqui) {
+        const ta = e.viz.filter(l => l.tArea);
+        if (ta.length) e.ref.tArea = ta.reduce((s, l) => s + l.area, 0) / ta.reduce((s, l) => s + l.area0, 0);
+        e.ref.tPreco = mediana(e.viz.filter(l => l.tPreco).map(l => l.tPreco)) || 0;
+      }
+      e.pequena = e.ref.area < PEQUENA;
+      e.viz.sort((x, y) => y.m2 - x.m2 || x.m - y.m);
+      e.meses = meses(e.i);
+      return e;
+    }).sort((x, y) => x.pequena - y.pequena || y.ref.m2 - x.ref.m2 || x.i - y.i);
+    return cachePlantar = { chave, viz, lista };
+  }
+  let plantarTodas = false;
+  function fichaPlantar(m) {
+    const h3 = '<h3>O que plantar aqui</h3>';
+    if (!SOB.plantar) return h3 + `<button class="carrega-plantar">${PROMESSAS.has('plantar') ? 'carregando…' : 'Ver as lavouras daqui e dos vizinhos por R$/m², e o município ao lado dos pares'}</button>`;
+    const { viz, lista } = dadosPlantar(m), U = SOB.plantar.meta.ano;
+    if (!lista.length) return h3 + '<div class="vazio">Nenhuma lavoura com valor na PAM, aqui ou nos vizinhos, nos últimos cinco anos.</div>';
+    const linha = e => {
+      const it = ITENS[e.i], r = e.ref, un = it.un === 't' ? 'kg' : 'fruto', p = [];
+      if (r.kg > 0) p.push(`R$ ${reais(r.kg)}/${un}`);
+      p.push(`${curto(r.area)} ha${e.aqui ? '' : ' nos vizinhos'}`);
+      if (r.tArea) p.push(`área ${sinal(r.tArea)}`);
+      if (r.tPreco) p.push(`preço ${sinal(r.tPreco)}`);
+      if (e.meses) p.push(`planta ${e.meses.planta}${e.meses.colhe ? ', colhe ' + e.meses.colhe : ''}${e.meses.viz ? ' (datas dos vizinhos)' : ''}`);
+      const marca = (r.anos <= 2 ? ` · <em title="a lavoura só tem ${r.anos === 1 ? 'um ano' : 'dois anos'} na PAM">série curta</em>` : '') + (e.pequena ? ` · <em title="a PAM arredonda a área para o hectare">área pequena</em>` : '');
+      const vz = e.viz.filter(l => l.area >= PEQUENA).slice(0, 3).map(l => `${M.mun.nome[l.m]} ${reais(l.m2)}`).join(', ');
+      return `<div class="pl"><a href="cultura/${it.slug}/">${it.nome}</a><span class="forte">${e.aqui ? reais(e.aqui.m2) : '—'}</span><span>${reais(e.vm2)}</span>
+        <small>${p.join(' · ')}${marca}${vz ? `<br>R$/m² nos vizinhos: ${vz}` : ''}</small></div>`;
+    };
+    let h = h3 + `<div class="nota" style="margin:0 0 8px">R$ por m² colhido: média de ${U - 4} a ${U}, em R$ de ${U} (IPCA). <b>É valor bruto da produção, não lucro</b>: não desconta custo nem perda depois da colheita.</div>
+      <div class="pl cab"><b>Lavoura</b><span>aqui</span><span>${viz.length === 1 ? '1 vizinho' : viz.length + ' vizinhos'}</span></div>`;
+    h += lista.slice(0, 8).map(linha).join('');
+    if (lista.length > 8) h += `<div class="pl-resto${plantarTodas ? ' todas' : ''}">${lista.slice(8).map(linha).join('')}</div><button class="pl-mais imprimir" aria-expanded="${plantarTodas}">${plantarTodas ? 'Mostrar só as 8 primeiras' : `Mostrar as ${lista.length} lavouras`}</button>`;
+    h += `<div class="nota">Vizinhos: ${viz.length ? viz.map(v => M.mun.nome[v]).join(', ') : 'nenhum município faz divisa'}. Área e preço: média de ${U - 4}–${U} contra ${U - 9}–${U - 5}, preço já sem a inflação. “Série curta”: só 1 ou 2 anos na PAM. Lavoura com menos de ${PEQUENA} ha vai para o fim, porque a PAM arredonda a área.${SOB.calend ? ' Meses: datas do custeio no SICOR.' : ''} Fonte: IBGE (PAM).</div>`;
+    return h;
+  }
+  const mediana = v => {
+    const s = v.filter(Number.isFinite).sort((x, y) => x - y), n = s.length;
+    return n ? (s[(n - 1) >> 1] + s[n >> 1]) / 2 : NaN;
+  };
+  let cachePares = { m: -1 };
+  function medianasPares(m) {
+    if (cachePares.m === m) return cachePares.linhas;
+    const { A, meta } = SOB.plantar, viz = vizinhosDe(m), uf = [], bio = [];
+    for (let k = 0; k < NM; k++) {
+      if (k === m) continue;   // os pares são os outros
+      if (M.mun.uf[k] === M.mun.uf[m]) uf.push(k);
+      if (M.mun.bioma[k] === M.mun.bioma[m]) bio.push(k);
+    }
+    return (cachePares = { m, linhas: meta.pares.map((p, k) => {
+      const v = x => LUT[A['c' + k][x]] / 100;
+      return { ...p, aqui: v(m), viz: mediana(viz.map(v)), uf: mediana(uf.map(v)), bio: mediana(bio.map(v)) };
+    }) }).linhas;
+  }
+  function fichaPares(m) {
+    if (!SOB.plantar) return '';
+    const f = (v, un) => !Number.isFinite(v) ? '—' : un === '%' ? fmt(v, v < 10 ? 1 : 0) + '%' : curto(v);
+    const linhas = medianasPares(m).filter(p => Number.isFinite(p.aqui));
+    if (!linhas.length) return '';
+    return `<h3>Comparação com pares</h3><table class="pares"><thead><tr><th></th><th>aqui</th><th>vizinhos</th><th>${M.mun.uf[m]}</th><th>bioma</th></tr></thead><tbody>` +
+      linhas.map(p => `<tr><th scope="row">${p.nome}${p.un === 'R$' && !p.nome.includes('R$') ? ' (R$)' : ''} <small>${p.ano}</small></th><td>${f(p.aqui, p.un)}</td><td>${f(p.viz, p.un)}</td><td>${f(p.uf, p.un)}</td><td>${f(p.bio, p.un)}</td></tr>`).join('') +
+      `</tbody></table><div class="nota">Vizinhos, ${M.mun.uf[m]} e bioma (${M.mun.bioma[m] || '—'}): a mediana dos outros municípios. O crédito é só o de recurso controlado ou equalizado, o único com município.</div>`;
+  }
+  /* ---------- relatório para imprimir: a própria ficha ----------
+     O botão baixa o que falta e chama a impressão; o Ctrl+P imprime o que já veio. */
+  let imprimindo = false, preparando = false;
+  const BLOCOS_RELATORIO = [...EXTRAS, 'prodqv'];
+  function cabecalhoImpressao(m) {
+    const faltam = EXTRAS.filter(id => !SOB[id]).map(id => NOME_EXTRA[id]);
+    return `<div class="so-impressao"><b>Chão · relatório do município</b> · https://rafapolo.github.io/chao/?mun=${M.mun.id[m]}<br>
+      Impresso em ${new Date().toLocaleDateString('pt-BR')}. Ano escolhido no mapa: ${est.ano}. Dados até: PAM ${M.anos.pam}, PPM e PEVS ${M.anos.prod[1]}, MapBiomas ${M.anos.mb[1]}, SICOR safra ${M.anos.safra.at(-1)}/${String(M.anos.safra.at(-1) + 1).slice(2)}, Censo Agropecuário 2017, CAR out/2025. Os outros anos vêm em cada seção, e as fontes, no fim.${faltam.length ? '<br>Fora deste relatório, por não ter sido baixado: ' + faltam.join(', ') + '.' : ''}</div>`;
+  }
+  async function imprimeRelatorio() {
+    if (preparando) return;
+    const m = est.mun;
+    preparando = true; montaFicha();
+    garante(BLOCOS_RELATORIO, true);
+    await Promise.allSettled([segunda, ...BLOCOS_RELATORIO.map(id => SOB[id] || PROMESSAS.get(id))]);
+    preparando = false;
+    if (est.mun < 0) return;
+    montaFicha();
+    if (est.mun === m) print();
+  }
+  addEventListener('beforeprint', () => {
+    if (est.mun < 0 || EMBED || imprimindo) return;
+    imprimindo = true;
+    document.documentElement.classList.add('imprime');
+    lerCores(); montaFicha();
+  });
+  addEventListener('afterprint', () => {
+    if (!imprimindo) return;
+    imprimindo = false;
+    document.documentElement.classList.remove('imprime');
+    lerCores(); montaFicha(); pede();
+    requestAnimationFrame(marcaTema);
+  });
   function fichaSeries(m, a) {
     let h = '';
     for (const [id, def] of Object.entries(SERIES)) {
@@ -2948,8 +3185,8 @@
       const chave = h3.textContent.replace(/[\d/–→,.]+/g, '').trim();
       s.innerHTML = h3.innerHTML; d.append(s);
       d.dataset.sec = temaFicha(h3.textContent); d.dataset.chave = chave;
-      d.open = !FECHADAS.has(chave);
-      d.ontoggle = () => { d.open ? FECHADAS.delete(chave) : FECHADAS.add(chave); };
+      d.open = imprimindo || !FECHADAS.has(chave);
+      if (!imprimindo) d.ontoggle = () => { d.open ? FECHADAS.delete(chave) : FECHADAS.add(chave); };
       while (h3.nextSibling && !(h3.nextSibling.nodeName === 'H3' || h3.nextSibling.classList?.contains('fontes') || h3.nextSibling.classList?.contains('carrega-extras'))) d.append(h3.nextSibling);
       h3.replaceWith(d);
     }
@@ -2986,13 +3223,14 @@
   let fichaChave = '', alvoFicha = '';
   function montaFicha() {
     const m = est.mun, f = $('ficha');
-    if (m < 0) return;
+    if (m < 0 || EMBED) return;
     const km2 = M.mun.km2[m], rural = RURAL_KM2[m], a = est.ano;
     const aP = Math.min(a, M.anos.pam);
     let h = `<div class="cab-ficha"><button class="fechar" aria-label="Fechar ficha">×</button>
       <h2>${M.mun.nome[m]}</h2>
       <div class="sub">${M.mun.uf[m]} · ${M.mun.bioma[m] || '—'} · ${fmt(km2)} km² · código IBGE ${M.mun.id[m]}</div>
-      <nav class="temas" aria-label="Temas da ficha"></nav></div>`;
+      <button class="imprimir" id="imprimir" ${preparando ? 'disabled' : ''}>${preparando ? 'baixando os dados…' : 'Imprimir relatório'}</button>
+      <nav class="temas" aria-label="Temas da ficha"></nav></div>${imprimindo ? cabecalhoImpressao(m) : ''}`;
 
     h += `<h3>Área do município</h3><div class="kv">
       <span>Rural (o que sobra)</span><span>${fmt(rural)} km² · ${fmt(rural / km2 * 100, 0)}%</span>
@@ -3023,6 +3261,8 @@
         if (x0 > 0 && x1 > 0) h += `<div class="nota">Previsão do LSPA para ${M.mun.uf[m]} (${lspaMes()}): ${ITENS[iL].nome.toLowerCase()} de ${curto(x0)} ha em ${l0} para ${curto(x1)} ha em ${l1} (${x1 >= x0 ? '+' : ''}${fmt((x1 / x0 - 1) * 100, 1)}% de área).</div>`;
       }
     } else h += '<div class="vazio">Nenhuma lavoura declarada.</div>';
+
+    h += fichaPlantar(m) + fichaPares(m);
 
     // série: declarado × satélite. O select troca a cultura só aqui, sem mexer no mapa;
     // sem escolha, segue a cultura do mapa (ou a que vence, em lavoura principal)
@@ -3161,7 +3401,7 @@
         <div class="nota">Área declarada pelo próprio dono e não conferida; imóveis se sobrepõem, então a soma pode passar da área do município.</div>`;
     }
     }
-    h += `<div class="fontes">Fontes: IBGE (PAM, PPM, PEVS, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC).</div>`;
+    h += `<div class="fontes">Fontes: IBGE (PAM, PPM, PEVS, Censo Agropecuário, IPCA, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC).</div>`;
     const chave = m + '|' + est.modo, topo = f.scrollTop;
     // a seção no alto antes de remontar: bloco que chega acrescenta seção acima, e a
     // rolagem acompanha a seção, não os pixels
@@ -3185,6 +3425,11 @@
     f.querySelector('.fechar').onclick = () => seleciona(-1);
     const ce = f.querySelector('#carrega-extras');
     if (ce) ce.onclick = () => { ce.textContent = 'carregando…'; ce.disabled = true; garante(EXTRAS, true); };
+    f.querySelector('#imprimir').onclick = imprimeRelatorio;
+    const cp = f.querySelector('.carrega-plantar');
+    if (cp) cp.onclick = () => { cp.textContent = 'carregando…'; garante(['plantar', 'calend'], true); };
+    const pm = f.querySelector('.pl-mais');
+    if (pm) pm.onclick = () => { plantarTodas = !plantarTodas; montaFicha(); };
     const sel = f.querySelector('#serie-item');
     if (sel) sel.onchange = e => { itemFicha = +e.target.value; montaFicha(); };
   }
@@ -3193,6 +3438,7 @@
   function gravaUrl() {
     if (tourAtivo) return;   // o tour devolve o estado de antes ao parar e grava então
     const p = new URLSearchParams();
+    if (EMBED) p.set('embed', '1');
     if (est.modo !== 'pam') p.set('f', est.modo);
     p.set('c', unidades().map(u => u.n >= 0 ? 'f:' + ARVORE[u.n].slug : ITENS[u.itens[0]].slug).join(','));
     p.set('a', est.ano);
@@ -3214,7 +3460,7 @@
   function leUrl() {
     const p = new URLSearchParams(location.search);
     // a página sem parâmetros abre na lavoura principal: o mapa por família, com a árvore
-    if (![...p.keys()].length) est.disputa = true;
+    if (![...p.keys()].some(k => k !== 'embed')) est.disputa = true;
     if (MODOS.some(md => md.id === p.get('f'))) est.modo = p.get('f');
     // c=f:cereais é a família inteira (os itens dela que o modo mostra)
     const cs = (p.get('c') || '').split(',').flatMap(s => {
@@ -3249,7 +3495,7 @@
     iniciaMapb();
   }
   const precisaTudo = est.modo !== 'pam' || est.glebas || MEDIDAS_QV.includes(est.metrica)
-    || est.itens.some(i => !ITENS[i].area) || munUrl >= 0;
+    || est.itens.some(i => !ITENS[i].area) || (munUrl >= 0 && !EMBED);
   if (precisaTudo) {
     // um estado de URL que precisa da 2ª etapa ou de blocos da 3ª espera por eles antes de desenhar
     if (munUrl >= 0) est.mun = munUrl;
@@ -3265,7 +3511,7 @@
   enquadraRecorte();
   aoMudarSelecao();
   if (munUrl >= 0) { seleciona(munUrl); voaPara(GEO.caixa.slice(4 * munUrl, 4 * munUrl + 4)); }
-  addEventListener('resize', () => { redimensiona(); enquadraRecorte(); desenhaFaixa(); inertes(); });
+  addEventListener('resize', () => { redimensiona(); enquadraRecorte(); if (EMBED && est.mun >= 0) voaPara(GEO.caixa.slice(4 * est.mun, 4 * est.mun + 4)); desenhaFaixa(); inertes(); });
   inertes();
   $('carregando').remove();
   pede();
@@ -3850,7 +4096,7 @@
      com os dados completos */
   const gancho = () => {
     if (window.__testes) window.__testes({ get serieNacional() { return serieNacional; }, voaPara, get ROTULOS() { return ROTULOS; }, get PONTOS() { return PONTOS; }, get CEL() { return CEL; }, CRV, noRecorte, est, VAL, CAT, M, ITENS, serieItem, calcula, GEO, CRED, defineAno, seleciona, municipioEm, vista, AMC, MEMBROS, RURAL_KM2,
-      carrega, garante, get CONT() { return CONT; }, get SOB() { return SOB; }, get CAD() { return CAD; }, MALHA });
+      carrega, garante, get CONT() { return CONT; }, get SOB() { return SOB; }, get CAD() { return CAD; }, MALHA, dadosPlantar, medianasPares, imprimeRelatorio });
   };
   if (pronto) gancho();
   else segunda.then(blocos => {

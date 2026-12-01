@@ -96,5 +96,27 @@
   "mun": "5107925",
   "ano": 2021,
   "va_agro": 4271404000.0
+ },
+ "plantar": {
+  "mun": "3303401",
+  "vizinhos": [
+   "Bom Jardim",
+   "Cachoeiras de Macacu",
+   "Casimiro de Abreu",
+   "Duas Barras",
+   "Macaé",
+   "Silva Jardim",
+   "Sumidouro",
+   "Teresópolis",
+   "Trajano de Moraes"
+  ],
+  "morango": {
+   "m2": 110.93500000000002,
+   "kg": 20.17
+  },
+  "tomate": {
+   "m2": 30.045255137598318,
+   "kg": 4.304859303319109
+  }
  }
 }
