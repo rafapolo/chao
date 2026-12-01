@@ -60,6 +60,12 @@ test("todo link interno existe, e o índice, o sitemap e o mapa levam às págin
   expect(mapa).toContain("cultura/${ITENS[i].slug}/");
 });
 
+test("as páginas estão no git (o Pages publica o que foi commitado, não o disco)", () => {
+  // um "index.html" solto no .gitignore já deixou as 84 de fora (2026-12-01)
+  const ign = Bun.spawnSync(["git", "check-ignore", "site/cultura/soja/index.html", "site/cultura/index.html"], { cwd: RAIZ });
+  expect(ign.stdout.toString().trim()).toBe("");
+});
+
 test("os slugs das páginas com link ao mapa existem no mapa", () => {
   const com = slugs.filter(s => html(s).includes('href="../../?c='));
   expect(com.length).toBe(69);   // as 14 que estreiam em 2025 ainda não estão no mapa

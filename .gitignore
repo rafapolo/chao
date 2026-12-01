@@ -6,4 +6,4 @@ __pycache__/
 testes/_*.ts
 .superpowers/
 dist/
-index.html
+/index.html
