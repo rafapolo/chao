@@ -293,6 +293,11 @@
   .kv small { color: var(--ink-3); font-size: 10.5px; }
   .ficha svg { display: block; width: 100%; overflow: visible; }
   .ficha .sel-ficha { width: 100%; margin-bottom: 8px; padding: 5px 6px; border-radius: 6px; border: 1px solid var(--linha); background: var(--fundo); }
+  .ficha .kv.seg { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 6px 10px; }
+  .ficha .form-seguro { display: grid; gap: 8px; margin-bottom: 8px; }
+  .ficha .form-seguro label { display: grid; gap: 2px; font-size: 12px; color: var(--ink-2); }
+  .ficha .form-seguro input { padding: 6px; border-radius: 6px; border: 1px solid var(--linha); background: var(--fundo); color: var(--ink); font: 16px "Mono", monospace; min-width: 0; }
+  .ficha .form-seguro input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
   .ficha .vazio { color: var(--ink-3); font-size: 12px; }
   .ficha .fontes { margin-top: 18px; color: var(--ink-3); font-size: 11px; }
   .ficha .carrega-extras { display: block; width: 100%; margin-top: 14px; padding: 9px 10px; border-radius: 6px; cursor: pointer;
@@ -445,7 +450,7 @@
   <header>
     <h1>Chão</h1>
     <button class="recolhe" id="recolhe-painel" aria-expanded="true" aria-controls="painel" aria-label="Recolher os filtros"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 9L7 4.5 11.5 9"/></svg></button>
-    <p>O campo brasileiro, município a município: produção, terra, dinheiro, clima e gente. <a href="cultura/">83 culturas, uma a uma</a></p>
+    <p>O campo brasileiro, município a município: produção, terra, dinheiro, clima e gente. <a href="cultura/">83 culturas, uma a uma</a> · <a href="series/">séries em CSV</a></p>
   </header>
   <div class="rolagem">
     <div class="secao">
@@ -563,6 +568,8 @@
 <script id="b-gente" type="text/plain" data-etapa="sob-demanda" data-src="dados/gente.eedea21298a9.bin"></script>
 <script id="b-imovel" type="text/plain" data-etapa="sob-demanda" data-src="dados/imovel.8dae424b0f3e.bin"></script>
 <script id="b-censo" type="text/plain" data-etapa="sob-demanda" data-src="dados/censo.d4d44bedd98e.bin"></script>
+<script id="b-produt" type="text/plain" data-etapa="sob-demanda" data-src="dados/produt.b344343e2f1a.bin"></script>
+<script id="b-risco" type="text/plain" data-etapa="sob-demanda" data-src="dados/risco.e4363e7536dd.bin"></script>
 <script>
 (async function () {
   'use strict';
@@ -881,6 +888,7 @@
     { id: 'sat', nome: 'Satélite', sub: 'MapBiomas · 1985–2025', sec: 'Produção' },
     { id: 'cmp', nome: 'Satélite × declarado', sub: '1985–2024', sec: 'Produção' },
     { id: 'cal', nome: 'Calendário', sub: 'plantio e colheita · SICOR', sec: 'Produção', blocos: ['calend'] },
+    { id: 'produt', nome: 'Produtividade', sub: 'desvio da tendência · PAM', sec: 'Produção', blocos: ['produt'] },
     { id: 'exp', nome: 'Expansão', sub: 'de onde veio · por década', sec: 'Terra' },
     { id: 'desm', nome: 'Desmatamento', sub: 'PRODES, DETER, IBAMA', sec: 'Terra', blocos: ['terra'] },
     { id: 'emis', nome: 'Emissões', sub: 'SEEG · 1990–2024', sec: 'Terra', blocos: ['emis'] },
@@ -889,6 +897,7 @@
     { id: 'cred', nome: 'Crédito rural', sub: 'SICOR, ESTBAN, BNDES', sec: 'Dinheiro', blocos: ['credrs'] },
     { id: 'econ', nome: 'Economia', sub: 'PIB municipal · 1999–2021', sec: 'Dinheiro', blocos: ['econ'] },
     { id: 'expo', nome: 'Exportação', sub: 'Trase, Comex', sec: 'Dinheiro', blocos: ['mercado'] },
+    { id: 'risco', nome: 'Risco do município', sub: 'perda, seca, fogo, desmatamento', sec: 'Dinheiro', blocos: ['risco'] },
     { id: 'clima', nome: 'Clima', sub: 'chuva e calor · SISAM, INMET', sec: 'Clima e fogo', blocos: ['clima'] },
     { id: 'perda', nome: 'Perdas', sub: 'Proagro · 2012–2025', sec: 'Clima e fogo' },
     { id: 'gs', nome: 'Garantia-Safra', sub: 'semiárido · 2013–2026', sec: 'Clima e fogo', blocos: ['contornos'] },
@@ -949,7 +958,7 @@
       }
       case 'econ': return SOB.econ?.meta.anos || [1999, 2021];
       case 'cal': return [2012, 2025];
-      case 'expo': case 'emis': case 'trab': case 'social': case 'imovel': case 'censo':
+      case 'expo': case 'emis': case 'trab': case 'social': case 'imovel': case 'censo': case 'produt': case 'risco':
         return SOB[SERIES[est.modo].bloco]?.meta.series[est.metrica]?.anos || [2000, 2024];
       case 'desm': {
         const A = SOB.terra?.meta.anos;
@@ -988,7 +997,9 @@
     if (SERIES[est.modo]) {
       // medida cuja série não veio no bloco (ex.: uso do solo antes do zonal) não aparece
       const B = SOB[SERIES[est.modo].bloco];
-      return SERIES[est.modo].medidas.filter(([k]) => !B || B.meta.series[k]).map(([k, n]) => [k, n]);
+      const ms = SERIES[est.modo].medidas.filter(([k]) => !B || B.meta.series[k]).map(([k, n]) => [k, n]);
+      // na produtividade, a lavoura do mapa vem primeiro
+      return est.modo === 'produt' ? ms.sort((x, y) => (y[0] === 'pd_' + it?.slug) - (x[0] === 'pd_' + it?.slug)) : ms;
     }
     if (est.modo === 'cal') return [['mes', 'Mês típico do plantio'], ['ciclo', 'Ciclo: do plantio ao fim da colheita (dias)'],
       ['safrinha', '% plantado de janeiro a abril (2ª safra)']];
@@ -1074,6 +1085,13 @@
       ['u_agro', 'Agropecuária dentro do CAR (MapBiomas, % da área do CAR)', '%'],
       ['rlvn', 'Reserva legal declarada ÷ vegetação nativa declarada (%)', '%'],
       ['ncar', 'Imóveis no CAR, sem cancelados', 'imóveis']] },
+    // uma medida por lavoura; as que não vieram no bloco somem da lista (pipeline/series_seguro.py)
+    produt: { bloco: 'produt', titulo: 'Produtividade', ficha: false, medidas: ITENS.filter(it => it.area).map(it =>
+      ['pd_' + it.slug, it.nome + ': desvio da tendência (%)', '%']) },
+    risco: { bloco: 'risco', titulo: 'Risco do município', ficha: false, medidas: [
+      ['rk', 'Índice de risco (0–100)', 'de 100'], ['rk_proagro', 'Nota: perda no Proagro', 'de 100'],
+      ['rk_seca', 'Nota: anos secos, 2000–2019', 'de 100'], ['rk_desm', 'Nota: desmatamento recente', 'de 100'],
+      ['rk_des', 'Nota: desastres reconhecidos, retrato de 2026', 'de 100'], ['rk_fogo', 'Nota: focos de calor', 'de 100']] },
   };
   const medidaSerie = () => SERIES[est.modo]?.medidas.find(([k]) => k === est.metrica);
   function valorSerie(B, k, m, ano) {
@@ -1126,7 +1144,7 @@
   const agrupavelSe = () => { const g = est.agrupa; est.agrupa = 'uf'; const r = agrupavel(); est.agrupa = g; return r; };
   function aditiva() {
     const mt = est.metrica;
-    if (['cmp', 'clima', 'cal'].includes(est.modo) || porArea()) return false;
+    if (['cmp', 'clima', 'cal', 'produt', 'risco'].includes(est.modo) || porArea()) return false;
     if (['rend', 'porcab', 'vpa', 'mes', 'ciclo', 'safrinha', 'lib', 'desc', 'pj', 'top10', 'coopcred', 'coop', 'car', 'pronaf'].includes(mt)) return false;
     return true;
   }
@@ -1144,7 +1162,7 @@
     const s = new Float64Array(NGr), w = new Float64Array(NGr), tem = new Uint8Array(NGr);
     const peso = porArea(), soma = aditiva();
     for (let m = 0; m < NM; m++) {
-      const g = grupoDe(m), v = VAL[m], ok = Number.isFinite(v) && (v !== 0 || est.metrica === 'caged');
+      const g = grupoDe(m), v = VAL[m], ok = Number.isFinite(v) && (v !== 0 || est.metrica === 'caged' || ['produt', 'risco'].includes(est.modo));
       if (peso) { s[g] += (ok ? v : 0) * peso[m]; w[g] += peso[m]; if (ok) tem[g] = 1; }
       else if (ok) { s[g] += soma ? v : v * RURAL_KM2[m]; w[g] += RURAL_KM2[m]; tem[g] = 1; }
     }
@@ -1313,7 +1331,7 @@
   /* Clima: por município (SISAM) ou em pontos (estações do INMET, PONTOS). A
      anomalia é a chuva do ano contra a média de 2000–2019 da mesma fonte. */
   let PONTOS = [];
-  const DIVERGENTE = () => (est.modo === 'clima' && (est.metrica === 'anom' || est.metrica === 'estanom')) || (est.modo === 'trab' && est.metrica === 'caged');
+  const DIVERGENTE = () => (est.modo === 'clima' && (est.metrica === 'anom' || est.metrica === 'estanom')) || (est.modo === 'trab' && est.metrica === 'caged') || est.modo === 'produt';
   const emPontos = () => est.modo === 'clima' && (est.metrica === 'est' || est.metrica === 'estanom');
   /* LSPA: depois da última PAM, a previsão da safra por UF (levantamento mensal do IBGE). Só
      na soma de lavouras em % da área rural: a UF inteira pinta com a mesma cor, e em ha ou t
@@ -1497,6 +1515,7 @@
   function refazEscala() {
     if (est.modo === 'cmp') { quebras = [-1, -0.5, -0.15, 0.15, 0.5, 1]; return; }
     if (DIVERGENTE() && est.modo === 'clima') { quebras = [-40, -20, -7, 7, 20, 40]; calcula(); return; }
+    if (est.modo === 'produt') { quebras = [-30, -15, -5, 5, 15, 30]; calcula(); return; }
     if (DIVERGENTE()) {
       // saldo de vagas: quebras simétricas pelos quantis do valor absoluto de todos os anos
       const [a0, a1] = anosDoModo(), abs = [];
@@ -1918,7 +1937,8 @@
         const at = SOB.gente.meta.atividades[SOB.gente.A.le_ativ[m]];
         return fmt(v) + ' ' + ms[2] + (at ? ' · ' + at : '');
       }
-      if (!Number.isFinite(v)) return 'sem registro';
+      if (!Number.isFinite(v)) return est.modo === 'risco' ? 'sem dado para a nota (não quer dizer risco zero)' : 'sem registro';
+      if (est.modo === 'produt') return (v > 0 ? '+' : '') + fmt(v, 0) + '% da tendência' + (v <= -30 ? ' · perda' : '');
       return ms[2] === 'US$' || ms[2] === 'R$' ? ms[2] + ' ' + curto(v) : (est.metrica === 'caged' && v > 0 ? '+' : '') + curto(v) + ' ' + ms[2];
     }
     if (!(v > 0)) return 'sem registro';
@@ -1993,6 +2013,8 @@
     emis: '<path d="M4.5 13a3 3 0 0 1 .4-6 4.3 4.3 0 0 1 8.2 1A2.6 2.6 0 0 1 13 13z"/><path d="M7 10.5h1.6M10 9.7v1.6"/>',
     censo: '<circle cx="9" cy="5" r="2.4"/><path d="M4.5 15.5c0-2.8 2-4.8 4.5-4.8s4.5 2 4.5 4.8M2 16.5h14"/>',
     trab: '<path d="M3 15.5V9l6-4 6 4v6.5zM7 15.5v-4h4v4"/>',
+    produt: '<path d="M2 12.5l4-2.5 3 2 4-6 3 1.5"/><path d="M2 14.5l14-6.5" stroke-dasharray="2 2"/>',
+    risco: '<path d="M9 2l6 2.2v4.3c0 3.8-2.6 6.4-6 7.5-3.4-1.1-6-3.7-6-7.5V4.2z"/><path d="M9 6v4M9 12.2v.3"/>',
     imovel: '<path d="M2.5 15.5l2-9 6-3.5 5 4-1.5 8.5z"/><path d="M6 9.5l4 1.5 2.5-2"/>',
     social: '<circle cx="6.5" cy="6" r="2.2"/><circle cx="12" cy="7" r="1.8"/><path d="M2.5 15c0-2.6 1.8-4.5 4-4.5s4 1.9 4 4.5M10.5 11.2c.5-.3 1-.4 1.5-.4 1.9 0 3.5 1.6 3.5 4.2"/>',
     cred: '<ellipse cx="9" cy="5" rx="5.5" ry="2.2"/><path d="M3.5 5v4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V5M3.5 9v4c0 1.2 2.5 2.2 5.5 2.2s5.5-1 5.5-2.2V9"/>',
@@ -2306,7 +2328,7 @@
     el.innerHTML = html + '</div>' + (algum ? '' : '<div class="vazio">Nada com esse nome.</div>');
   }
   function montaLegenda() {
-    const comItens = !['perda', 'gs', 'cred', 'econ', 'desm', 'fogo', 'clima', 'expo', 'emis', 'trab', 'social', 'imovel', 'censo'].includes(est.modo);
+    const comItens = !['perda', 'gs', 'cred', 'econ', 'desm', 'fogo', 'clima', 'expo', 'emis', 'trab', 'social', 'imovel', 'censo', 'produt', 'risco'].includes(est.modo);
     $('alterna-disputa').hidden = est.modo !== 'pam';
     $('alterna-disputa').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', est.disputa === (b.dataset.d === '1')));
     $('busca-item').hidden = $('leg-arvore').hidden = !comItens;
@@ -2321,6 +2343,7 @@
     } else if (DIVERGENTE()) {
       html += `<div class="faixa">${COR.d.map(c => `<span style="background:${c}"></span>`).join('')}</div>
         <div class="rotulos">${est.modo === 'clima' ? '<span>mais seco</span><span>normal</span><span>mais chuvoso</span>'
+          : est.modo === 'produt' ? '<span>−30% ou pior: perda</span><span>tendência</span><span>+30%</span>'
           : `<span>fechou ${curto(-quebras[0])}+</span><span>zero</span><span>abriu ${curto(quebras[5])}+</span>`}</div>`;
     } else if (est.modo === 'cmp') {
       html += `<div class="faixa">${COR.d.map(c => `<span style="background:${c}"></span>`).join('')}</div>
@@ -2384,6 +2407,8 @@
     emis: () => `Emissões de gases de efeito estufa por município, em tCO₂e (GWP-AR5), estimadas pelo <b>SEEG</b> (Observatório do Clima): agropecuária (fermentação entérica do gado, solos e adubo, dejetos, arroz irrigado) e mudança de uso da terra (desmatamento e queima de vegetação), com a remoção por vegetação secundária e áreas protegidas.`,
     trab: () => `<b>RAIS</b>: empregos formais da agropecuária (subsetor IBGE 25) em 31 de dezembro; o emprego informal, a maior parte do trabalho no campo, não aparece. <b>CAGED</b>: admissões menos desligamentos na seção A da CNAE, de 2020 em diante (vermelho: fechou vagas). <b>CNEFE</b>: endereços de estabelecimentos agropecuários no Censo 2022. <b>CAFIR</b>: imóveis rurais ativos no cadastro da Receita, na data mais recente (a área do cadastro fica de fora: não fecha em nenhuma unidade). <b>Lista Suja</b> (MTE): empregadores flagrados com trabalho análogo ao de escravo e os trabalhadores resgatados, pelo ano da ação fiscal e só na agropecuária, na produção florestal e na pesca (CNAE 01 a 03). A lista só traz quem já foi julgado em processo administrativo, e começa nas ações fiscais de 2020: antes disso não há dado, o que não quer dizer zero. O município vem do endereço da fiscalização, não da sede da empresa. A lista é pública e nominal; aqui só entram as somas.`,
     censo: () => `<b>Censo Agropecuário 2017</b> (IBGE), o retrato mais recente de quem produz: um ano só, e a linha do tempo fica nele. <b>Estabelecimento</b> não é imóvel: um imóvel pode ter vários estabelecimentos, e um estabelecimento pode juntar vários imóveis. <b>Agricultura familiar</b> é a tipologia do Censo (Lei 11.326), não a DAP nem o CAF. Onde o município tem 1 ou 2 informantes, o IBGE não publica o número (sigilo, <b>X</b>): o município fica sem valor, não com zero. As porcentagens são do total de estabelecimentos do município.`,
+    produt: () => `Rendimento de uma lavoura contra a <b>tendência</b> dela no próprio município: regressão local robusta (LOWESS, janela de ±10 anos), para a melhora da técnica não esconder a perda nem a perda puxar a tendência. <b>−30% ou pior é ano de perda</b>. Nas temporárias, quantidade ÷ área <b>plantada</b>, de 1988 em diante: lavoura plantada e não colhida conta como rendimento zero. Nas permanentes, ÷ colhida. Precisa de 15 anos com 10 ha ou mais. Antes de o município existir, vale o território de origem (AMC). Escolha a lavoura em Medida. Fonte: PAM (IBGE), que em parte é estimativa do próprio IBGE: município pequeno repete o rendimento do vizinho. O café alterna safra boa e ruim, e isso aparece como perda. Em CSV: <a href="series/">séries em lote</a>.`,
+    risco: () => `Nota de 0 a 100 por componente (a posição do município entre os do país, 100 = mais risco) e a média ponderada. ${SOB.risco ? SOB.risco.meta.componentes.map(c => `<b>${c.nome}</b> (peso ${c.peso}; ${c.periodo}): ${c.como}.`).join(' ') : ''} <b>Sem valor não é risco zero</b>: o componente sem dado sai da conta e o peso vai para os outros. É uma ordem entre municípios, não uma probabilidade; os componentes medem períodos diferentes. Os valores por trás de cada nota estão na ficha e em <a href="series/">CSV</a>. O índice não usa dado de crédito.`,
     imovel: () => `Cruzamento pelo <b>imóvel rural do CAR</b> (SICAR, foto de 2025-10-15, sem cancelados), feito fora da página; aqui só entram somas por município, no município do imóvel. O CAR é <b>autodeclarado</b>, tem imóveis sobrepostos e a mesma foto vale para todas as safras: um imóvel inscrito em 2024 aparece como se existisse em 2016. <b>Crédito</b> (SICOR): a operação vai para o imóvel pelo código do CAR que ela informa (de 2019 em diante) ou, antes, pela gleba financiada, e o valor se reparte entre os imóveis da operação. Sem nenhum dos dois, entra a gleba da perda comunicada ao Proagro. <b>Desmatamento durante a operação</b>: polígono do PRODES ou aviso do DETER que se sobrepõe ao imóvel (a área se reparte pela interseção), entre a emissão e o vencimento. <b>Embargo vigente</b>: termo do IBAMA não cancelado, lavrado antes da emissão e sem desembargo até ela, ou embargo do ICMBio ou da SEMA-MT (que não publicam data de desembargo: vale da lavratura em diante; da SEMA-MT sai a parte que a lista de áreas desembargadas devolve com o mesmo termo). <b>Perda no Proagro</b>: área com perda comprovada em operação cujo imóvel teve desmatamento durante a operação ou embargo vigente. Cada soma de crédito só aparece com ${M.min_celula} ou mais operações e ${M.min_celula} ou mais imóveis. Na <b>grade de 0,25°</b> (~28 km; o imóvel entra na célula do seu centro), o mesmo vale por célula, e uma célula também cai quando, somada às outras publicadas, deixaria calcular por diferença o que o município esconde: a grade mostra parte do total (crédito com desmatamento em 2021: R$ 5,3 de 13,1 bi), e menos onde os imóveis são grandes e poucos por célula, como no Mato Grosso. <b>Uso do solo dentro do CAR</b>: a fração de cada classe do MapBiomas (coleção 10, 30 m) em cada imóvel, ano a ano de 2016 a 2024, vezes a área declarada. TI, UC de proteção integral, floresta pública não destinada (CNFP 2025, tipo B), Lista de Desmatamento Ilegal do Pará (SEMAS-PA; só com 5 ou mais imóveis atingidos no município), SIGEF (metade ou mais do imóvel coberta por parcela certificada), assentamento, análise do CAR (na Bahia, todo imóvel aparece como aguardando análise no SICAR federal, então ela fica sem dado) e camadas declaradas (reserva legal, vegetação nativa) são o retrato atual; as áreas somam imóvel a imóvel, então o CAR sobreposto conta mais de uma vez (na floresta pública não destinada, 42,8 mi ha somados contra no máximo 36,1 mi ha de floresta tocada). Crédito a imóvel do Pará com área na <b>Lista de Desmatamento Ilegal</b> desmatada antes da safra de emissão: R$ 32,9 mi em 2021 (0,7% do crédito ligado a CAR no estado) e cerca de R$ 98 mi de 2016 a 2025. É aproximado, porque a lista dá o ano do desmatamento, não a data do embargo, e com poucos imóveis por município não vira medida no mapa.`,
     social: () => `Famílias inscritas no <b>Cadastro Único</b> por grupo (agricultores familiares, pescadores artesanais, extrativistas, assentados) e em domicílio rural, no último mês de cada ano. <b>Seguro-Defeso</b>: pescadores artesanais pagos no período em que a pesca é proibida (Portal da Transparência), contados pelo NIS; município com menos de ${M.min_celula} não aparece. População estimada pelo IBGE.`,
     clima: () => `<b>SISAM</b> (INPE): chuva e temperatura por município, de 2000 a 2019, a partir de modelo e satélite, não de pluviômetro: serve para comparar um ano com outro no mesmo lugar (a <b>anomalia</b>, contra a média de 2000–2019), menos para o valor absoluto. As <b>estações do INMET</b> são medição direta, de 2000 a 2025, desenhadas como pontos: só os anos com 90% ou mais das horas medidas. <b>S2ID</b> (Defesa Civil): situações de emergência ou calamidade reconhecidas e ainda vigentes; a fonte só guarda o retrato atual. Compare a seca de 2012–2016 no semiárido com as Perdas do Proagro e o Garantia-Safra.`,
@@ -2415,12 +2440,13 @@
         s = n ? s / n : 0;
         if (DIVERGENTE()) s += 100;   // a barra mostra a chuva em % da média (100 = normal)
       }
-      else if (medidaSerie()?.[2] === '%') {
+      else if (medidaSerie()?.[2] === '%' || est.modo === 'risco') {
         // porcentagem de série (TI, SIGEF, análise do CAR...) não se soma: média dos municípios
         calculaBase(a);
         let n = 0;
         for (let m = 0; m < NM; m++) if (noRecorte(m) && Number.isFinite(VAL[m])) { s += VAL[m]; n++; }
         s = n ? s / n : 0;
+        if (est.modo === 'produt' && n) s += 100;   // a barra mostra o rendimento em % da tendência
       }
       else {
         calculaBase(a);   // sem agrupar: a faixa soma os municípios, não o total do grupo repetido
@@ -2497,6 +2523,8 @@
     if (est.modo === 'econ') return 'R$ de VA agro';
     if (est.modo === 'desm') return { emb: 'embargos', autos: 'autos', embha: 'ha', multas: 'R$' }[est.metrica] || 'km²';
     if (est.modo === 'fogo') return est.metrica === 'queim' ? 'km²' : 'focos';
+    if (est.modo === 'produt') return '% da tendência';
+    if (est.modo === 'risco') return 'nota média do recorte';
     if (medidaSerie()) return medidaSerie()[2];
     if (est.modo === 'cal') return 'operações de custeio com data';
     if (est.modo === 'clima') return DIVERGENTE() ? '% da média (média do recorte)' : est.metrica.startsWith('des') ? 'reconhecimentos (média)'
@@ -2527,7 +2555,7 @@
     $('ano-sub').textContent = lspaAno(a) ? 'previsão (LSPA)' : { pam: 'ano', sat: 'ano', cmp: 'ano', exp: 'década', gleba: safra, perda: safra, gs: 'pagamento', econ: 'ano',
       clima: est.metrica.startsWith('des') ? 'vigentes' : 'ano', expo: 'ano', emis: 'ano', social: 'ano',
       imovel: ['ti', 'ucpi', 'fpnd', 'ldi', 'ldi_ha', 'sigef', 'assent', 'anl', 'rlvn', 'ncar'].includes(est.metrica) ? 'retrato atual' : ['dcar', 'dpct'].includes(est.metrica) ? 'ago→jul (PRODES)' : est.metrica.startsWith('u_') ? 'ano (MapBiomas)' : safra, cal: 'safras 2012–2025',
-      censo: 'o Censo é de 2017', trab: est.metrica === 'cnefe' ? 'Censo 2022' : est.metrica === 'cafir' ? 'retrato atual' : 'ano', desm: ['emb', 'embha', 'autos', 'multas'].includes(est.metrica) ? 'ano' : ['deter', 'degr', 'miner'].includes(est.metrica) ? deterSub(a) : 'ago→jul (PRODES)', fogo: 'ano',
+      censo: 'o Censo é de 2017', produt: 'ano', risco: 'retrato', trab: est.metrica === 'cnefe' ? 'Censo 2022' : est.metrica === 'cafir' ? 'retrato atual' : 'ano', desm: ['emb', 'embha', 'autos', 'multas'].includes(est.metrica) ? 'ano' : ['deter', 'degr', 'miner'].includes(est.metrica) ? deterSub(a) : 'ago→jul (PRODES)', fogo: 'ano',
       cred: est.metrica === 'estban' ? 'dezembro' : est.metrica === 'bndes' ? 'ano' : safra }[est.modo];
     calcula();
     if (emCelulas() || est.glebas) CEL = celulasAtuais();
@@ -2675,9 +2703,9 @@
   /* Crédito e economia na ficha: pedem os blocos da 3ª etapa ao abrir a ficha */
   /* Os blocos da 3ª etapa não são baixados só porque a ficha abriu: cada seção
      aparece se o bloco já veio (pelo modo, ou pelo botão no fim da ficha). */
-  const EXTRAS = ['credrs', 'econ', 'terra', 'fogo', 'clima', 'calend', 'mercado', 'emis', 'gente', 'imovel', 'censo'];
+  const EXTRAS = ['credrs', 'econ', 'terra', 'fogo', 'clima', 'calend', 'mercado', 'emis', 'gente', 'imovel', 'censo', 'produt', 'risco'];
   const NOME_EXTRA = { credrs: 'crédito', econ: 'economia', terra: 'desmatamento e terra', fogo: 'fogo', clima: 'clima',
-    mercado: 'exportação', emis: 'emissões', gente: 'trabalho e famílias', calend: 'calendário', imovel: 'imóvel (CAR)', censo: 'censo agropecuário' };
+    mercado: 'exportação', emis: 'emissões', gente: 'trabalho e famílias', calend: 'calendário', imovel: 'imóvel (CAR)', censo: 'censo agropecuário', produt: 'produtividade e plausibilidade', risco: 'risco' };
   /* Calendário na ficha: uma linha por cultura (as 6 com mais operações datadas),
      12 colunas de mês; a opacidade de cada célula é a parte das operações que
      planta (cor cheia) ou colhe (contorno) naquele mês. */
@@ -2746,7 +2774,7 @@
     let h = '';
     for (const [id, def] of Object.entries(SERIES)) {
       const B = SOB[def.bloco];
-      if (!B) continue;
+      if (!B || def.ficha === false) continue;   // ficha: false = seção própria (fichaSeguro)
       const linhas = [];
       for (const [k, nome, un] of def.medidas) {
         const S = B.meta.series[k];
@@ -2927,6 +2955,113 @@
     }
     return h;
   }
+  /* ---------- seguro: produtividade sem tendência, plausibilidade e risco (series_seguro.py) ---------- */
+  const SEG = { m: -1, lista: [], item: -1, area: '', prod: '', valor: '' };   // o que foi digitado sobrevive à remontagem da ficha
+  // as lavouras do município no bloco: [item, [[ano, desvio %, tendência kg/ha]]], da maior área para a menor
+  function lavourasSeguro(m) {
+    if (SEG.m === m && SEG.lista.length) return SEG.lista;
+    const B = SOB.produt, out = [];
+    for (const it of ITENS) {
+      const k = 'pd_' + it.slug;
+      if (!it.area || !B.meta.series[k]) continue;
+      const M_ = B.A[k + '_m'], A_ = B.A[k + '_a'], V_ = B.A[k + '_v'], T_ = B.A[k + '_t'], l = [];
+      for (let r = 0; r < M_.length; r++) if (M_[r] === m) l.push([A_[r] + 1970, V_[r], LUT[T_[r]]]);
+      if (!l.length) continue;
+      let ha = 0;
+      for (let y = M.anos.pam - 4; y <= M.anos.pam; y++) { const v = serieItem(it.i).area[m * NA + y - A0]; if (v > 0) ha = Math.max(ha, v); }
+      out.push({ i: it.i, l, ha });
+    }
+    out.sort((x, y) => y.ha - x.ha || x.i - y.i);
+    SEG.m = m; SEG.lista = out;
+    return out;
+  }
+  const quantil = (xs, q) => { const s = [...xs].sort((a, b) => a - b), p = (s.length - 1) * q, b = Math.floor(p); return s[b] + (s[Math.min(b + 1, s.length - 1)] - s[b]) * (p - b); };
+  const unRend = it => it.un === 'mil frutos' ? 'frutos/ha' : 'kg/ha';
+  /* A faixa esperada: P10, P50 e P90 do rendimento (a tendência do último ano vezes os desvios de
+     todos os anos) e do valor da produção por ha (últimos 10 anos, em R$ do último ano pelo IPCA). */
+  function faixaEsperada(m, s) {
+    const it = ITENS[s.i], [ult, , tend] = s.l.at(-1), P = [0.1, 0.5, 0.9], out = { un: unRend(it), n: s.l.length };
+    // lavoura que acabou no município não tem tendência de hoje
+    if (ult >= M.anos.pam - 4) out.rend = P.map(q => tend * (1 + quantil(s.l.map(x => x[1]), q) / 100));
+    const si = serieItem(s.i), f = SOB.produt.meta.ipca, vha = [];
+    for (let y = M.anos.pam - 9; y <= M.anos.pam; y++) {
+      const ar = si.area[m * NA + y - A0], v = si.v[m * NA + y - A0];
+      if (ar >= SOB.produt.meta.area_min && v >= 0 && Number.isFinite(v) && f[y]) vha.push(v * 1000 / ar * f[y]);
+    }
+    if (vha.length >= 5) { out.vha = P.map(q => quantil(vha, q)); out.nv = vha.length; }
+    return out;
+  }
+  function respostaSeguro(m) {
+    const s = SEG.lista.find(x => x.i === SEG.item);
+    if (!s) return '';
+    const it = ITENS[s.i], fx = faixaEsperada(m, s), num = t => { const v = parseFloat(String(t).replace(',', '.')); return v > 0 ? v : NaN; };
+    const ha = num(SEG.area), pr = num(SEG.prod), vl = num(SEG.valor), kv = [], av = [];
+    const faixaTxt = (p, f) => `${f(p[0])} a ${f(p[2])} <small>(mediana ${f(p[1])})</small>`;
+    if (fx.rend) kv.push([`Produtividade esperada, ${fx.un}`, faixaTxt(fx.rend, v => curto(v))]);
+    else av.push(`A lavoura não tem série recente aqui: sem faixa de produtividade.`);
+    if (fx.vha) kv.push([`Valor da produção, R$/ha de ${M.anos.pam}`, faixaTxt(fx.vha, v => curto(v))]);
+    else av.push('Menos de 5 anos com valor nos últimos 10: sem faixa de valor.');
+    if (ha > 0) {
+      if (fx.rend) kv.push([`Produção em ${curto(ha)} ha`, faixaTxt(fx.rend, v => curto(v * ha / 1000) + (it.un === 'mil frutos' ? ' mil frutos' : ' t'))]);
+      if (fx.vha) kv.push([`Valor em ${curto(ha)} ha`, faixaTxt(fx.vha, v => 'R$ ' + curto(v * ha))]);
+      if (s.ha > 0) {
+        kv.push([`Parte da área da lavoura no município`, fmt(ha / s.ha * 100, ha / s.ha < 0.1 ? 1 : 0) + '%']);
+        if (ha > s.ha) av.push(`A área passa de toda a declarada no município nos últimos 5 anos (${curto(s.ha)} ha).`);
+      } else av.push('A lavoura não é declarada no município nos últimos 5 anos.');
+    }
+    const onde = (v, p) => v > p[2] ? 'acima da faixa' : v < p[0] ? 'abaixo da faixa' : 'dentro da faixa';
+    if (pr > 0 && fx.rend) kv.push([`Produtividade do pedido`, `${curto(pr)} ${fx.un} · ${onde(pr, fx.rend)}`]);
+    if (vl > 0 && ha > 0 && fx.vha) kv.push([`Valor do pedido por ha`, `R$ ${curto(vl / ha)} · ${onde(vl / ha, fx.vha)}`]);
+    return '<div class="kv seg">' + kv.map(([k, v]) => `<span>${k}</span><span>${v}</span>`).join('') + '</div>'
+      + av.map(t => `<div class="nota"><span class="aviso">${t}</span></div>`).join('')
+      + `<div class="nota">Faixa do percentil 10 ao 90: a tendência de hoje vezes os desvios de ${fx.n} anos; o valor é o bruto da PAM, dos últimos ${fx.nv || 10} anos, pelo IPCA. Fica fora da faixa 1 ano em cada 5. Serve para achar o pedido que destoa, não decide o crédito.</div>`;
+  }
+  function fichaSeguro(m, a) {
+    let h = '';
+    if (SOB.produt) {
+      const lista = lavourasSeguro(m);
+      if (!lista.some(s => s.i === SEG.item)) SEG.item = (lista.find(s => est.itens.includes(s.i)) || lista[0])?.i ?? -1;
+      h += '<h3>Produtividade sem tendência</h3>';
+      const s = lista.find(x => x.i === SEG.item);
+      if (!s) h += '<div class="vazio">Nenhuma lavoura com 15 anos de série e 10 ha ou mais.</div>';
+      else {
+        const it = ITENS[s.i], perdas = s.l.filter(x => x[1] <= SOB.produt.meta.limiar), atual = s.l.find(x => x[0] === a);
+        h += `<select class="sel-ficha" id="seg-item" aria-label="Lavoura da produtividade">${lista.map(x => `<option value="${x.i}" ${x.i === s.i ? 'selected' : ''}>${ITENS[x.i].nome}</option>`).join('')}</select>`;
+        if (atual) h += `<div class="nota" style="margin:0 0 6px">${a}: ${curto(atual[2] * (1 + atual[1] / 100))} ${unRend(it)}, ${atual[1] > 0 ? '+' : ''}${atual[1]}% da tendência.</div>`;
+        h += serieSvg([{ nome: 'Rendimento (PAM)', cor: COR.acento, pts: s.l.map(x => [x[0], x[2] * (1 + x[1] / 100)]) },
+          { nome: 'Tendência', cor: COR.c[1], pts: s.l.map(x => [x[0], x[2]]), tracejado: true }], s.l[0][0], Math.max(s.l.at(-1)[0], s.l[0][0] + 1), unRend(it));
+        h += `<div class="nota">${perdas.length ? `Anos de perda (${Math.abs(SOB.produt.meta.limiar)}% ou mais abaixo da tendência): ${perdas.map(x => `${x[0]} (${fmt(x[1])}%)`).join(', ')}. São ${perdas.length} de ${s.l.length} anos.` : `Nenhum ano com 30% ou mais abaixo da tendência, em ${s.l.length} anos.`}</div>`;
+        if (grupoIncompleto(m, s.l[0][0])) h += `<div class="nota">Até ${INST_G[AMC[m]] - 1}, a série é a do território comparável, com ${MEMBROS[AMC[m]].length} municípios de hoje.</div>`;
+        const campo = (id, rot, v) => `<label>${rot}<input id="${id}" type="text" inputmode="decimal" autocomplete="off" value="${String(v).replace(/[^\d.,]/g, '')}"></label>`;
+        h += `<h3>Plausibilidade do pedido de crédito</h3><div class="nota" style="margin:0 0 6px">${it.nome} em ${M.mun.nome[m]} (a lavoura é a da seção de produtividade).</div>
+          <div class="form-seguro">${campo('seg-area', 'Área (ha)', SEG.area)}${campo('seg-prod', 'Produtividade (' + unRend(it) + ')', SEG.prod)}${campo('seg-valor', 'Valor pedido (R$)', SEG.valor)}</div>
+          <div id="seg-saida" aria-live="polite">${respostaSeguro(m)}</div>`;
+      }
+    }
+    if (SOB.risco) {
+      const B = SOB.risco, i = valorSerie(B, 'rk', m, 2025), comps = B.meta.componentes;
+      const com = comps.filter(c => Number.isFinite(valorSerie(B, 'rk_' + c.k, m, 2025)));
+      h += '<h3>Risco do município</h3>' + (Number.isFinite(i)
+        ? `<div class="nota" style="margin:0 0 6px"><b>Índice ${fmt(i)} de 100</b>, com ${com.length} dos ${comps.length} componentes (${com.reduce((t, c) => t + c.peso, 0)}% do peso). 100 = mais risco entre os municípios do país.</div>`
+        : `<div class="vazio">Índice sem valor: só ${com.length} componentes com dado.</div>`);
+      h += '<div class="barras">' + comps.map(c => {
+        const v = valorSerie(B, 'rk_' + c.k, m, 2025);
+        return Number.isFinite(v) ? barra(c.nome, v, 100, fmt(v), COR.s[4]) : `<div class="barra"><span class="nome" title="${c.nome}">${c.nome}</span><span class="trilha"></span><span class="v">sem dado</span></div>`;
+      }).join('') + '</div><div class="kv seg" style="margin-top:8px">' + comps.map(c => {
+        const v = valorSerie(B, 'rv_' + c.k, m, 2025) / 1000;
+        return `<span>${c.nome} <small>(peso ${c.peso}; ${c.periodo})</small></span><span>${Number.isFinite(v) ? fmt(v, v < 10 ? 2 : 0) + ' ' + c.un : '—'}</span>`;
+      }).join('') + '</div>' + comps.filter(c => !com.includes(c)).map(c => `<div class="nota">${c.nome}: ${c.ausencia}.</div>`).join('');
+    }
+    return h;
+  }
+  function ligaSeguro(f, m) {
+    const si = f.querySelector('#seg-item');
+    if (si) si.onchange = e => { SEG.item = +e.target.value; montaFicha(); };
+    for (const [id, k] of [['seg-area', 'area'], ['seg-prod', 'prod'], ['seg-valor', 'valor']]) {
+      const el = f.querySelector('#' + id);
+      if (el) el.oninput = () => { SEG[k] = el.value; $('seg-saida').innerHTML = respostaSeguro(m); };
+    }
+  }
   /* Seções da ficha recolhíveis: cada <h3> vira o resumo de um <details> com o que
      vem até o próximo. Quem foi fechado continua fechado de um município a outro
      (a chave é o título sem números). */
@@ -2935,7 +3070,7 @@
      agrupa as seções por tema, na ordem das abas, e o cabeçalho leva a cada uma. */
   const TEMA_FICHA = [
     [/^(Lavoura e pasto novos|Desmatamento|Emissões|Imóvel|Cadastro Ambiental)/, 'Terra'],
-    [/^(Crédito|Quem empresta|Economia|Exportação)/, 'Dinheiro'],
+    [/^(Crédito|Quem empresta|Economia|Exportação|Risco|Plausibilidade)/, 'Dinheiro'],
     [/^(Perdas|Garantia-Safra|Clima|Fogo)/, 'Clima e fogo'],
     [/^(Trabalho|Famílias|Quem produz)/, 'Gente'],
   ];
@@ -3139,7 +3274,7 @@
         gsPts.map(([y, v]) => barra(String(y), v, maxG, fmt(v), y === a ? COR.acento : COR.ink3)).join('') + '</div>';
     }
 
-    h += fichaCalendario(m) + fichaDinheiro(m, a) + fichaTerra(m, a) + fichaClima(m, a) + fichaSeries(m, a);
+    h += fichaCalendario(m) + fichaDinheiro(m, a) + fichaTerra(m, a) + fichaClima(m, a) + fichaSeries(m, a) + fichaSeguro(m, a);
     const faltam = EXTRAS.filter(id => !SOB[id]);
     if (faltam.length) h += `<button class="carrega-extras" id="carrega-extras">${faltam.some(id => PROMESSAS.has(id)) ? 'carregando…' : 'Mostrar também: ' + faltam.map(id => NOME_EXTRA[id]).join(', ')}</button>`;
 
@@ -3187,6 +3322,7 @@
     if (ce) ce.onclick = () => { ce.textContent = 'carregando…'; ce.disabled = true; garante(EXTRAS, true); };
     const sel = f.querySelector('#serie-item');
     if (sel) sel.onchange = e => { itemFicha = +e.target.value; montaFicha(); };
+    ligaSeguro(f, m);
   }
 
   /* ---------- URL ---------- */
