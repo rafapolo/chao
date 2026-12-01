@@ -237,14 +237,16 @@ SELECT (SELECT count(*) FROM ambos) ops_com_os_dois,
 @etapa
 def embargo():
     print(prepara("embargo", f"""
+-- seq_tad é NULL em 1.952 termos válidos (1.431 com polígono), que sumiam na junção; o num_tad
+-- deles é único e não se repete nos que têm seq_tad (medido em 2026-12-01)
 CREATE TEMP TABLE e0 AS
-  SELECT 'ibama:' || seq_tad seq_tad,
+  SELECT 'ibama:' || coalesce(seq_tad, 'tad:' || num_tad) seq_tad,
          least(try_strptime(any_value(dat_embargo), '%Y-%m-%d %H:%M:%S')::DATE, current_date) dia,
          try_strptime(any_value(dat_desembargo), '%Y-%m-%d %H:%M:%S')::DATE desembargo,
          any_value(qtd_area_embargada) area_ha,
          min(geom_area_embargada) wkt, any_value({xy('num_longitude_tad', 'num_latitude_tad')}) ponto
   FROM br_ibama_embargos_novo.termo_embargo WHERE sit_cancelado = 'N'
-  GROUP BY seq_tad;
+  GROUP BY 1;
 CREATE TEMP TABLE e AS SELECT * EXCLUDE (wkt), try(ST_MakeValid(ST_GeomFromText(wkt))) poligono FROM e0;
 -- ICMBio: um embargo em várias feições (numero_emb + serie); sem data de desembargo,
 -- vale da lavratura em diante. O julgamento é do auto, e o embargo quase sempre fica.

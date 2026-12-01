@@ -108,8 +108,19 @@ COPY (
   g3 AS (SELECT a.id_municipio::VARCHAR id_municipio, a.ano
          FROM '{IM}/marca_299362d.parquet' a JOIN '{IM}/marca.parquet' n USING (id_referencia_bacen, numero_ordem, id_imovel)
          WHERE a.emb <> n.emb GROUP BY ALL
+         HAVING count(DISTINCT (id_referencia_bacen, numero_ordem)) BETWEEN 1 AND 4 OR count(DISTINCT id_imovel) BETWEEN 1 AND 4),
+  -- 5. os termos do IBAMA sem seq_tad ('ibama:tad:<num_tad>'), que as versões publicadas até
+  -- 2026-12-01 perdiam: 36 operações em 12 imóveis, em 14 município × safra, todos pequenos
+  sem_tad AS (
+    SELECT DISTINCT mm.id_referencia_bacen, mm.numero_ordem, mm.id_imovel
+    FROM mm JOIN br_bcb_sicor.operacao o USING (id_referencia_bacen, numero_ordem)
+    JOIN '{IM}/embargo.parquet' e ON e.id_imovel = mm.id_imovel
+     AND e.dia <= o.data_emissao AND (e.desembargo IS NULL OR e.desembargo > o.data_emissao)
+    WHERE NOT starts_with(e.seq_tad, 'ibama:tad:')),
+  g4 AS (SELECT id_municipio::VARCHAR id_municipio, ano FROM mm ANTI JOIN sem_tad USING (id_referencia_bacen, numero_ordem, id_imovel)
+         GROUP BY ALL
          HAVING count(DISTINCT (id_referencia_bacen, numero_ordem)) BETWEEN 1 AND 4 OR count(DISTINCT id_imovel) BETWEEN 1 AND 4)
   SELECT * FROM g SEMI JOIN '{IM}/ce_publicado_sem_sema.parquet' USING (id_municipio, ano)
-  UNION SELECT * FROM g2 UNION SELECT * FROM g3 ORDER BY ALL
+  UNION SELECT * FROM g2 UNION SELECT * FROM g3 UNION SELECT * FROM g4 ORDER BY ALL
 ) TO '{{saida}}' (FORMAT parquet);
 """)

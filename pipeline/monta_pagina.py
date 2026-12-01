@@ -27,6 +27,7 @@ import polars as pl
 import shapely
 
 from residuo import residuo
+import series_seguro as seg
 
 S = Path(__file__).parent
 D = S / "dados"
@@ -467,7 +468,7 @@ br.add("cr_n", cm["operacoes"], "u32"); br.add("cr_v", log16(cm["valor"].to_nump
 br.add("cr_a", log16(cm["area"].to_numpy()), "u16")
 
 # privacidade: o indicador de município × safra só entra com MIN_CELULA ou mais operações
-# contratadas (sem isso, ci_valor − Σcr_v devolveria o valor das combinações cortadas);
+# contratadas. Isso não basta: ci_ops − Σcr_n ainda dá 1 a 4 em 23.770 de 74.241 (residuo.py); fica como está por decisão do dono (2026-12-01);
 # a dívida em aberto de um ano sem operação contratada (só saldo) também sai
 ci = (idx_mun(pl.read_parquet(D / "credito_ind.parquet")).filter(pl.col("safra").is_between(2012, 2026))
       .filter(pl.col("ops").fill_null(0) >= MIN_CELULA).sort(["m", "safra"]))
@@ -628,6 +629,16 @@ bca.add("ciclo", (cal["ciclo_dias"].fill_null(0) / cal["operacoes"]).round(0), "
 bca.meta = {"delta": ["m"]}
 
 # ---------- séries genéricas município × ano (3ª etapa) ----------
+LOTE = {}   # o download em lote (site/series/): bloco -> [(coluna, m, ano, valor)], o que foi para o bloco
+
+
+def lote(bloco, chave, m, ano, v, inteiro=False):
+    """Guarda a série para o CSV, no valor que a página mostra (código log decodificado, 3
+    algarismos): o CSV não diz nada além do que o bloco já publica."""
+    v = v.round(0).to_numpy() if inteiro else seg.signif(seg.decod(log16(v.to_numpy()), K_LOG))
+    LOTE.setdefault(id(bloco), []).append((chave, m.to_numpy(), ano.to_numpy(), v))
+
+
 def series(bloco, df, cols, ano0=1970, inteiro=(), zero=()):
     """Uma série por coluna: K_m, K_a (ano − ano0) e K_v (escala log, ou i32 cru nas
     colunas em `inteiro`, que podem ser negativas). Sem as linhas nulas ou zero, menos
@@ -640,6 +651,7 @@ def series(bloco, df, cols, ano0=1970, inteiro=(), zero=()):
             bloco.add(chave + "_v", d[col].round(0), "i32")
         else:
             bloco.add(chave + "_v", log16(d[col].to_numpy()), "u16")
+        lote(bloco, chave, d["m"], d["ano"], d[col], col in inteiro)
         meta[chave] = {"anos": [int(d["ano"].min()), int(d["ano"].max())], "int": col in inteiro}
     return meta
 
@@ -861,6 +873,68 @@ bpl.meta = {"delta": ["p_m"], "ano": ULT_PL,
             "pares": [{"nome": n, "ano": a, "un": u} for n, a, u, _ in PARES],
             "sicor": {IIDX[c]: [SIDX[x] for x in SICOR_DE.get(c[2:], []) if x in SIDX]
                       for c in sorted(IIDX) if c[:2] in ("T|", "P|") and any(x in SIDX for x in SICOR_DE.get(c[2:], []))}}
+# ---------- seguro: produtividade sem tendência e risco (3ª etapa, series_seguro.py) ----------
+print("produtividade")
+bpd = Bloco()
+SLUG_DE = {it["cru"]: re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", it["nome"]).encode("ascii", "ignore").decode().lower()).strip("-")
+           for it in ITENS}   # o `slug` do template
+pdv = seg.produtividade(pl.read_parquet(D / "culturas.parquet"), [it["cru"] for it in ITENS if it["g"] in "TP"],
+                        amc_de, dict(zip(IDS, inst_arr)), IDS)
+pdv = pdv.with_columns(pl.col("id_municipio").replace_strict(IDX, return_dtype=pl.Int32).alias("m"),
+                       pl.col("item").replace_strict(IIDX, return_dtype=pl.Int32).alias("i")).sort("i", "m", "ano")
+SER, delta = {}, []
+for (i,), d in pdv.group_by(["i"], maintain_order=True):
+    k = "pd_" + SLUG_DE[ITENS[i]["cru"]]
+    bpd.add(k + "_m", dif(d["m"]), "u16"); bpd.add(k + "_a", dif(d["ano"] - 1970), "u16")
+    bpd.add(k + "_v", d["desvio"], "i16")
+    bpd.add(k + "_t", log16((d["tend"] * 1000).to_numpy()), "u16")   # kg/ha (ou frutos/ha)
+    delta += [k + "_m", k + "_a"]
+    SER[k] = {"anos": [int(d["ano"].min()), int(d["ano"].max())], "int": True}
+IPCA = dict(pl.read_parquet(D / "ipca.parquet").select("ano", "indice").iter_rows())
+bpd.meta = {"series": SER, "delta": delta, "limiar": seg.LIMIAR, "area_min": seg.AREA_MIN, "ult": ULT_PAM_AREA,
+            "ipca": {str(a): round(IPCA[ULT_PAM_AREA] / IPCA[a], 4) for a in range(1994, ULT_PAM_AREA + 1)}}
+print(f"    {pdv.height:,} linhas, {len(SER)} lavouras, {(pdv['desvio'] <= seg.LIMIAR).mean() * 100:.1f}% de anos de perda".replace(",", "."))
+
+print("risco")
+brs = Bloco()
+
+
+def por_mun(df, col):
+    v = [None] * NMUN
+    for m, x in df.select("m", col).iter_rows():
+        v[m] = None if x is None or x != x else float(x)
+    return v
+
+
+# só números que já estão nos blocos, depois do corte: ver o docstring de series_seguro.py
+px = pm_ag.with_columns(pl.Series("ha", seg.decod(log16(pm_ag["area_ha"].to_numpy()), K_LOG)))
+assert px["perdas"].min() >= MIN_CELULA
+# a soma de todas as safras publicadas, a mesma da ficha ("Perdas no Proagro")
+lav_t = (prod.filter(pl.col("item").str.starts_with("T|") & pl.col("ano").is_between(2016, 2025))
+         .group_by("m").agg(pl.col("area").sum().alias("plantada")))
+rp = (px.group_by("m").agg(pl.col("ha").sum()).join(lav_t, on="m").filter(pl.col("plantada") >= 1000)
+      .with_columns((100 * pl.col("ha") / pl.col("plantada")).alias("v")))
+rs_ = (cla.with_columns(pl.col("chuva_mm").mean().over("m").alias("media")).group_by("m")
+       .agg(((pl.col("chuva_mm") < 0.8 * pl.col("media")).mean() * 100).alias("v")))
+km2 = mun.select(pl.col("id_municipio").replace_strict(IDX, return_dtype=pl.Int32).alias("m"), "area_km2")
+no_prodes = set(pmu["m"].to_list())
+rd = (km2.join(pmu.filter(pl.col("ano").is_between(2021, 2025)).group_by("m").agg(pl.col("incremento").sum()), on="m", how="left")
+      .filter(pl.col("m").is_in(list(no_prodes)))
+      .with_columns((100 * pl.col("incremento").fill_null(0) / 5 / pl.col("area_km2")).alias("v")))
+rf = (km2.join(fano.filter(pl.col("ano").is_between(2021, 2025)).group_by("m").agg(pl.col("focos").sum()), on="m", how="left")
+      .with_columns((1000 * pl.col("focos").fill_null(0) / 5 / pl.col("area_km2")).alias("v")))
+rr = dsr.group_by("m").agg(pl.col("reconhecimentos").sum().alias("v"))
+rsk = seg.risco({"proagro": por_mun(rp, "v"), "seca": por_mun(rs_, "v"), "desm": por_mun(rd, "v"),
+                 "des": por_mun(rr, "v"), "fogo": por_mun(rf, "v")}, NMUN)
+NOTAS_RK = ["rk"] + ["rk_" + c[0] for c in seg.COMPONENTES]
+SER = series(brs, rsk, {k: k for k in NOTAS_RK}, inteiro=NOTAS_RK, zero=NOTAS_RK)
+BRUTOS_RK = ["rv_" + c[0] for c in seg.COMPONENTES]
+# o valor por trás da nota, em milésimos
+SER.update(series(brs, rsk.with_columns((pl.col(c) * 1000).round(0) for c in BRUTOS_RK), {c: c for c in BRUTOS_RK}, inteiro=BRUTOS_RK, zero=BRUTOS_RK))
+brs.meta = {"series": SER, "comp_min": seg.COMP_MIN,
+            "componentes": [dict(zip(("k", "nome", "peso", "periodo", "un", "como", "ausencia"), c)) for c in seg.COMPONENTES]}
+for c in NOTAS_RK:
+    print(f"    {c}: {rsk[c].drop_nulls().len()} municípios")
 
 sedes = (pl.DataFrame({"id_municipio": IDS}).join(pl.read_parquet(D / "sedes.parquet"), on="id_municipio", how="left")
          .join(mun.select("id_municipio", pl.col("lon").alias("lon2"), pl.col("lat").alias("lat2")), on="id_municipio")
@@ -946,6 +1020,18 @@ fix["plantar"] = {"mun": "3303401", "vizinhos": sorted(mun["nome"].to_list()[b] 
                   **{k: (lambda t: {"m2": sum(r["valor"] / 10 * ipca[ULT_PL] / ipca[r["ano"]] for r in t) / sum(r["area"] for r in t),
                                     "kg": sum(r["valor"] * ipca[ULT_PL] / ipca[r["ano"]] for r in t) / sum(r["q"] for r in t)})(
                       nf.filter(pl.col("item") == it).to_dicts()) for k, it in (("morango", "T|Morango"), ("tomate", "T|Tomate"))}}
+# produtividade e risco: Sorriso, a seca de 2005 no RS (o município de mais soja entre as perdas) e os componentes
+def linha_pd(m, ano):
+    return pdv.filter((pl.col("id_municipio") == m) & (pl.col("ano") == ano) & (pl.col("item") == "T|Soja (em grão)")).row(0, named=True)
+pr05 = (prod.filter((pl.col("item") == "T|Soja (em grão)") & (pl.col("ano") == 2005) & pl.col("id_municipio").str.starts_with("43"))
+        .join(pdv.filter((pl.col("ano") == 2005) & (pl.col("item") == "T|Soja (em grão)") & (pl.col("desvio") <= seg.LIMIAR)), on="id_municipio")
+        .sort(["area", "id_municipio"], descending=[True, False]).row(0, named=True))
+fix["produt"] = {"mun": "5107925", "ano": 2016, "desvio": linha_pd("5107925", 2016)["desvio"], "tend": linha_pd("5107925", 2016)["tend"] * 1000,
+                 "perda": {"mun": pr05["id_municipio"], "ano": 2005, "desvio": pr05["desvio"]},
+                 "linhas": pdv.height, "lavouras": len(set(pdv["i"].to_list()))}
+fr = rsk.filter(pl.col("m") == IDX["5107925"]).row(0, named=True)
+fix["risco"] = {"mun": "5107925", **{k: fr[k] for k in NOTAS_RK},
+                "sem_des": IDS[int(rsk.filter(pl.col("rk_des").is_null() & pl.col("rk").is_not_null())["m"][0])]}
 (RAIZ / "testes" / "fixture.json").write_text(json.dumps(fix, ensure_ascii=False, indent=1))
 
 # ---------- página ----------
@@ -955,7 +1041,8 @@ BLOCOS = [("MALHA", "malha", bm), ("PROD", "prod", bp), ("PRODQV", "prodqv", bq)
           ("CRED", "cred", bc), ("CAD", "cad", bk), ("CONTORNOS", "contornos", bt), ("CREDRS", "credrs", br),
           ("ECON", "econ", be), ("TERRA", "terra", bd), ("FOGO", "fogo", bf), ("CLIMA", "clima", bcl), ("CALEND", "calend", bca),
           ("MERCADO", "mercado", bx), ("EMIS", "emis", bs), ("GENTE", "gente", bg),
-          ("IMOVEL", "imovel", bi), ("CENSO", "censo", bce), ("PLANTAR", "plantar", bpl)]
+          ("IMOVEL", "imovel", bi), ("CENSO", "censo", bce), ("PLANTAR", "plantar", bpl),
+          ("PRODUT", "produt", bpd), ("RISCO", "risco", brs)]
 GZ = {nome: comprime(nome, bloco) for _, nome, bloco in BLOCOS}
 
 # site/: a página (publicada por .github/workflows/pages.yml). HTML leve e um arquivo gzip
@@ -993,3 +1080,24 @@ etapa = {a: (1 if a.split(".")[0] in ("malha", "prod") else 3 if f'id="b-{a.spli
 por = [sum(v for a, v in tam.items() if etapa[a] == e) / 1e6 for e in (1, 2, 3)]
 print(f"{WEB}/ — html {(WEB / 'index.html').stat().st_size / 1e3:.0f} kB, dados {sum(tam.values()) / 1e6:.1f} MB "
       f"(etapas: 1ª {por[0]:.1f} MB, 2ª {por[1]:.1f} MB, 3ª sob demanda {por[2]:.1f} MB)")
+
+# ---------- download em lote: site/series/ ----------
+# CSVs das séries município × ano do mapa, com o dicionário das colunas. Nenhum dado de crédito
+# (credito_*, e o crédito e a perda do Proagro por imóvel) entra: ci_ops − Σcr_n do credrs revela
+# combinações cortadas, e o corte está em decisão. A PAM inteira (6,4 mi de linhas) também fica de fora, pelo tamanho.
+print("séries em lote")
+import monta_series  # noqa: E402
+extra = {}
+for nome_b, bl, pre, d, cols in [("economia", be, "", pb, ("pib", "va", "va_agro")),
+                                 ("clima", bcl, "", cla, ("chuva_mm", "temp_media", "temp_max", "dias_sem_chuva")),
+                                 ("desmatamento", bd, "", pmu, ("incremento", "acumulado")),
+                                 ("fogo", bf, "", fano, ("focos",)), ("garantia_safra", bk, "", gs, ("agricultores", "valor"))]:
+    for c in cols:
+        x = d.filter(pl.col(c).is_not_null())
+        extra.setdefault(nome_b, []).append((c, x["m"].to_numpy(), x["ano"].to_numpy(),
+                                             seg.signif(x[c].to_numpy(), 4 if nome_b == "clima" else 3)))
+monta_series.escreve(
+    WEB, tpl, IDS, mun["nome"].to_list(), mun["sigla_uf"].to_list(),
+    {"mercado": [x for x in LOTE[id(bx)] if x[0].startswith("cx_")], "gente": LOTE[id(bg)], "censo_agro": LOTE[id(bce)],
+     "imovel": [x for x in LOTE[id(bi)] if x[0] not in ("cd_v", "cd_a", "ce_v", "ce_a", "pp_a", "ccar")], "risco": LOTE[id(brs)], **extra},
+    pdv, {c: it["nome"] for it in ITENS for c in [it["cru"]]})

@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Se usar o Chão, cite-o com estes dados e cite também a fonte original de cada número (docs/licencas.md)."
 title: "Chão: o campo brasileiro, município a município (1974–2025)"
 type: dataset
+license: CC-BY-SA-4.0
 abstract: >-
   Mapa e séries por município do campo brasileiro: o que se planta e se cria de 1974 a 2025,
   a terra, o crédito, o clima, o desmatamento e quem vive do campo, a partir de bases públicas.

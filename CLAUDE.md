@@ -65,7 +65,7 @@ python3 baixa_culturas.py && python3 monta_culturas.py   # ../site/cultura/<slug
 cd .. && bun run build       # site/ -> dist/: HTML, CSS e JS minificados + service worker (é o que o Pages publica)
 
 cd .. && bun install && bun run preparar   # uma vez: chromium, firefox, webkit
-bun test                                   # 170 testes nos 3 motores (3 pulados: offline no WebKit, file:// fora do Chromium), ~3 min; CHAO_MOTORES=chromium para um só
+bun test                                   # 188 testes nos 3 motores (4 pulados), ~5 min; CHAO_MOTORES=chromium para um só
 bun testes/_perf.ts                        # primeiro mapa e tudo pronto com rede 4G simulada
 ```
 
@@ -118,7 +118,7 @@ Formato de cada bloco: `u32 tamanho | cabeçalho JSON | arrays`, em gzip.
   (antes das etapas: 8,5 s com 20,6 MB). Até ela chegar, as outras fontes e medidas ficam desligadas; um
   estado de URL que precise delas espera tudo antes de desenhar.
 - A terceira etapa (`data-etapa="sob-demanda"`: prodqv, contornos, credrs, econ, terra, fogo, clima,
-  calend, mercado, emis, gente, imovel, censo, plantar; 20 MB) só é pedida quando um modo a usa (`blocos:` em
+  calend, mercado, emis, gente, imovel, censo, plantar, produt, risco; 23 MB) só é pedida quando um modo a usa (`blocos:` em
   `MODOS`), por `carrega(id)` com cache de promessa e `garante([ids])`. A ficha não baixa
   bloco: mostra o que já veio e oferece o botão "Mostrar também".
 - Modo novo de série município × ano: uma entrada em `SERIES` (bloco, medidas, unidade) e,
@@ -153,8 +153,9 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
 - **Privacidade:** célula da grade com menos de 5 glebas ou perdas não é embutida (cai ~35% da
   área de glebas). O mesmo corte vale para o agregado por município × produto × safra (glebas)
   e município × evento × safra (perdas). Também vale para o crédito em R$ (combinação com
-  menos de 5 operações; indicadores do município × safra só com 5 ou mais operações, para
-  que a diferença com as combinações não revele o que foi cortado; tomadores só com 5 ou
+  menos de 5 operações; indicadores do município × safra só com 5 ou mais operações, o que **não** impede
+  a diferença: `ci_ops − Σcr_n` dá 1 a 4 operações em 23.770 de 74.241 município × safra, medido em 2026-12-01
+  por `residuo.py`; ficou como está por decisão do dono; tomadores só com 5 ou
   mais; instituição por município), o calendário (município × cultura) e o Seguro-Defeso
   (5 pescadores). O teste de privacidade confere todos esses cortes.
 - **Imóvel do CAR** (`baixa_imovel.py`): o cruzamento por imóvel fica no beelink
@@ -211,6 +212,33 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
   exige o raster de 30 m do MapBiomas, que ficou fora da v1.
 - **Área urbana:** a máscara usa o setor censitário urbano de 2010, que segue o perímetro
   legal da cidade. Por isso dá 105 mil km², mais que a mancha urbanizada.
+
+## Produtividade, risco e download em lote (`series_seguro.py`, `monta_series.py`)
+
+Chamados por `monta_pagina.py`; método e pesos no docstring e em `COMPONENTES`. Dois modos em
+`SERIES` com `ficha: false` (a seção própria é `fichaSeguro`, e os blocos `produt`, 2,7 MB, e
+`risco`, 0,1 MB, são sob demanda):
+- **`produt`**: uma medida por lavoura, `pd_<slug>` (45 das 83 têm 100 ou mais municípios com
+  15 anos de 10 ha). Desvio em % (i16) e tendência (`_t`, log, kg/ha) por município × ano. Nas
+  temporárias é quantidade ÷ **plantada**, de 1988 em diante, e plantou e não colheu é
+  rendimento 0 (3.404 linhas com quantidade nula e 2.144 com zero na PAM). Perda = desvio ≤
+  −30%. Tendência: LOWESS robusto, ±10 anos, por município; AMC incompleta = Σq/Σha do grupo. O
+  último ano muda quando entra ano novo.
+- **`risco`**: `rk` e `rk_*` (nota 0–100) e `rv_*` (valor, em milésimos), num ano fixo (2025).
+  Cada componente tem o próprio período e a própria regra de ausência: Proagro e desastres sem
+  registro ficam sem nota, nunca zero; fogo e PRODES sem linha são zero medido. `clima_ano` só
+  vai de 2000 a 2019 e `desastres` só tem o retrato de 2026. Quem tem desastre reconhecido entra
+  acima dos que não têm (senão 1 valeria menos que 0); no Proagro não, porque a falta de
+  segurado empurraria qualquer perda pequena para 78 ou mais.
+- **Nada do crédito** (`credito_*`) no índice, nos CSVs nem na plausibilidade: `ci_ops − Σcr_n`
+  do `credrs` dá 1 a 4 operações em 23.770 de 74.241 município × safra, e o corte está em
+  decisão. Do CSV `imovel` saem `cd_*`, `ce_*`, `ccar` e `pp_a`.
+- **Plausibilidade** (ficha, só PAM): P10–P90 da tendência de hoje vezes os desvios, e do valor
+  por ha dos últimos 10 anos em R$ do último ano (IPCA em `produt.meta`).
+- **`site/series/`**: 12 CSVs em gzip (20,5 MB; 91 MB abertos), com os valores dos blocos
+  decodificados e arredondados (o CSV não diz mais que a página), `dicionario.csv` e
+  `municipios.csv`. Medida nova em `SERIES` entra sozinha; coluna sem descrição quebra a
+  montagem (`MANUAL`). A PAM inteira fica de fora pelo tamanho. O `build.js` copia a pasta.
 
 ## Páginas de cultura (`site/cultura/`)
 
@@ -286,6 +314,8 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
 - `embed=1`: só o mapa e um crédito que liga ao mapa inteiro; o estado é o da URL, e `gravaUrl` mantém o parâmetro.
 
 ## Testes
+
+`testes/seguro.test.ts` cobre a produtividade, o risco, a plausibilidade e os CSVs.
 
 `testes/mapa.test.ts` roda nos três motores. Os internos da página ficam fechados na IIFE;
 `testes/comum.ts` define `window.__testes` com `addInitScript`, e a página chama esse gancho
