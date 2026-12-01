@@ -1,0 +1,143 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+4216503;São Joaquim;SC;9600;307200
+4322509;Vacaria;RS;6672;233520
+4302303;Bom Jesus;RS;3000;114000
+4305108;Caxias do Sul;RS;1842;64470
+4205506;Fraiburgo;SC;1604;51328
+4202503;Bom Jardim da Serra;SC;1450;50750
+4318200;São Francisco de Paula;RS;1300;42900
+4312617;Muitos Capões;RS;828;20700
+4312377;Monte Alegre dos Campos;RS;775;31000
+4218905;Urubici;SC;720;25200
+4218954;Urupema;SC;705;23265
+4318622;São José dos Ausentes;RS;600;9000
+4211058;Monte Carlo;SC;578;15020
+4310439;Ipê;RS;428;18020
+4211892;Painel;SC;370;13690
+4117602;Palmas;PR;293;7390
+4215505;Santa Cecília;SC;260;9576
+4200408;Água Doce;SC;240;7110
+4209706;Lebon Régis;SC;218;6540
+4300802;Antônio Prado;RS;215;7000
+4104105;Campo do Tenente;PR;197;6343
+4113205;Lapa;PR;170;5856
+4120101;Porto Amazonas;PR;170;5310
+4303673;Campestre da Serra;RS;167;7515
+4202602;Bom Retiro;SC;150;3750
+4204558;Correia Pinto;SC;145;5220
+4214409;Rio das Antas;SC;125;4375
+4203006;Caçador;SC;85;2550
+4311122;Jaquirana;RS;85;2975
+4215059;Rio Rufino;SC;80;2400
+4217907;Tangará;SC;80;1200
+4311304;Lagoa Vermelha;RS;73;2555
+4322806;Veranópolis;RS;65;2925
+3105608;Barbacena;MG;63;1638
+4219309;Videira;SC;63;2016
+4203253;Capão Alto;SC;55;2090
+4203402;Campo Belo do Sul;SC;52;1872
+3510203;Capão Bonito;SP;50;1950
+4104204;Campo Largo;PR;50;800
+4307906;Farroupilha;RS;42;1218
+4304952;Caseiros;RS;41;1025
+3124500;Estiva;MG;40;1000
+3150307;Piedade do Rio Grande;MG;40;1000
+4303608;Cambará do Sul;RS;40;1200
+4319000;São Marcos;RS;40;1200
+3553856;Taquarivaí;SP;35;1400
+4211108;Monte Castelo;SC;35;1050
+4313086;Nova Pádua;RS;32;1120
+4318424;São João da Urtiga;RS;32;800
+4117701;Palmeira;PR;31;775
+3165008;São Tiago;MG;30;600
+4304408;Canela;RS;30;1050
+3535804;Paranapanema;SP;28;728
+4109401;Guarapuava;PR;24;260
+4315172;Protásio Alves;RS;23;460
+3102902;Antônio Carlos;MG;20;600
+4101804;Araucária;PR;20;293
+4118709;Paulo Frontin;PR;20;473
+4308201;Flores da Cunha;RS;20;550
+4118600;Paula Freitas;PR;15;600
+4122305;Rio Negro;PR;15;300
+4314548;Pinto Bandeira;RS;15;600
+3169802;Turvolândia;MG;13;182
+3138401;Leopoldina;MG;12;150
+3152501;Pouso Alegre;MG;12;348
+3101631;Alfredo Vasconcelos;MG;10;201
+3113206;Carandaí;MG;10;150
+3154408;Ressaquinha;MG;10;120
+3543006;Ribeirão Branco;SP;10;200
+3550209;São Miguel Arcanjo;SP;10;150
+4100301;Agudos do Sul;PR;10;332
+4113908;Mallet;PR;10;180
+4213005;Pinheiro Preto;SC;10;200
+4301404;Arvorezinha;RS;10;240
+4307401;Esmeralda;RS;10;350
+3162104;São Gotardo;MG;8;210
+4101309;Antônio Olinto;PR;8;240
+4121208;Quitandinha;PR;8;240
+4210308;Major Vieira;SC;8;240
+4313607;Paim Filho;RS;7;140
+4314001;Paraí;RS;7;245
+4212205;Papanduva;SC;6;180
+4216800;São José do Cerrito;SC;6;216
+3107901;Bom Repouso;MG;5;123
+3505005;Barão de Antonina;SP;5;125
+4127502;Tibagi;PR;5;125
+4202131;Bela Vista do Toldo;SC;5;150
+4210050;Macieira;SC;5;175
+4302105;Bento Gonçalves;RS;5;175
+4306601;Dom Pedrito;RS;5;60
+4306908;Encruzilhada do Sul;RS;5;50
+4309100;Gramado;RS;5;75
+3171709;Virgínia;MG;4;65
+4218608;Trombudo Central;SC;4;40
+4314407;Pelotas;RS;4;80
+3103603;Arantina;MG;3;33
+3110905;Campanha;MG;3;60
+3537909;Pilar do Sul;SP;3;60
+4104808;Cascavel;PR;3;51
+4208104;Itaiópolis;SC;3;90
+4301073;Arroio do Padre;RS;3;15
+4316956;Santa Maria do Herval;RS;3;39
+4317954;Santo Expedito do Sul;RS;3;60
+3101607;Alfenas;MG;2;18
+3111002;Campestre;MG;2;44
+3120508;Cristina;MG;2;30
+3121100;Delfim Moreira;MG;2;29
+3139003;Machado;MG;2;45
+3140506;Martinho Campos;MG;2;18
+3145901;Ouro Branco;MG;2;22
+3147303;Paraisópolis;MG;2;22
+3502705;Apiaí;SP;2;25
+3517604;Guapiara;SP;2;50
+4100400;Almirante Tamandaré;PR;2;40
+4101606;Arapoti;PR;2;56
+4104907;Castro;PR;2;24
+4106803;Cruz Machado;PR;2;10
+4108502;General Carneiro;PR;2;20
+4110102;Imbituva;PR;2;34
+4114609;Marechal Cândido Rondon;PR;2;16
+4119608;Pitanga;PR;2;20
+4125456;São José das Palmeiras;PR;2;26
+4205555;Frei Rogério;SC;2;30
+3101201;Aiuruoca;MG;1;22
+3127404;Gonçalves;MG;1;9
+3127909;Grupiara;MG;1;13
+3138104;Lassance;MG;1;13
+3139904;Maria da Fé;MG;1;9
+3155504;Rio Paranaíba;MG;1;15
+3165404;Sapucaí-Mirim;MG;1;6
+4102604;Barracão;PR;1;4
+4104402;Cândido de Abreu;PR;1;12
+4119103;Piên;PR;1;19
+4121505;Rebouças;PR;1;8
+4128633;Doutor Ulysses;PR;1;3
+4210100;Mafra;SC;1;25
+4303707;Campina das Missões;RS;1;5
+4307864;Fagundes Varela;RS;1;15
+4316006;Rolante;RS;1;10
+4320602;Severiano de Almeida;RS;1;9
+4320909;Tapejara;RS;1;15
+4321204;Taquara;RS;1;20

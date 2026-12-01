@@ -1,0 +1,116 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+3507605;Bragança Paulista;SP;2000;4800
+4109401;Guarapuava;PR;1500;4440
+3521705;Itaberá;SP;1000;3000
+3553807;Taquarituba;SP;1000;2700
+4314100;Passo Fundo;RS;1000;3200
+4122503;Roncador;PR;800;2240
+3523206;Itararé;SP;750;2025
+4104428;Candói;PR;600;1550
+4119301;Pinhão;PR;550;1752
+4103958;Campina do Simão;PR;430;1414
+3504107;Atibaia;SP;300;720
+3507506;Botucatu;SP;300;540
+4101606;Arapoti;PR;300;1050
+3554201;Tejupá;SP;267;721
+3512605;Coronel Macedo;SP;250;725
+4122404;Rolândia;PR;250;750
+3504503;Avaré;SP;200;240
+4305405;Chiapetta;RS;200;600
+4308904;Getúlio Vargas;RS;200;720
+4313706;Palmeira das Missões;RS;200;360
+4314779;Pontão;RS;150;375
+3546306;Santa Cruz das Palmeiras;SP;142;426
+4202537;Bom Jesus;SC;142;412
+3502200;Angatuba;SP;140;420
+4121752;Reserva do Iguaçu;PR;130;413
+4110102;Imbituva;PR;125;363
+4110706;Irati;PR;125;368
+4119608;Pitanga;PR;120;283
+4120606;Prudentópolis;PR;120;364
+3511409;Cerqueira César;SP;110;251
+3533809;Óleo;SP;100;240
+3538204;Pinhalzinho;SP;100;240
+4104303;Campo Mourão;PR;100;285
+4300208;Ajuricaba;RS;100;300
+4305009;Catuípe;RS;100;240
+4305702;Condor;RS;100;390
+4310207;Ijuí;RS;100;300
+4316436;Saldanha Marinho;RS;100;300
+4318903;São Luiz Gonzaga;RS;100;300
+4321907;Três Passos;RS;100;180
+4103040;Boa Ventura de São Roque;PR;95;220
+4104451;Cantagalo;PR;90;324
+4119905;Ponta Grossa;PR;90;306
+4121703;Reserva;PR;90;288
+4306957;Entre Rios do Sul;RS;90;216
+4104907;Castro;PR;80;272
+4108650;Goioxim;PR;80;228
+4121505;Rebouças;PR;80;216
+4302600;Braga;RS;70;210
+4308250;Floriano Peixoto;RS;70;210
+4127502;Tibagi;PR;65;221
+4108452;Foz do Jordão;PR;60;162
+4119400;Piraí do Sul;PR;60;210
+4219705;Xaxim;SC;60;144
+4305207;Cerro Largo;RS;60;108
+4107736;Fernandes Pinheiro;PR;50;140
+4108957;Guamiranga;PR;50;135
+4112009;Jaguariaíva;PR;50;165
+4113908;Mallet;PR;50;130
+4122008;Rio Azul;PR;50;120
+4127007;Teixeira Soares;PR;50;145
+4127965;Turvo;PR;50;151
+4302584;Bozano;RS;50;120
+4305603;Colorado;RS;50;150
+4306007;Crissiumal;RS;50;150
+4306320;Derrubadas;RS;50;180
+4309506;Guarani das Missões;RS;50;111
+4316709;Santa Bárbara do Sul;RS;50;180
+4317509;Santo Ângelo;RS;50;120
+4319158;São Miguel das Missões;RS;50;120
+4322301;Tuparendi;RS;50;180
+4104659;Carambeí;PR;40;136
+4210555;Marema;SC;40;96
+4314134;Paulo Bento;RS;40;120
+3519055;Holambra;SP;38;89
+3553005;Taguaí;SP;36;108
+4306759;Doutor Ricardo;RS;36;86
+4110508;Ipiranga;PR;30;99
+4117701;Palmeira;PR;30;102
+4120150;Porto Barreiro;PR;30;99
+4120903;Quedas do Iguaçu;PR;30;74
+4128534;Ventania;PR;30;69
+4304002;Campo Novo;RS;30;90
+4306932;Entre-Ijuís;RS;30;63
+4311270;Lagoa dos Três Cantos;RS;30;99
+4319109;São Martinho;RS;30;90
+4320503;Sertão;RS;30;105
+4117305;Ortigueira;PR;25;80
+4126306;Sengés;PR;25;83
+4300471;Almirante Tamandaré do Sul;RS;25;60
+4312757;Nova Alvorada;RS;25;60
+4323358;Vila Lângaro;RS;25;90
+3546405;Santa Cruz do Rio Pardo;SP;20;72
+4211850;Ouro Verde;SC;20;72
+4302204;Boa Vista do Buricá;RS;20;66
+4321402;Tenente Portela;RS;20;60
+4111407;Ivaí;PR;15;32
+4125100;São João do Triunfo;PR;15;48
+4303707;Campina das Missões;RS;15;36
+4322343;Ubiretama;RS;13;39
+4113304;Laranjeiras do Sul;PR;10;30
+4117057;Nova Laranjeiras;PR;10;26
+4120101;Porto Amazonas;PR;10;32
+4219101;Vargeão;SC;10;36
+4307450;Esperança do Sul;RS;10;30
+4309258;Guabiju;RS;10;20
+4318424;São João da Urtiga;RS;10;35
+4104402;Cândido de Abreu;PR;5;11
+4115457;Marquinho;PR;5;12
+4128658;Virmond;PR;5;15
+4316303;Roque Gonzales;RS;5;9
+4122156;Rio Bonito do Iguaçu;PR;4;12
+4109302;Guaraniaçu;PR;2;6
+4107124;Diamante do Sul;PR;1;3
+4107546;Espigão Alto do Iguaçu;PR;1;4

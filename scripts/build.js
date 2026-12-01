@@ -70,8 +70,10 @@ self.addEventListener('fetch', e => {
     })));
     return;
   }
-  // a página: o mesmo HTML para qualquer ?estado da URL
-  const chave = req.mode === 'navigate' ? new Request('./') : req;
+  // o mapa: o mesmo HTML para qualquer ?estado da URL. Só ele: as páginas de cultura/
+  // têm cada uma o seu endereço, e guardá-las em './' trocaria o mapa offline por elas
+  const raiz = new URL('./', location.href).pathname;
+  const chave = req.mode === 'navigate' && (url.pathname === raiz || url.pathname === raiz + 'index.html') ? new Request('./') : req;
   e.respondWith(fetch(req).then(res => {
     if (res.ok) guarda(e, PAGINA, chave, res.clone());
     return res;
@@ -87,7 +89,8 @@ writeFileSync(join(DIST, "index.html"), html);
 
 // ── 3. Blocos e arquivos estáticos ──────────────────────────────────────────
 cpSync(join(SITE, "dados"), join(DIST, "dados"), { recursive: true });
-for (const f of ["favicon.svg", ".nojekyll"]) cpSync(join(SITE, f), join(DIST, f));
+cpSync(join(SITE, "cultura"), join(DIST, "cultura"), { recursive: true });
+for (const f of ["favicon.svg", ".nojekyll", "sitemap.xml"]) cpSync(join(SITE, f), join(DIST, f));
 
 // ── 4. Tamanhos ─────────────────────────────────────────────────────────────
 const kb = n => (n / 1024).toFixed(1) + " KB";

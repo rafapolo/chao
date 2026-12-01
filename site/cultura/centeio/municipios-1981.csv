@@ -1,0 +1,143 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+4104808;Cascavel;PR;10000;10000
+4105003;Catanduvas;PR;1100;1100
+4106308;Corbélia;PR;1100;1100
+4200101;Abelardo Luz;SC;1000;1200
+4205308;Faxinal dos Guedes;SC;1000;1800
+4208104;Itaiópolis;SC;1000;400
+4219507;Xanxerê;SC;1000;1200
+4307500;Espumoso;RS;700;490
+4105409;Chopinzinho;PR;400;280
+4104303;Campo Mourão;PR;390;312
+4102000;Assis Chateaubriand;PR;250;450
+4118501;Pato Branco;PR;240;200
+4313706;Palmeira das Missões;RS;220;110
+4216107;São Domingos;SC;200;300
+4118808;Peabiru;PR;170;136
+4213401;Ponte Serrada;SC;170;170
+4307401;Esmeralda;RS;160;160
+4219101;Vargeão;SC;150;150
+4312708;Nonoai;RS;150;210
+4317509;Santo Ângelo;RS;150;105
+4127502;Tibagi;PR;143;143
+4115309;Mariópolis;PR;130;107
+4114005;Mamborê;PR;128;140
+4320800;Soledade;RS;125;88
+4104600;Capitão Leônidas Marques;PR;120;120
+4218301;Três Barras;SC;120;96
+4101309;Antônio Olinto;PR;100;108
+4113205;Lapa;PR;100;108
+4203501;Campo Erê;SC;100;90
+4203808;Canoinhas;SC;100;80
+4205605;Galvão;SC;100;125
+4301503;Augusto Pestana;RS;100;120
+4302303;Bom Jesus;RS;100;110
+4310207;Ijuí;RS;100;100
+4311809;Marau;RS;100;150
+4320107;Sarandi;RS;90;36
+4114906;Marilândia do Sul;PR;80;179
+4116802;Nova Cantu;PR;80;88
+4216503;São Joaquim;SC;80;24
+4304705;Carazinho;RS;80;88
+4314100;Passo Fundo;RS;80;120
+4320305;Selbach;RS;80;80
+4322509;Vacaria;RS;73;102
+4212205;Papanduva;SC;70;42
+4207908;Irineópolis;SC;60;48
+4211108;Monte Castelo;SC;60;18
+4213609;Porto União;SC;60;42
+4300208;Ajuricaba;RS;60;60
+4313904;Panambi;RS;55;66
+4316402;Rosário do Sul;RS;55;55
+4119905;Ponta Grossa;PR;52;65
+4106209;Contenda;PR;50;45
+4106506;Coronel Vivida;PR;50;35
+4106803;Cruz Machado;PR;50;30
+4108205;Formosa do Oeste;PR;50;48
+4118709;Paulo Frontin;PR;50;30
+4119509;Piraquara;PR;50;40
+4121703;Reserva;PR;50;37
+4124806;São João;PR;50;35
+4202503;Bom Jardim da Serra;SC;50;40
+4210100;Mafra;SC;50;30
+4305504;Ciríaco;RS;50;120
+4307005;Erechim;RS;50;50
+4307203;Erval Grande;RS;50;50
+4316105;Ronda Alta;RS;50;30
+4303806;Campinas do Sul;RS;49;44
+4128609;Verê;PR;45;38
+4101705;Araruna;PR;40;32
+4303707;Campina das Missões;RS;40;24
+4305009;Catuípe;RS;40;28
+4305603;Colorado;RS;40;40
+4312658;Não-Me-Toque;RS;40;40
+4316303;Roque Gonzales;RS;40;40
+4316709;Santa Bárbara do Sul;RS;40;40
+4210704;Matos Costa;SC;36;36
+4313300;Nova Prata;RS;35;42
+4102307;Balsa Nova;PR;30;24
+4113908;Mallet;PR;30;18
+4128708;Vitorino;PR;30;24
+4203006;Caçador;SC;30;33
+4301206;Arroio do Tigre;RS;30;24
+4305207;Cerro Largo;RS;30;18
+4310009;Ibirubá;RS;30;24
+4323200;Victor Graeff;RS;30;30
+4101804;Araucária;PR;25;20
+4204806;Curitibanos;SC;25;20
+4305306;Chapada;RS;25;25
+4309704;Humaitá;RS;25;30
+4111209;Itapejara d'Oeste;PR;20;22
+4114401;Mangueirinha;PR;20;14
+4119103;Piên;PR;20;20
+4125605;São Mateus do Sul;PR;20;14
+4202602;Bom Retiro;SC;20;16
+4206801;Ibicaré;SC;20;24
+4312609;Muçum;RS;20;22
+4321006;Tapera;RS;20;20
+4318200;São Francisco de Paula;RS;19;19
+4104204;Campo Largo;PR;15;12
+4104402;Cândido de Abreu;PR;15;15
+4122008;Rio Azul;PR;15;9
+4125100;São João do Triunfo;PR;15;11
+4215505;Santa Cecília;SC;15;14
+4305900;Coronel Bicaco;RS;15;9
+4209706;Lebon Régis;SC;11;13
+4105706;Clevelândia;PR;10;10
+4117602;Palmas;PR;10;10
+4125209;São Jorge d'Oeste;PR;10;7
+4203600;Campos Novos;SC;10;8
+4304309;Cândido Godói;RS;10;9
+4305405;Chiapetta;RS;10;10
+4315206;Putinga;RS;10;8
+4316204;Rondinha;RS;10;4
+4317806;Santo Augusto;RS;10;10
+4319307;São Paulo das Missões;RS;10;12
+4322202;Tupanciretã;RS;10;6
+4128203;União da Vitória;PR;8;5
+4301602;Bagé;RS;8;10
+4301008;Arroio do Meio;RS;6;6
+4321402;Tenente Portela;RS;6;8
+4108502;General Carneiro;PR;5;5
+4214409;Rio das Antas;SC;5;6
+4219705;Xaxim;SC;5;6
+4303509;Camaquã;RS;5;3
+4303608;Cambará do Sul;RS;5;5
+4305108;Caxias do Sul;RS;5;5
+4319703;São Valentim;RS;5;5
+4321808;Três de Maio;RS;5;4
+4208609;Jaborá;SC;4;5
+4311304;Lagoa Vermelha;RS;4;4
+4318606;São José do Ouro;RS;4;4
+4319109;São Martinho;RS;4;5
+4109401;Guarapuava;PR;3;5
+4317202;Santa Rosa;RS;3;3
+4120606;Prudentópolis;PR;2;3
+4219606;Xavantina;SC;2;4
+4300505;Alpestre;RS;2;2
+4301404;Arvorezinha;RS;2;1
+4306809;Encantado;RS;2;2
+4311403;Lajeado;RS;2;2
+4322806;Veranópolis;RS;2;2
+4317905;Santo Cristo;RS;1;1
+4318309;São Gabriel;RS;1;1

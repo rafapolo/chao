@@ -1,0 +1,417 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+2504603;Conde;PB;1100;10650
+2503001;Caaporã;PB;1000;9000
+3200300;Alfredo Chaves;ES;800;31465
+2500601;Alhandra;PB;720;9840
+2602308;Bonito;PE;700;14000
+2605509;Ferreiros;PE;600;7200
+2511905;Pitimbu;PB;580;7350
+2511202;Pedras de Fogo;PB;500;5000
+3203163;Laranja da Terra;ES;450;14200
+2709103;Taquarana;AL;420;4742
+3204500;Santa Leopoldina;ES;365;7737
+3137403;Lagoa Dourada;MG;300;7500
+3140852;Matias Cardoso;MG;300;7500
+2920601;Maragogipe;BA;250;2930
+3155306;Rio Manso;MG;250;5000
+3201902;Domingos Martins;ES;250;6624
+3203346;Marechal Floriano;ES;250;8750
+2707503;Porto Real do Colégio;AL;240;2580
+3300506;Bom Jardim;RJ;238;7140
+3204559;Santa Maria de Jetibá;ES;220;6600
+3553500;Tapiraí;SP;200;5000
+4127601;Tijucas do Sul;PR;180;2700
+3135050;Jaíba;MG;170;4250
+2704203;Limoeiro de Anadia;AL;150;1800
+3300803;Cachoeiras de Macacu;RJ;149;1288
+3301306;Casimiro de Abreu;RJ;136;2663
+2600054;Abreu e Lima;PE;130;1690
+2500809;Araçagi;PB;120;1080
+2507101;Itapororoca;PB;120;1080
+2513703;Santa Rita;PB;120;1200
+3303401;Nova Friburgo;RJ;120;1200
+2615508;Tracunhaém;PE;115;1725
+2505238;Cuité de Mamanguape;PB;110;1320
+2704005;Junqueiro;AL;110;1340
+3150406;Piedade dos Gerais;MG;110;2750
+2506301;Guarabira;PB;100;800
+3105608;Barbacena;MG;100;2500
+3148103;Patrocínio;MG;100;2090
+3200805;Baixo Guandu;ES;100;2100
+3202900;Itarana;ES;100;1700
+3203700;Muniz Freire;ES;100;2550
+2700300;Arapiraca;AL;90;1080
+2702603;Feira Grande;AL;90;885
+3119708;Coronel Xavier Chaves;MG;90;1980
+3162609;São João do Oriente;MG;90;1800
+3305901;Trajano de Moraes;RJ;85;1530
+2514453;São José dos Ramos;PB;80;1120
+2708105;Santana do Mundaú;AL;80;900
+3200102;Afonso Cláudio;ES;80;1300
+3537800;Piedade;SP;80;2880
+2500502;Alagoinha;PB;75;600
+2708808;São Sebastião;AL;75;835
+3201407;Castelo;ES;75;1239
+2515302;Sapé;PB;70;750
+2929107;São Felipe;BA;69;819
+2509057;Marcação;PB;67;693
+2501500;Bananeiras;PB;60;480
+2612000;Sairé;PE;60;480
+2708303;São José da Laje;AL;60;450
+3108107;Bonfim;MG;60;1140
+3120607;Crucilândia;MG;60;1320
+3128907;Guimarânia;MG;60;1200
+3162500;São João del Rei;MG;60;1500
+3205069;Venda Nova do Imigrante;ES;60;1080
+2706703;Penedo;AL;55;588
+3130903;Inhapim;MG;55;1100
+3205036;Vargem Alta;ES;55;960
+2508208;Lagoa de Dentro;PB;50;400
+2508901;Mamanguape;PB;50;630
+2509800;Mulungu;PB;50;400
+2607802;Itaquitinga;PE;50;500
+2613305;São Joaquim do Monte;PE;50;650
+2701902;Chã Preta;AL;50;475
+2709400;Viçosa;AL;50;527
+4125506;São José dos Pinhais;PR;50;1100
+3301702;Duque de Caxias;RJ;48;260
+2702306;Coruripe;AL;47;597
+2605400;Feira Nova;PE;45;450
+2606200;Goiana;PE;45;675
+2501005;Araruna;PB;40;360
+2505808;Duas Estradas;PB;40;360
+2512903;Rio Tinto;PB;40;360
+2515005;São Miguel de Taipu;PB;40;240
+2700409;Atalaia;AL;40;380
+2701308;Cajueiro;AL;40;396
+2709301;União dos Palmares;AL;40;300
+3305604;Silva Jardim;RJ;40;555
+3305703;Sumidouro;RJ;40;640
+2929008;São Félix;BA;36;379
+2507309;Jacaraú;PB;35;315
+2511509;Pilar;PB;35;315
+2600708;Aliança;PE;35;420
+2603603;Camutanga;PE;35;420
+2709004;Tanque d'Arca;AL;35;320
+2703205;Igreja Nova;AL;33;335
+3157252;Santa Bárbara do Leste;MG;33;660
+3302502;Magé;RJ;32;567
+2500304;Alagoa Grande;PB;30;300
+2501906;Belém;PB;30;210
+2502706;Borborema;PB;30;300
+2503605;Caiçara;PB;30;240
+2507903;Juripiranga;PB;30;240
+2509339;Matinhas;PB;30;270
+2602704;Buenos Aires;PE;30;380
+2605004;Cupira;PE;30;270
+2701704;Capela;AL;30;254
+2704807;Maribondo;AL;30;348
+2706604;Paulo Jacinto;AL;30;285
+2707008;Pindoba;AL;30;285
+2707602;Quebrangulo;AL;30;270
+3101102;Aimorés;MG;30;510
+3113206;Carandaí;MG;30;750
+3137502;Lagoa Formosa;MG;30;480
+3144003;Mutum;MG;30;690
+1100205;Porto Velho;RO;28;560
+1101492;São Francisco do Guaporé;RO;25;500
+2512762;Riachão do Poço;PB;25;175
+2515906;Serraria;PB;25;200
+2615300;Timbaúba;PE;25;300
+2702801;Flexeiras;AL;25;202
+2706307;Palmeira dos Índios;AL;25;273
+3150109;Piau;MG;25;400
+3150158;Piedade de Caratinga;MG;25;480
+3170057;Ubaporanga;MG;25;500
+3203908;Nova Venécia;ES;25;522
+3204005;Pancas;ES;25;325
+2512721;Pedro Régis;PB;24;192
+2602902;Cabo de Santo Agostinho;PE;24;288
+2600906;Amaraji;PE;22;396
+2606804;Igarassu;PE;22;286
+2608909;Limoeiro;PE;22;220
+1101609;Theobroma;RO;20;150
+2509107;Mari;PB;20;220
+2511707;Pilõezinhos;PB;20;160
+2515930;Sertãozinho;PB;20;180
+2516003;Solânea;PB;20;140
+2610608;Paudalho;PE;20;344
+2701407;Campo Alegre;AL;20;272
+2704500;Maragogi;AL;20;221
+3118304;Conselheiro Lafaiete;MG;20;450
+3150604;Piracema;MG;20;360
+3152709;Prados;MG;20;320
+3154002;Raul Soares;MG;20;400
+3158904;Santana do Manhuaçu;MG;20;400
+3201209;Cachoeiro de Itapemirim;ES;20;380
+2604601;Condado;PE;18;216
+3139409;Manhuaçu;MG;18;270
+3301850;Guapimirim;RJ;18;261
+4116208;Morretes;PR;18;450
+2508604;Lucena;PB;16;160
+1100189;Pimenta Bueno;RO;15;250
+2511608;Pilões;PB;15;135
+2515609;Serra da Raiz;PB;15;120
+2604700;Correntes;PE;15;105
+2608503;Lagoa de Itaenga;PE;15;210
+2609501;Nazaré da Mata;PE;15;225
+2700805;Belém;AL;15;143
+2702108;Colônia Leopoldina;AL;15;163
+2705507;Murici;AL;15;180
+2705606;Novo Lino;AL;15;130
+3122801;Dom Viçoso;MG;15;225
+3123908;Entre Rios de Minas;MG;15;250
+3145901;Ouro Branco;MG;15;300
+3167608;Simonésia;MG;15;300
+3168804;Tiradentes;MG;15;330
+2501104;Areia;PB;14;112
+2707305;Porto Calvo;AL;14;161
+3301603;Duas Barras;RJ;14;270
+2616308;Vicência;PE;13;130
+2700201;Anadia;AL;13;130
+2701001;Boca da Mata;AL;13;139
+3130556;Imbé de Minas;MG;13;325
+2505204;Cuitegi;PB;12;108
+2515971;Sobrado;PB;12;108
+2703601;Japaratinga;AL;12;128
+2708204;São Brás;AL;12;128
+2917607;Jaguaquara;BA;12;116
+2918001;Jequié;BA;12;140
+3148004;Patos de Minas;MG;12;228
+3201308;Cariacica;ES;12;156
+2703908;Jundiá;AL;11;100
+2704906;Mar Vermelho;AL;11;108
+1100320;São Miguel do Guaporé;RO;10;200
+1101302;Mirante da Serra;RO;10;200
+2501401;Baía da Traição;PB;10;120
+2504033;Capim;PB;10;80
+2505279;Curral de Cima;PB;10;100
+2509206;Massaranduba;PB;10;80
+2511806;Pirpirituba;PB;10;90
+2601052;Araçoiaba;PE;10;100
+2607653;Itambé;PE;10;120
+2607752;Itapissuma;PE;10;120
+2608701;Lagoa dos Gatos;PE;10;42
+2701100;Branquinha;AL;10;81
+2703502;Jacuípe;AL;10;89
+2703759;Jequiá da Praia;AL;10;110
+3101631;Alfredo Vasconcelos;MG;10;120
+3113404;Caratinga;MG;10;220
+3122009;Divino;MG;10;100
+3129301;Iapu;MG;10;250
+3166808;Serra do Salitre;MG;10;180
+3200169;Água Doce do Norte;ES;10;150
+4113700;Londrina;PR;10;200
+2702009;Coité do Nóia;AL;9;81
+2922508;Nazaré;BA;9;107
+3134103;Itueta;MG;9;180
+3202454;Ibatiba;ES;9;225
+1100098;Espigão D'Oeste;RO;8;160
+1302702;Manicoré;AM;8;89
+2505709;Dona Inês;PB;8;72
+2507507;João Pessoa;PB;8;72
+2515807;Serra Redonda;PB;8;64
+2613800;São Vicente Ferrer;PE;8;96
+2702355;Craíbas;AL;8;70
+2705101;Matriz de Camaragibe;AL;8;72
+3129400;Ibertioga;MG;8;160
+3135704;Jequitibá;MG;8;160
+3147303;Paraisópolis;MG;8;160
+3165008;São Tiago;MG;8;200
+3167707;Sobrália;MG;8;180
+3201704;Conceição do Castelo;ES;8;150
+3202405;Guarapari;ES;8;240
+3205101;Viana;ES;8;200
+3202702;Itaguaçu;ES;7;140
+2701357;Campestre;AL;6;66
+2703809;Joaquim Gomes;AL;6;56
+2706505;Passo de Camaragibe;AL;6;62
+2909802;Cruz das Almas;BA;6;70
+3119906;Córrego do Bom Jesus;MG;6;72
+3121407;Desterro de Entre Rios;MG;6;90
+3123700;Engenheiro Caldas;MG;6;90
+3204609;Santa Teresa;ES;6;156
+1100122;Ji-Paraná;RO;5;100
+1101401;Monte Negro;RO;5;60
+1101708;Urupá;RO;5;100
+1101807;Vale do Paraíso;RO;5;100
+2500908;Arara;PB;5;4
+2501807;Bayeux;PB;5;50
+2506905;Itabaiana;PB;5;15
+2508554;Logradouro;PB;5;45
+2509404;Mogeiro;PB;5;40
+2509909;Natuba;PB;5;45
+2604809;Cortês;PE;5;90
+2702900;Girau do Ponciano;AL;5;20
+2707404;Porto de Pedras;AL;5;34
+2708501;São Luís do Quitunde;AL;5;40
+2709152;Teotônio Vilela;AL;5;55
+3104601;Astolfo Dutra;MG;5;100
+3108909;Brazópolis;MG;5;125
+3112703;Capitão Enéas;MG;5;60
+3127388;Goianá;MG;5;72
+3128006;Guanhães;MG;5;100
+3132602;Itamarati de Minas;MG;5;75
+3133709;Itatiaiuçu;MG;5;65
+3139003;Machado;MG;5;100
+3144607;Nepomuceno;MG;5;100
+3151206;Pirapora;MG;5;100
+3168606;Teófilo Otoni;MG;5;80
+3200136;Águia Branca;ES;5;70
+1100155;Ouro Preto do Oeste;RO;4;80
+1301803;Ipixuna;AM;4;46
+2506400;Gurinhém;PB;4;20
+2609105;Machados;PE;4;37
+3102902;Antônio Carlos;MG;4;60
+3132404;Itajubá;MG;4;80
+3136702;Juiz de Fora;MG;4;90
+3139201;Malacacheta;MG;4;80
+3148301;Paula Cândido;MG;4;52
+3155405;Rio Novo;MG;4;46
+3157708;Santa Juliana;MG;4;70
+3160900;São Brás do Suaçuí;MG;4;60
+3162104;São Gotardo;MG;4;76
+3171154;Vermelho Novo;MG;4;48
+3305802;Teresópolis;RJ;4;53
+4101200;Antonina;PR;4;100
+4101804;Araucária;PR;4;38
+4104204;Campo Largo;PR;4;100
+4118204;Paranaguá;PR;4;100
+1100015;Alta Floresta D'Oeste;RO;3;60
+2501302;Aroeiras;PB;3;24
+2512754;Riachão do Bacamarte;PB;3;21
+2602100;Bom Conselho;PE;3;15
+2608602;Lagoa do Ouro;PE;3;27
+2702702;Feliz Deserto;AL;3;30
+2703007;Ibateguara;AL;3;24
+2707701;Rio Largo;AL;3;27
+2707909;Santa Luzia do Norte;AL;3;35
+2708600;São Miguel dos Campos;AL;3;30
+2708709;São Miguel dos Milagres;AL;3;32
+3110301;Caldas;MG;3;60
+3121605;Diamantina;MG;3;42
+3130101;Igarapé;MG;3;75
+3132503;Itamarandiba;MG;3;51
+3135407;Jeceaba;MG;3;63
+3138203;Lavras;MG;3;42
+3143708;Morro do Pilar;MG;3;60
+3158409;Santana de Cataguases;MG;3;45
+3166105;Senhora do Porto;MG;3;48
+3200706;Atilio Vivacqua;ES;3;37
+3201159;Brejetuba;ES;3;90
+3205150;Vila Pavão;ES;3;78
+3302056;Italva;RJ;3;27
+3303807;Paraty;RJ;3;42
+4113205;Lapa;PR;3;45
+4120002;Porecatu;PR;3;25
+1100254;Presidente Médici;RO;2;40
+1100346;Alvorada D'Oeste;RO;2;40
+1100452;Buritis;RO;2;22
+1101104;Itapuã do Oeste;RO;2;30
+1101435;Nova União;RO;2;24
+2503803;Caldas Brandão;PB;2;1
+2513109;Salgado de São Félix;PB;2;12
+2608453;Lagoa do Carro;PE;2;18
+2612471;Santa Cruz da Baixa Verde;PE;2;12
+2615706;Triunfo;PE;2;6
+2701506;Campo Grande;AL;2;20
+2705200;Messias;AL;2;17
+3101607;Alfenas;MG;2;50
+3101805;Alpercata;MG;2;25
+3101904;Alpinópolis;MG;2;30
+3102308;Alvinópolis;MG;2;30
+3102407;Alvorada de Minas;MG;2;20
+3103504;Araguari;MG;2;26
+3109006;Brumadinho;MG;2;40
+3109303;Buritis;MG;2;35
+3115300;Cataguases;MG;2;40
+3117405;Conceição de Ipanema;MG;2;20
+3123858;Entre Folhas;MG;2;45
+3125507;São Gonçalo do Rio Preto;MG;2;24
+3126109;Formiga;MG;2;37
+3127503;Gonzaga;MG;2;40
+3129004;Guiricema;MG;2;30
+3130002;Ibituruna;MG;2;20
+3132206;Itaguara;MG;2;30
+3140803;Matias Barbosa;MG;2;22
+3143906;Muriaé;MG;2;24
+3146503;Pains;MG;2;40
+3147709;Passa Tempo;MG;2;28
+3152501;Pouso Alegre;MG;2;40
+3153103;Presidente Bernardes;MG;2;40
+3158508;Santana de Pirapama;MG;2;30
+3162906;São João Nepomuceno;MG;2;40
+3167905;Tabuleiro;MG;2;20
+3171303;Viçosa;MG;2;36
+3172004;Visconde do Rio Branco;MG;2;22
+3202108;Ecoporanga;ES;2;36
+3302403;Macaé;RJ;2;16
+3304409;Rio Claro;RJ;2;30
+3510500;Caraguatatuba;SP;2;44
+4104709;Carlópolis;PR;2;15
+4109500;Guaraqueçaba;PR;2;40
+4114302;Mandirituba;PR;2;29
+4128500;Wenceslau Braz;PR;2;8
+1100031;Cabixi;RO;1;12
+1100148;Nova Brasilândia D'Oeste;RO;1;15
+1100296;Santa Luzia D'Oeste;RO;1;20
+1100601;Cacaulândia;RO;1;14
+1101468;Pimenteiras do Oeste;RO;1;12
+1101500;Seringueiras;RO;1;15
+2706901;Pilar;AL;1;10
+2707800;Roteiro;AL;1;8
+3100609;Água Boa;MG;1;12
+3102852;Angelândia;MG;1;7
+3103207;Araçaí;MG;1;12
+3106101;Belmiro Braga;MG;1;10
+3106408;Belo Vale;MG;1;10
+3107109;Boa Esperança;MG;1;9
+3107802;Bom Jesus do Galho;MG;1;10
+3109253;Bugre;MG;1;8
+3112307;Capelinha;MG;1;21
+3114105;Carmo de Minas;MG;1;12
+3114501;Carmópolis de Minas;MG;1;12
+3114907;Casa Grande;MG;1;10
+3118007;Congonhas;MG;1;15
+3118403;Conselheiro Pena;MG;1;8
+3119609;Coronel Pacheco;MG;1;11
+3120409;Cristiano Otoni;MG;1;12
+3120508;Cristina;MG;1;12
+3122504;Dom Cavati;MG;1;18
+3124005;Ervália;MG;1;10
+3124203;Espera Feliz;MG;1;20
+3127602;Gouveia;MG;1;10
+3129806;Ibirité;MG;1;8
+3133006;Itamonte;MG;1;6
+3141603;Mercês;MG;1;20
+3142106;Miradouro;MG;1;10
+3145307;Novo Cruzeiro;MG;1;12
+3146107;Ouro Preto;MG;1;10
+3149002;Pedra Dourada;MG;1;15
+3157401;Santa Cruz do Escalvado;MG;1;18
+3163805;São Miguel do Anta;MG;1;16
+3165404;Sapucaí-Mirim;MG;1;25
+3167103;Serro;MG;1;10
+3169000;Tocantins;MG;1;12
+3169901;Ubá;MG;1;20
+3170107;Uberaba;MG;1;10
+3171071;Veredinha;MG;1;7
+3171808;Virginópolis;MG;1;11
+3171907;Virgolândia;MG;1;15
+3202553;Ibitirama;ES;1;25
+3202603;Iconha;ES;1;25
+3303104;Natividade;RJ;1;10
+3303955;Pinheiral;RJ;1;12
+4100400;Almirante Tamandaré;PR;1;27
+4101051;Anahy;PR;1;10
+4103354;Braganey;PR;1;11
+4104808;Cascavel;PR;1;14
+4105102;Centenário do Sul;PR;1;10
+4107603;Faxinal;PR;1;20
+4108007;Florestópolis;PR;1;12
+4108304;Foz do Iguaçu;PR;1;10
+4108957;Guamiranga;PR;1;7
+4109609;Guaratuba;PR;1;20
+4121505;Rebouças;PR;1;7
+4122404;Rolândia;PR;1;10
+4124004;Santana do Itararé;PR;1;15

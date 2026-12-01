@@ -45,6 +45,7 @@ Este repositório não guarda dado: `pipeline/dados/` fica fora do git.
 | `baixa_censo_agro.py` | `br_ibge_censo_agropecuario.sidra_municipio` (recortes do Censo 2017 por município) | `censo_agro` |
 | `baixa_listasuja.py` | `br_mte_listasuja.empregadores_municipio` (município derivado do texto, no rodado) | `listasuja`, `listasuja_ativ` |
 | `baixa_lspa.py` | `br_ibge_lspa.sidra` (tabela 1618, último levantamento) | `lspa_uf` |
+| `baixa_culturas.py` | `br_ibge_pam.*` (colhida e plantada de todo ano, até 2025) + `br_ibge_ipca.mes_brasil` | `culturas`, `ipca` |
 | `baixa_imovel.py` | CAR (SICAR) × SICOR e Proagro, embargos (IBAMA, ICMBio), polígonos do PRODES/DETER, TI/UC, florestas públicas (CNFP), polígonos do INCRA (SIGEF, assentamentos); cruzamento no beelink, só agregados voltam | `imovel_mun`, `imovel_ano` |
 
 `baixa_producao.py` também traz a PEVS (itens `E|` extração e `S|` silvicultura) e vacas
@@ -59,6 +60,7 @@ for s in malha producao mapbiomas credito cadastros regioes dinheiro terra clima
          censo_agro listasuja lspa; do
   python3 baixa_$s.py || break; done                          # ~3 min no total
 python3 monta_pagina.py      # parquet -> blocos -> ../site/ (index.html e dados/*.bin)
+python3 baixa_culturas.py && python3 monta_culturas.py   # ../site/cultura/<slug>/ (83 páginas) e ../site/sitemap.xml
 cd .. && bun run build       # site/ -> dist/: HTML, CSS e JS minificados + service worker (é o que o Pages publica)
 
 cd .. && bun install && bun run preparar   # uma vez: chromium, firefox, webkit
@@ -204,6 +206,21 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
   exige o raster de 30 m do MapBiomas, que ficou fora da v1.
 - **Área urbana:** a máscara usa o setor censitário urbano de 2010, que segue o perímetro
   legal da cidade. Por isso dá 105 mil km², mais que a mancha urbanizada.
+
+## Páginas de cultura (`site/cultura/`)
+
+- Uma página estática por cultura da PAM, para busca: `monta_culturas.py` escreve HTML, mapa
+  (webp), imagem de compartilhamento, CSVs e o `sitemap.xml`. Nome, artigo, nome científico e
+  os nomes nas outras bases (SICOR, LSPA, MapBiomas) ficam em `culturas_meta.py`, por lista
+  explícita. Cultura nova na PAM quebra a montagem (`assert` contra `CULTURAS`).
+- O slug é o do mapa (`slug(it.nome)` no template): a legenda (uma lavoura na soma) e a ficha
+  do município ligam para `cultura/<slug>/`, e a página volta ao mapa com `?c=<slug>`.
+- Área é sempre a colhida, de todo ano. A quantidade das frutas entra de 2001 e a do café de
+  2002 (`DESDE_Q`); o valor, de 1994, em R$ do último ano pelo IPCA médio.
+- Cultura que acabou (algodão arbóreo, caju…): mapa, estados e ranking são os do ano do auge.
+- Do SICOR só entram somas das células que já passam o corte de 5 do mapa.
+- O service worker guarda só o mapa em `./`; as páginas de cultura ficam com o próprio
+  endereço (`testes/culturas.test.ts` confere).
 
 ## Lavoura principal
 

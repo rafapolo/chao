@@ -1,0 +1,485 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+2408003;Mossoró;RN;4200;109200
+2401453;Baraúna;RN;3100;93000
+2411056;Tibau;RN;2800;74889
+2926509;Ribeira do Amparo;BA;1322;29783
+2311504;Quixeré;CE;1317;37800
+2301109;Aracati;CE;1250;33100
+2918407;Juazeiro;BA;1198;34492
+2308708;Morada Nova;CE;995;29850
+2401008;Apodi;RN;700;21700
+2405108;Jandaíra;RN;600;12958
+2606606;Ibimirim;PE;600;21000
+2207355;Pajeú do Piauí;PI;562;18546
+2202307;Canto do Buriti;PI;524;15720
+2305357;Icapuí;CE;430;14229
+2404309;Governador Dix-Sept Rosado;RN;400;11828
+2414605;Upanema;RN;400;13800
+2404101;Galinhos;RN;373;8876
+2607406;Itacuruba;PE;360;9000
+2609808;Orocó;PE;360;10800
+2608750;Lagoa Grande;PE;280;6160
+2909901;Curaçá;BA;262;6670
+2408805;Parazinho;RN;250;6790
+2916500;Itapicuru;BA;219;4602
+2607000;Inajá;PE;216;7128
+2930774;Sobradinho;BA;208;5252
+2400307;Afonso Bezerra;RN;200;4530
+2605707;Floresta;PE;200;7000
+2930204;Sento Sé;BA;152;4436
+2705002;Mata Grande;AL;140;3780
+2311801;Russas;CE;127;4067
+2907202;Casa Nova;BA;116;3186
+2400703;Alto do Rodrigues;RN;100;2050
+2601607;Belém do São Francisco;PE;100;3000
+2920502;Maracás;BA;95;455
+2612604;Santa Maria da Boa Vista;PE;80;2000
+2611002;Petrolândia;PE;75;2250
+2900207;Abaré;BA;69;762
+2930154;Serra do Ramalho;BA;62;1226
+2906006;Campo Formoso;BA;56;554
+2407203;Macau;RN;50;1150
+2927101;Rodelas;BA;49;690
+2615805;Tupanatinga;PE;45;1575
+4118709;Paulo Frontin;PR;40;500
+2911402;Glória;BA;38;274
+2204808;Ipiranga do Piauí;PI;36;1080
+2400208;Açu;RN;35;852
+4308102;Feliz;RS;35;700
+1400159;Bonfim;RR;31;682
+2202802;Conceição do Canindé;PI;30;600
+2312205;Santa Quitéria;CE;30;20
+4313375;Nova Santa Rita;RS;30;354
+5102504;Cáceres;MT;30;300
+2915353;Itaguaçu da Bahia;BA;29;636
+2906824;Canudos;BA;28;432
+4314803;Portão;RS;25;500
+4318408;São Jerônimo;RS;25;550
+5100102;Acorizal;MT;25;130
+2603009;Cabrobó;PE;22;440
+4314407;Pelotas;RS;22;176
+4310207;Ijuí;RS;20;300
+4311981;Mariana Pimentel;RS;20;240
+4314902;Porto Alegre;RS;20;500
+5003751;Eldorado;MS;20;200
+5106190;Nova Santa Helena;MT;20;200
+1100205;Porto Velho;RO;18;162
+4309308;Guaíba;RS;18;304
+4318481;São José do Hortêncio;RS;18;157
+2304459;Fortim;CE;16;402
+2403004;Cruzeta;RN;15;285
+4125605;São Mateus do Sul;PR;15;150
+4312401;Montenegro;RS;15;270
+4322004;Triunfo;RS;15;114
+5003207;Corumbá;MS;15;165
+4319307;São Paulo das Missões;RS;13;285
+2302305;Bela Cruz;CE;12;318
+2402006;Caicó;RN;12;96
+2917706;Jaguarari;BA;12;300
+4318101;São Francisco de Assis;RS;12;144
+1300904;Canutama;AM;10;160
+1400100;Boa Vista;RR;10;250
+2302503;Brejo Santo;CE;10;320
+2307601;Limoeiro do Norte;CE;10;314
+2610400;Parnamirim;PE;10;140
+2612455;Santa Cruz;PE;10;250
+2613909;Serra Talhada;PE;10;200
+2614808;Tacaratu;PE;10;200
+4118600;Paula Freitas;PR;10;70
+4123808;Santa Izabel do Oeste;PR;10;80
+4213153;Planalto Alegre;SC;10;120
+4301750;Barão do Triunfo;RS;10;96
+4301909;Barra do Ribeiro;RS;10;60
+4312500;Mostardas;RS;10;30
+4312906;Nova Bassano;RS;10;60
+4313409;Novo Hamburgo;RS;10;96
+4315602;Rio Grande;RS;10;120
+4315701;Rio Pardo;RS;10;40
+4316907;Santa Maria;RS;10;136
+4322400;Uruguaiana;RS;10;100
+5105606;Matupá;MT;10;100
+5218003;Porangatu;GO;10;200
+2301000;Aquiraz;CE;8;144
+4108403;Francisco Beltrão;PR;8;65
+4204301;Concórdia;SC;8;120
+4301107;Arroio dos Ratos;RS;8;55
+4306601;Dom Pedrito;RS;8;120
+4321402;Tenente Portela;RS;8;64
+4323002;Viamão;RS;8;44
+4323101;Vicente Dutra;RS;8;60
+2412559;São Miguel do Gostoso;RN;7;185
+4110904;Itaguajé;PR;7;84
+4302352;Bom Princípio;RS;7;152
+4306502;Dom Feliciano;RS;7;32
+4309001;Giruá;RS;7;49
+4316600;Sananduva;RS;7;81
+1301951;Itamarati;AM;6;84
+2307007;Jaguaruana;CE;6;171
+2409902;Pendências;RN;6;125
+4102901;Bituruna;PR;6;25
+4106803;Cruz Machado;PR;6;30
+4128609;Verê;PR;6;45
+4211652;Novo Horizonte;SC;6;90
+4305009;Catuípe;RS;6;60
+4309753;Ibarama;RS;6;42
+4318309;São Gabriel;RS;6;54
+1100122;Ji-Paraná;RO;5;90
+1101401;Monte Negro;RO;5;100
+1300805;Borba;AM;5;80
+1301209;Coari;AM;5;80
+1301605;Fonte Boa;AM;5;85
+2514404;São José de Espinharas;PB;5;110
+2707305;Porto Calvo;AL;5;90
+4101309;Antônio Olinto;PR;5;50
+4102604;Barracão;PR;5;38
+4104600;Capitão Leônidas Marques;PR;5;65
+4105904;Colorado;PR;5;125
+4106506;Coronel Vivida;PR;5;50
+4117255;Nova Prata do Iguaçu;PR;5;45
+4118501;Pato Branco;PR;5;40
+4119806;Planalto;PR;5;40
+4120705;Quatiguá;PR;5;60
+4123006;Salto do Lontra;PR;5;40
+4124103;Santo Antônio da Platina;PR;5;80
+4124400;Santo Antônio do Sudoeste;PR;5;40
+4301206;Arroio do Tigre;RS;5;40
+4301305;Arroio Grande;RS;5;30
+4301701;Barão de Cotegipe;RS;5;36
+4302501;Bossoroca;RS;5;34
+4306379;Dilermando de Aguiar;RS;5;13
+4307005;Erechim;RS;5;50
+4308508;Frederico Westphalen;RS;5;40
+4309506;Guarani das Missões;RS;5;45
+4311007;Jaguarão;RS;5;55
+4311627;Lindolfo Collor;RS;5;51
+4311908;Marcelino Ramos;RS;5;35
+4317509;Santo Ângelo;RS;5;35
+4318903;São Luiz Gonzaga;RS;5;35
+4319109;São Martinho;RS;5;15
+4321204;Taquara;RS;5;60
+4321907;Três Passos;RS;5;25
+4322301;Tuparendi;RS;5;50
+4322905;Viadutos;RS;5;50
+4323408;Vila Maria;RS;5;40
+1301902;Itacoatiara;AM;4;64
+2101004;Arari;MA;4;28
+2306256;Itaitinga;CE;4;41
+2309706;Pacatuba;CE;4;60
+2510808;Patos;PB;4;48
+2702405;Delmiro Gouveia;AL;4;88
+2703304;Inhapi;AL;4;117
+2920205;Malhada;BA;4;4
+4102000;Assis Chateaubriand;PR;4;46
+4103156;Bom Jesus do Sul;PR;4;33
+4105409;Chopinzinho;PR;4;37
+4107207;Dois Vizinhos;PR;4;32
+4109005;Guapirama;PR;4;50
+4115309;Mariópolis;PR;4;27
+4127858;Três Barras do Paraná;PR;4;44
+4217501;Seara;SC;4;60
+4304689;Capela de Santana;RS;4;63
+4306007;Crissiumal;RS;4;20
+4308805;General Câmara;RS;4;58
+4311601;Liberato Salzano;RS;4;20
+4313359;Nova Roma do Sul;RS;4;60
+4315800;Roca Sales;RS;4;80
+4316006;Rolante;RS;4;22
+4316733;Santa Cecília do Sul;RS;4;28
+4317202;Santa Rosa;RS;4;20
+4320107;Sarandi;RS;4;40
+4320578;Sete de Setembro;RS;4;8
+4322608;Venâncio Aires;RS;4;32
+1300060;Amaturá;AM;3;48
+1300607;Benjamin Constant;AM;3;30
+1301407;Eirunepé;AM;3;42
+1303304;Novo Aripuanã;AM;3;51
+1503903;Juruti;PA;3;18
+1507474;São João de Pirabas;PA;3;24
+2612208;Salgueiro;PE;3;90
+4101002;Ampére;PR;3;24
+4104501;Capanema;PR;3;24
+4112751;Jesuítas;PR;3;24
+4115408;Marmeleiro;PR;3;25
+4118857;Perobal;PR;3;45
+4120358;Pranchita;PR;3;24
+4122800;Salgado Filho;PR;3;26
+4219606;Xavantina;SC;3;45
+4300109;Agudo;RS;3;37
+4300307;Alecrim;RS;3;18
+4300901;Aratiba;RS;3;24
+4301073;Arroio do Padre;RS;3;30
+4302105;Bento Gonçalves;RS;3;50
+4302204;Boa Vista do Buricá;RS;3;24
+4302451;Boqueirão do Leão;RS;3;15
+4303400;Caiçara;RS;3;20
+4304200;Candelária;RS;3;12
+4305116;Centenário;RS;3;15
+4306767;Eldorado do Sul;RS;3;60
+4307450;Esperança do Sul;RS;3;9
+4308706;Gaurama;RS;3;30
+4309050;Glorinha;RS;3;24
+4309704;Humaitá;RS;3;12
+4313201;Nova Petrópolis;RS;3;42
+4314001;Paraí;RS;3;60
+4314100;Passo Fundo;RS;3;31
+4315107;Porto Xavier;RS;3;25
+4316956;Santa Maria do Herval;RS;3;25
+4317806;Santo Augusto;RS;3;45
+4317905;Santo Cristo;RS;3;30
+4320230;Sede Nova;RS;3;27
+4320909;Tapejara;RS;3;36
+4321477;Tiradentes do Sul;RS;3;12
+5006903;Porto Murtinho;MS;3;34
+5103437;Curvelândia;MT;3;36
+5105150;Juína;MT;3;19
+1101104;Itapuã do Oeste;RO;2;20
+1301001;Carauari;AM;2;28
+1301506;Envira;AM;2;28
+1302306;Jutaí;AM;2;34
+1303908;São Paulo de Olivença;AM;2;28
+1706001;Couto Magalhães;TO;2;60
+2306108;Irauçuba;CE;2;5
+2400109;Acari;RN;2;6
+2411601;São Bento do Norte;RN;2;38
+2708402;São José da Tapera;AL;2;45
+2918100;Jeremoabo;BA;2;50
+2924009;Paulo Afonso;BA;2;9
+3509106;Caiuá;SP;2;34
+4100608;Alto Paraná;PR;2;20
+4103024;Boa Esperança do Iguaçu;PR;2;16
+4104808;Cascavel;PR;2;24
+4106100;Conselheiro Mairinck;PR;2;20
+4108304;Foz do Iguaçu;PR;2;24
+4110706;Irati;PR;2;23
+4111209;Itapejara d'Oeste;PR;2;18
+4113452;Lindoeste;PR;2;21
+4113908;Mallet;PR;2;20
+4114351;Manfrinópolis;PR;2;17
+4114609;Marechal Cândido Rondon;PR;2;18
+4115606;Matelândia;PR;2;23
+4115804;Medianeira;PR;2;12
+4119004;Pérola d'Oeste;PR;2;16
+4121505;Rebouças;PR;2;20
+4122503;Roncador;PR;2;30
+4123709;Santa Isabel do Ivaí;PR;2;40
+4125357;São Jorge do Patrocínio;PR;2;40
+4125704;São Miguel do Iguaçu;PR;2;21
+4127403;Terra Roxa;PR;2;32
+4128203;União da Vitória;PR;2;15
+4128559;Vera Cruz do Oeste;PR;2;20
+4128708;Vitorino;PR;2;15
+4200507;Águas de Chapecó;SC;2;30
+4204400;Coronel Freitas;SC;2;20
+4204905;Descanso;SC;2;30
+4213104;Piratuba;SC;2;30
+4300059;Água Santa;RS;2;15
+4300638;Amaral Ferrador;RS;2;8
+4301503;Augusto Pestana;RS;2;24
+4303301;Caibaté;RS;2;6
+4303707;Campina das Missões;RS;2;30
+4304002;Campo Novo;RS;2;8
+4304309;Cândido Godói;RS;2;8
+4304853;Carlos Gomes;RS;2;10
+4304903;Casca;RS;2;20
+4305108;Caxias do Sul;RS;2;30
+4305173;Cerro Grande do Sul;RS;2;3
+4305207;Cerro Largo;RS;2;6
+4305371;Charrua;RS;2;12
+4305504;Ciríaco;RS;2;10
+4305801;Constantina;RS;2;10
+4306072;Cristal do Sul;RS;2;10
+4306353;Dezesseis de Novembro;RS;2;14
+4307203;Erval Grande;RS;2;30
+4307500;Espumoso;RS;2;20
+4307864;Fagundes Varela;RS;2;4
+4308250;Floriano Peixoto;RS;2;12
+4308904;Getúlio Vargas;RS;2;14
+4309209;Gravataí;RS;2;18
+4309803;Ibiaçá;RS;2;30
+4310306;Ilópolis;RS;2;4
+4310751;Ivorá;RS;2;31
+4311254;Lagoão;RS;2;14
+4311809;Marau;RS;2;16
+4312054;Marques de Souza;RS;2;10
+4312203;Maximiliano de Almeida;RS;2;30
+4312476;Morro Reuter;RS;2;13
+4313037;Nova Esperança do Sul;RS;2;24
+4313102;Nova Palma;RS;2;10
+4313300;Nova Prata;RS;2;14
+4313425;Novo Machado;RS;2;12
+4313607;Paim Filho;RS;2;14
+4314050;Parobé;RS;2;4
+4314308;Pejuçara;RS;2;30
+4314472;Pinhal Grande;RS;2;40
+4314704;Planalto;RS;2;13
+4315008;Porto Lucena;RS;2;14
+4315149;Presidente Lucena;RS;2;60
+4315404;Redentora;RS;2;10
+4315552;Rio dos Índios;RS;2;6
+4315909;Rodeio Bonito;RS;2;16
+4316303;Roque Gonzales;RS;2;8
+4317301;Santa Vitória do Palmar;RS;2;10
+4317608;Santo Antônio da Patrulha;RS;2;13
+4318440;São Jorge;RS;2;8
+4318457;São José das Missões;RS;2;10
+4318507;São José do Norte;RS;2;9
+4319158;São Miguel das Missões;RS;2;12
+4319208;São Nicolau;RS;2;16
+4319406;São Pedro do Sul;RS;2;10
+4319703;São Valentim;RS;2;20
+4320404;Serafina Corrêa;RS;2;6
+4320503;Sertão;RS;2;12
+4320552;Sertão Santana;RS;2;8
+4321634;Três Arroios;RS;2;46
+4321808;Três de Maio;RS;2;16
+4321956;Trindade do Sul;RS;2;10
+4322202;Tupanciretã;RS;2;10
+4322343;Ubiretama;RS;2;7
+4322350;União da Serra;RS;2;6
+4322806;Veranópolis;RS;2;14
+4323705;Vista Gaúcha;RS;2;10
+5005004;Jardim;MS;2;24
+5008008;Terenos;MS;2;20
+5105580;Marcelândia;MT;2;28
+5106299;Paranaíta;MT;2;20
+5108303;União do Sul;MT;2;38
+1100346;Alvorada D'Oeste;RO;1;25
+1101302;Mirante da Serra;RO;1;18
+1101708;Urupá;RO;1;18
+1301100;Careiro;AM;1;17
+1301159;Careiro da Várzea;AM;1;15
+1304203;Tefé;AM;1;17
+1304237;Tonantins;AM;1;16
+1718808;Sampaio;TO;1;15
+2402402;Carnaúba dos Dantas;RN;1;2
+2403756;Fernando Pedroza;RN;1;18
+2601805;Betânia;PE;1;15
+2703601;Japaratinga;AL;1;16
+2706703;Penedo;AL;1;30
+4101051;Anahy;PR;1;12
+4102208;Atalaia;PR;1;21
+4102752;Bela Vista da Caroba;PR;1;8
+4103057;Boa Vista da Aparecida;PR;1;10
+4103222;Bom Sucesso do Sul;PR;1;5
+4103354;Braganey;PR;1;10
+4104428;Candói;PR;1;26
+4105102;Centenário do Sul;PR;1;20
+4106571;Cruzeiro do Iguaçu;PR;1;8
+4107157;Diamante D'Oeste;PR;1;13
+4107405;Enéas Marques;PR;1;8
+4107850;Flor da Serra do Sul;PR;1;8
+4108502;General Carneiro;PR;1;8
+4109401;Guarapuava;PR;1;13
+4109757;Ibema;PR;1;12
+4110102;Imbituva;PR;1;8
+4112900;Jundiaí do Sul;PR;1;10
+4116059;Missal;PR;1;11
+4116901;Nova Esperança;PR;1;20
+4116950;Nova Esperança do Sudoeste;PR;1;8
+4118808;Peabiru;PR;1;12
+4119251;Pinhal de São Bento;PR;1;8
+4120309;Porto Vitória;PR;1;10
+4121257;Ramilândia;PR;1;12
+4121406;Realeza;PR;1;8
+4121604;Renascença;PR;1;8
+4124020;Santa Tereza do Oeste;PR;1;10
+4124806;São João;PR;1;8
+4125209;São Jorge d'Oeste;PR;1;7
+4125407;São José da Boa Vista;PR;1;15
+4125555;São Manoel do Paraná;PR;1;22
+4126603;Siqueira Campos;PR;1;18
+4128401;Uraí;PR;1;25
+4204103;Caxambu do Sul;SC;1;10
+4207809;Irani;SC;1;15
+4208005;Itá;SC;1;15
+4212601;Peritiba;SC;1;10
+4218608;Trombudo Central;SC;1;10
+4300455;Alegria;RS;1;5
+4300471;Almirante Tamandaré do Sul;RS;1;5
+4300505;Alpestre;RS;1;1
+4300646;Ametista do Sul;RS;1;5
+4300703;Anta Gorda;RS;1;5
+4301404;Arvorezinha;RS;1;4
+4301552;Áurea;RS;1;10
+4301859;Barra do Guarita;RS;1;5
+4301958;Barra Funda;RS;1;5
+4302055;Benjamin Constant do Sul;RS;1;7
+4302220;Boa Vista do Cadeado;RS;1;5
+4302238;Boa Vista do Incra;RS;1;8
+4302378;Bom Progresso;RS;1;4
+4302659;Brochier;RS;1;6
+4303004;Cachoeira do Sul;RS;1;5
+4303509;Camaquã;RS;1;5
+4303558;Camargo;RS;1;6
+4303806;Campinas do Sul;RS;1;11
+4303905;Campo Bom;RS;1;8
+4304671;Capivari do Sul;RS;1;8
+4305439;Chuí;RS;1;5
+4305587;Colinas;RS;1;3
+4305603;Colorado;RS;1;10
+4306106;Cruz Alta;RS;1;8
+4306304;David Canabarro;RS;1;5
+4306320;Derrubadas;RS;1;4
+4306403;Dois Irmãos;RS;1;9
+4306452;Dois Lajeados;RS;1;7
+4306734;Doutor Maurício Cardoso;RS;1;4
+4306932;Entre-Ijuís;RS;1;8
+4306973;Erebango;RS;1;8
+4307815;Estrela Velha;RS;1;2
+4307831;Eugênio de Castro;RS;1;3
+4309258;Guabiju;RS;1;8
+4309407;Guaporé;RS;1;4
+4309605;Horizontina;RS;1;8
+4310405;Independência;RS;1;12
+4310413;Inhacorá;RS;1;8
+4310504;Iraí;RS;1;3
+4310579;Itapuca;RS;1;5
+4310603;Itaqui;RS;1;5
+4311205;Júlio de Castilhos;RS;1;5
+4311403;Lajeado;RS;1;8
+4311643;Linha Nova;RS;1;12
+4312138;Mato Castelhano;RS;1;8
+4312351;Montauri;RS;1;2
+4312757;Nova Alvorada;RS;1;5
+4313011;Nova Candelária;RS;1;10
+4313060;Nova Hartz;RS;1;3
+4313466;Novo Xingu;RS;1;5
+4313805;Palmitinho;RS;1;10
+4314027;Paraíso do Sul;RS;1;8
+4314068;Passa Sete;RS;1;7
+4314134;Paulo Bento;RS;1;25
+4314423;Picada Café;RS;1;9
+4314555;Pirapó;RS;1;3
+4314779;Pontão;RS;1;7
+4315057;Porto Mauá;RS;1;10
+4315073;Porto Vera Cruz;RS;1;5
+4315206;Putinga;RS;1;2
+4315503;Restinga Seca;RS;1;6
+4315958;Rolador;RS;1;4
+4316105;Ronda Alta;RS;1;8
+4316451;Salto do Jacuí;RS;1;4
+4316477;Salvador das Missões;RS;1;8
+4317558;Santo Antônio do Palma;RS;1;8
+4318002;São Borja;RS;1;8
+4318051;São Domingos do Sul;RS;1;8
+4318499;São José do Inhacorá;RS;1;10
+4319372;São Pedro do Butiá;RS;1;6
+4319711;São Valentim do Sul;RS;1;6
+4319737;São Valério do Sul;RS;1;5
+4320206;Seberi;RS;1;4
+4320354;Sentinela do Sul;RS;1;5
+4321105;Tapes;RS;1;2
+4321329;Taquaruçu do Sul;RS;1;3
+4321709;Três Coroas;RS;1;7
+4321857;Três Palmeiras;RS;1;5
+4322103;Tucunduva;RS;1;8
+4322152;Tunas;RS;1;8
+4323309;Vila Flores;RS;1;5
+4323358;Vila Lângaro;RS;1;12
+4323457;Vila Nova do Sul;RS;1;8
+4323507;Vista Alegre;RS;1;5
+4323606;Vista Alegre do Prata;RS;1;10
+4323754;Vitória das Missões;RS;1;6
+5001102;Aquidauana;MS;1;10
+5105259;Lucas do Rio Verde;MT;1;12
+5108808;Nova Guarita;MT;1;10

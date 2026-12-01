@@ -1,0 +1,157 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+5102702;Canarana;MT;120000;72000
+1505502;Paragominas;PA;60000;45000
+5100201;Água Boa;MT;40000;24000
+5107065;Querência;MT;35000;21000
+5103858;Gaúcha do Norte;MT;32000;19136
+1506583;Santa Maria das Barreiras;PA;28000;14000
+5106257;Nova Xavantina;MT;20000;11000
+5103502;Diamantino;MT;19000;14250
+5106307;Paranatinga;MT;18000;11196
+1502939;Dom Eliseu;PA;15000;18000
+1505031;Novo Progresso;PA;15000;6750
+5107180;Ribeirão Cascalheira;MT;15000;8250
+1712504;Marianópolis do Tocantins;TO;8700;4350
+5107925;Sorriso;MT;7460;8915
+1506187;Rondon do Pará;PA;7000;4200
+5102603;Campinápolis;MT;7000;3500
+5108907;Nova Maringá;MT;7000;4550
+5103700;Feliz Natal;MT;6500;5525
+5105580;Marcelândia;MT;6000;3600
+5106240;Nova Ubiratã;MT;6000;6000
+5101837;Boa Esperança do Norte;MT;5500;4950
+1501782;Breu Branco;PA;5000;3000
+1701903;Araguacema;TO;5000;2500
+1707108;Divinópolis do Tocantins;TO;5000;2500
+1718907;Santa Rosa do Tocantins;TO;5000;3000
+5106802;Porto dos Gaúchos;MT;5000;4250
+1503044;Floresta do Araguaia;PA;4500;2700
+5106455;Planalto da Serra;MT;4500;3105
+5102637;Campo Novo do Parecis;MT;4000;3200
+5106174;Nova Nazaré;MT;4000;2400
+5106224;Nova Mutum;MT;4000;2800
+5107941;Tabaporã;MT;4000;4000
+5100359;Alto Boa Vista;MT;3500;2100
+5104542;Itanhangá;MT;3500;2625
+5107305;São José do Rio Claro;MT;3500;2625
+1506708;Santana do Araguaia;PA;3000;2400
+1717503;Pium;TO;3000;1791
+1718204;Porto Nacional;TO;3000;1800
+5101902;Brasnorte;MT;3000;2100
+5108501;Vera;MT;3000;2700
+5106299;Paranaíta;MT;2548;2548
+1502707;Conceição do Araguaia;PA;2500;1500
+1506138;Redenção;PA;2500;1125
+5107768;Santa Rita do Trivelato;MT;2500;1750
+5107859;São Félix do Araguaia;MT;2200;1320
+5103106;Cocalinho;MT;2100;840
+1707652;Figueirópolis;TO;2032;1422
+1503457;Ipixuna do Pará;PA;2000;1500
+1700707;Alvorada;TO;2000;1536
+1703867;Cariri do Tocantins;TO;2000;1400
+1713304;Miranorte;TO;2000;1334
+5100250;Alta Floresta;MT;2000;2000
+5101803;Barra do Garças;MT;2000;1000
+5103304;Comodoro;MT;2000;1600
+5104609;Itiquira;MT;2000;1600
+5105150;Juína;MT;2000;1300
+5107875;Sapezal;MT;2000;1600
+5108956;Nova Monte Verde;MT;2000;2000
+5003256;Costa Rica;MS;1900;570
+1721257;Tupirama;TO;1520;1353
+1503093;Goianésia do Pará;PA;1500;750
+5106281;Novo São Joaquim;MT;1500;1080
+5108006;Tapurah;MT;1500;1200
+1716505;Pedro Afonso;TO;1383;830
+1718758;Rio Sono;TO;1346;841
+1706100;Cristalândia;TO;1332;772
+5006275;Paraíso das Águas;MS;1300;507
+1712405;Lizarda;TO;1200;800
+1716604;Peixe;TO;1200;720
+1508126;Ulianópolis;PA;1000;750
+1713601;Monte do Carmo;TO;1000;600
+5102793;Carlinda;MT;1000;1000
+5103056;Cláudia;MT;1000;950
+5106216;Nova Canaã do Norte;MT;1000;1000
+1701101;Aparecida do Rio Negro;TO;980;612
+5108204;Torixoréu;MT;978;372
+5105903;Nobres;MT;945;376
+5107701;Rosário Oeste;MT;844;451
+5106182;Nova Lacerda;MT;817;571
+1717008;Pindorama do Tocantins;TO;800;440
+1720655;Silvanópolis;TO;800;480
+5006606;Ponta Porã;MS;800;288
+5108808;Nova Guarita;MT;800;800
+1706001;Couto Magalhães;TO;796;517
+1703305;Bom Jesus do Tocantins;TO;775;440
+1708304;Goianorte;TO;705;423
+5102678;Campo Verde;MT;700;315
+5107883;Serra Nova Dourada;MT;700;420
+1100262;Rio Crespo;RO;600;480
+1700350;Aliança do Tocantins;TO;600;210
+1715101;Novo Acordo;TO;600;330
+1718451;Pugmil;TO;600;360
+5107198;Ribeirãozinho;MT;600;600
+5101001;Araguaiana;MT;570;257
+1710508;Itacajá;TO;545;327
+1705102;Chapada da Natividade;TO;500;275
+1707207;Dois Irmãos do Tocantins;TO;500;315
+1709005;Goiatins;TO;500;240
+1718899;Santa Rita do Tocantins;TO;500;290
+1709500;Gurupi;TO;458;264
+5106158;Nova Bandeirantes;MT;400;400
+1708254;Fortaleza do Tabocão;TO;379;303
+5106703;Ponte Branca;MT;350;123
+5209952;Indiara;GO;350;315
+5106653;Pontal do Araguaia;MT;310;109
+1100403;Alto Paraíso;RO;300;240
+1703701;Brejinho de Nazaré;TO;300;174
+1707553;Fátima;TO;300;180
+1711951;Lagoa do Tocantins;TO;300;165
+1713205;Miracema do Tocantins;TO;300;200
+1715002;Nova Rosalândia;TO;300;179
+1718881;Santa Maria do Tocantins;TO;300;170
+5000609;Amambai;MS;300;45
+5107263;Santo Afonso;MT;300;240
+5107958;Tangará da Serra;MT;300;240
+1100700;Campo Novo de Rondônia;RO;250;125
+1711803;Juarina;TO;250;100
+1709302;Guaraí;TO;240;156
+5104807;Jaciara;MT;240;96
+1706258;Crixás do Tocantins;TO;200;100
+1709807;Ipueiras;TO;200;110
+3159803;Santa Vitória;MG;200;100
+5006200;Nova Andradina;MS;200;160
+5100607;Alto Taquari;MT;200;200
+5205513;Cocalzinho de Goiás;GO;200;160
+5207402;Edéia;GO;170;204
+1721000;Palmas;TO;160;620
+1707306;Dueré;TO;137;66
+1714203;Natividade;TO;135;76
+1502772;Curionópolis;PA;100;60
+1712702;Mateiros;TO;100;58
+1717909;Ponte Alta do Tocantins;TO;100;60
+5002951;Chapadão do Sul;MS;88;69
+5103205;Colíder;MT;87;78
+5100805;Apiacás;MT;50;50
+1503804;Jacundá;PA;30;21
+5104203;Guiratinga;MT;30;12
+1720499;São Valério;TO;20;8
+2310308;Parambu;CE;15;2
+4128708;Vitorino;PR;8;52
+2209658;São Francisco de Assis do Piauí;PI;6;3
+2601102;Araripina;PE;6;2
+2311264;Quiterianópolis;CE;5;2
+2313302;Tauá;CE;5;4
+2302008;Barro;CE;3;4
+2304657;Graça;CE;3;3
+2307502;Lavras da Mangabeira;CE;3;1
+2308005;Massapê;CE;3;3
+2304707;Granja;CE;2;1
+2312007;Santana do Acaraú;CE;2;1
+2312809;Senador Sá;CE;2;1
+2303303;Cariús;CE;1;1
+2303907;Chaval;CE;1;1
+2304350;Forquilha;CE;1;1
+2307809;Marco;CE;1;1
+2313906;Uruoca;CE;1;1

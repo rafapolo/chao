@@ -1,0 +1,752 @@
+id_municipio;municipio;uf;area_colhida_ha;quantidade_t
+2413359;Serra do Mel;RN;38000;8512
+2302305;Bela Cruz;CE;32922;16143
+2302206;Beberibe;CE;28428;11685
+2208205;Pio IX;PI;24750;4950
+2306405;Itapipoca;CE;16135;1222
+2401008;Apodi;RN;15000;4500
+2309458;Ocara;CE;14686;2516
+2303956;Chorozinho;CE;13886;2291
+2306553;Itarema;CE;12622;769
+2304251;Cruz;CE;12539;2495
+2313500;Trairi;CE;11960;613
+2301950;Barreira;CE;11000;2251
+2300705;Alto Santo;CE;10085;2470
+2303501;Cascavel;CE;9539;4409
+2301109;Aracati;CE;9429;3924
+2307809;Marco;CE;7868;1714
+2305357;Icapuí;CE;7461;714
+2300754;Amontada;CE;7211;776
+2304459;Fortim;CE;6261;1749
+2309607;Pacajus;CE;5565;1686
+2300200;Acaraú;CE;5458;604
+2308906;Morrinhos;CE;4970;765
+2304707;Granja;CE;4836;966
+2301208;Aracoiaba;CE;4593;1036
+2202703;Cocal;PI;4422;884
+2907806;Cícero Dantas;BA;4320;821
+2307254;Jijoca de Jericoacoara;CE;4205;1068
+2302602;Camocim;CE;3933;435
+2209401;Santo Antônio de Lisboa;PI;3600;180
+2202729;Cocal dos Alves;PI;3441;516
+2402709;Cerro Corá;RN;3000;1200
+2926509;Ribeira do Amparo;BA;3000;750
+2110278;Santo Amaro do Maranhão;MA;2820;1001
+2206506;Monsenhor Hipólito;PI;2800;1008
+2307908;Martinópole;CE;2735;358
+2310001;Palhano;CE;2708;278
+2313906;Uruoca;CE;2452;315
+2313559;Tururu;CE;2368;472
+2926608;Ribeira do Pombal;BA;2305;491
+2311231;Potiretama;CE;2175;778
+2204204;Francisco Santos;PI;2120;424
+2313104;Tabuleiro do Norte;CE;2063;401
+2401651;Bodó;RN;2000;500
+2406502;Lagoa Nova;RN;2000;400
+2312007;Santana do Acaraú;CE;1970;131
+2208304;Piracuruca;PI;1870;262
+2305233;Horizonte;CE;1844;583
+2200251;Alagoinha do Piauí;PI;1800;450
+2205706;Luís Correia;PI;1759;176
+2410256;Porto do Mangue;RN;1686;839
+2204709;Inhuma;PI;1630;240
+2312403;São Gonçalo do Amarante;CE;1514;265
+2101707;Barreirinhas;MA;1500;563
+2201919;Bom Princípio do Piauí;PI;1479;296
+2902658;Banzaê;BA;1462;439
+2207553;Paquetá;PI;1425;71
+2602803;Buíque;PE;1385;1662
+2916500;Itapicuru;BA;1379;372
+2303709;Caucaia;CE;1358;111
+2308708;Morada Nova;CE;1228;259
+2202133;Campo Grande do Piauí;PI;1200;360
+2402600;Ceará-Mirim;RN;1200;314
+2413607;Severiano Melo;RN;1200;360
+2311603;Redenção;CE;1065;273
+2910701;Euclides da Cunha;BA;1020;158
+2204352;Geminiano;PI;900;315
+2414159;Tenente Laurentino Cruz;RN;900;180
+2308005;Massapê;CE;881;48
+2314102;Viçosa do Ceará;CE;860;56
+2211308;Valença do Piauí;PI;845;76
+2403806;Florânia;RN;840;168
+2202737;Coivaras;PI;835;100
+2203404;Dom Expedito Lopes;PI;830;249
+2401107;Areia Branca;RN;800;240
+2414407;Touros;RN;800;200
+2931905;Tucano;BA;800;188
+2302057;Barroquinha;CE;759;102
+2205201;Jaicós;PI;750;113
+2311306;Quixadá;CE;750;125
+2312809;Senador Sá;CE;727;155
+2112209;Timon;MA;720;209
+2311801;Russas;CE;718;60
+2301000;Aquiraz;CE;705;272
+2408003;Mossoró;RN;700;210
+2300507;Alcântaras;CE;683;56
+2303907;Chaval;CE;647;80
+2206357;Milton Brandão;PI;610;61
+2305266;Ibaretama;CE;610;21
+2201507;Batalha;PI;600;132
+2901601;Antas;BA;576;108
+2207504;Palmeirais;PI;535;163
+2200509;Amarante;PI;530;105
+2201200;Barras;PI;512;205
+2204808;Ipiranga do Piauí;PI;505;111
+2308104;Mauriti;CE;499;122
+2208007;Picos;PI;484;194
+2205599;Lagoa do Sítio;PI;482;20
+2306504;Itapiúna;CE;470;87
+2307007;Jaguaruana;CE;453;28
+2208403;Piripiri;PI;450;113
+2313401;Tianguá;CE;436;44
+2310209;Paracuru;CE;421;89
+2202307;Canto do Buriti;PI;412;138
+2407500;Maxaranguape;RN;408;160
+2207009;Oeiras;PI;400;27
+2405801;João Câmara;RN;400;98
+2411007;Rodolfo Fernandes;RN;400;160
+2923050;Novo Triunfo;BA;400;75
+2210201;São José do Piauí;PI;392;39
+2305803;Ipu;CE;390;84
+2313757;Umirim;CE;378;73
+2203701;Esperantina;PI;377;151
+2300150;Acarape;CE;376;76
+2202406;Capitão de Campos;PI;375;94
+1505502;Paragominas;PA;370;240
+2313807;Uruburetama;CE;364;72
+2305332;Ibicuitinga;CE;358;42
+2401701;Bom Jesus;RN;350;263
+2200301;Alto Longá;PI;345;52
+2907905;Cipó;BA;335;180
+2911857;Heliópolis;BA;333;60
+2310308;Parambu;CE;330;63
+2211001;Teresina;PI;328;102
+2206696;Murici dos Portelas;PI;327;66
+2305902;Ipueiras;CE;305;34
+2209856;São João da Canabrava;PI;300;50
+2211209;Uruçuí;PI;300;76
+2918100;Jeremoabo;BA;300;105
+2311702;Reriutaba;CE;294;27
+2307601;Limoeiro do Norte;CE;284;29
+2312601;São Luís do Curu;CE;283;49
+2100907;Araioses;MA;280;98
+2205904;Manoel Emídio;PI;280;20
+2208106;Pimenteiras;PI;280;33
+2402501;Carnaubais;RN;280;122
+2209807;São Gonçalo do Piauí;PI;270;81
+2306207;Itaiçaba;CE;267;48
+2201408;Barro Duro;PI;253;114
+2312502;São João do Jaguaribe;CE;252;27
+2613503;São José do Belmonte;PE;252;77
+2405009;Jaçanã;RN;250;50
+2413003;São Vicente;RN;250;50
+2922904;Nova Soure;BA;250;131
+2108058;Paulino Neves;MA;240;82
+2206902;Novo Oriente do Piauí;PI;225;67
+2909604;Crisópolis;BA;216;66
+2929701;Sátiro Dias;BA;211;40
+2207900;Pedro II;PI;202;22
+2202208;Campo Maior;PI;201;80
+2203909;Floriano;PI;200;40
+2205250;Jardim do Mulato;PI;200;70
+2505105;Cuité;PB;200;8
+2615003;Taquaritinga do Norte;PE;200;24
+2202251;Canavieira;PI;199;30
+2302503;Brejo Santo;CE;197;34
+2304657;Graça;CE;192;54
+2923100;Olindina;BA;190;228
+2310852;Pindoretama;CE;181;72
+2106607;Matões;MA;180;51
+2209872;São João da Fronteira;PI;180;18
+2210508;São Pedro do Piauí;PI;180;36
+2413904;Taipu;RN;180;29
+2202059;Cabeceiras do Piauí;PI;178;36
+2312304;São Benedito;CE;175;16
+2210607;São Raimundo Nonato;PI;173;6
+2201572;Belém do Piauí;PI;170;3
+2202083;Cajueiro da Praia;PI;170;60
+2205508;José de Freitas;PI;170;34
+2111607;São Raimundo das Mangabeiras;MA;168;65
+2306306;Itapagé;CE;168;41
+2302909;Capistrano;CE;164;31
+2201945;Boqueirão do Piauí;PI;163;73
+2203420;Domingos Mourão;PI;160;10
+2210979;Tanque do Piauí;PI;160;38
+2301901;Barbalha;CE;154;31
+2201606;Beneditinos;PI;150;15
+2205409;Joaquim Pires;PI;150;30
+2210656;Sigefredo Pacheco;PI;150;11
+2211605;Vila Nova do Piauí;PI;150;45
+2406304;Lagoa de Pedras;RN;150;60
+2406601;Lagoa Salgada;RN;150;60
+2411403;Santana do Matos;RN;150;67
+5108055;Terra Nova do Norte;MT;150;88
+2202604;Castelo do Piauí;PI;149;18
+2205102;Itaueira;PI;142;36
+1503457;Ipixuna do Pará;PA;140;100
+2204600;Hugo Napoleão;PI;140;41
+2210409;São Miguel do Tapuio;PI;140;42
+2930766;Sítio do Quinto;BA;140;30
+2312908;Sobral;CE;136;30
+2206050;Massapê do Piauí;PI;133;19
+2100154;Água Doce do Maranhão;MA;130;46
+2305001;Guaraciaba do Norte;CE;130;11
+2101509;Barão de Grajaú;MA;128;32
+2201960;Brasileira;PI;127;19
+2209955;São João da Varjota;PI;126;12
+2109403;Primeira Cruz;MA;125;47
+2207793;Pau D'Arco do Piauí;PI;123;16
+2207702;Parnaíba;PI;122;25
+2110609;São Bernardo;MA;120;42
+2202711;Cocal de Telha;PI;120;54
+2208809;Regeneração;PI;120;36
+2400208;Açu;RN;120;48
+2208908;Ribeiro Gonçalves;PI;117;39
+2112506;Tutóia;MA;115;37
+2205607;Landri Sales;PI;112;28
+2404606;Ielmo Marinho;RN;110;55
+2105005;Humberto de Campos;MA;107;40
+2303402;Carnaubal;CE;107;11
+2203255;Curralinhos;PI;105;32
+2308203;Meruoca;CE;101;14
+1507953;Tailândia;PA;100;65
+2201770;Boa Hora;PI;100;20
+2304103;Crateús;CE;100;14
+2404903;Itaú;RN;100;28
+2412005;São Gonçalo do Amarante;RN;100;25
+2412708;São Pedro;RN;100;34
+2511400;Picuí;PB;100;8
+2603900;Carnaíba;PE;100;10
+2901007;Amargosa;BA;97;46
+2106300;Magalhães de Almeida;MA;96;35
+1508126;Ulianópolis;PA;95;62
+2205573;Lagoa de São Francisco;PI;95;17
+2206720;Nazária;PI;95;21
+2302107;Baturité;CE;95;25
+2309409;Novo Oriente;CE;95;9
+2507309;Jacaraú;PB;95;29
+2308302;Milagres;CE;91;17
+2410108;Poço Branco;RN;90;24
+2927606;Santa Brígida;BA;90;54
+2206753;Nossa Senhora de Nazaré;PI;89;17
+2306256;Itaitinga;CE;89;68
+2207405;Palmeira do Piauí;PI;87;18
+2304236;Croatá;CE;87;16
+2202000;Buriti dos Lopes;PI;86;13
+2211100;União;PI;86;25
+2308807;Moraújo;CE;84;14
+2308401;Missão Velha;CE;83;16
+2309003;Mucambo;CE;83;11
+2310258;Paraipaba;CE;81;18
+1503093;Goianésia do Pará;PA;80;80
+1504059;Mãe do Rio;PA;80;60
+2103505;Colinas;MA;80;20
+2209005;Rio Grande do Piauí;PI;80;8
+2311009;Poranga;CE;80;8
+2509396;Maturéia;PB;80;20
+2516706;Teixeira;PB;80;20
+2211407;Várzea Grande;PI;79;19
+2412559;São Miguel do Gostoso;RN;79;30
+2200608;Angical do Piauí;PI;78;12
+1500958;Aurora do Pará;PA;75;45
+2107902;Passagem Franca;MA;75;25
+2206209;Miguel Alves;PI;75;26
+2401305;Campo Grande;RN;75;27
+2409100;Passa e Fica;RN;75;27
+2413102;Senador Elói de Souza;RN;75;25
+2202778;Colônia do Piauí;PI;74;23
+2405504;Jardim de Angicos;RN;74;25
+2902054;Araças;BA;72;33
+2200103;Agricolândia;PI;70;7
+2205003;Itainópolis;PI;70;6
+2209104;Santa Cruz do Piauí;PI;70;4
+2500403;Alagoa Nova;PB;70;11
+2605608;Flores;PE;70;28
+2615805;Tupanatinga;PE;70;56
+2931608;Teolândia;BA;69;22
+2205581;Lagoa do Piauí;PI;68;18
+2311504;Quixeré;CE;67;7
+2205805;Luzilândia;PI;65;13
+2918803;Laje;BA;64;35
+2201002;Arraial;PI;63;11
+2210300;São Julião;PI;63;2
+2310704;Pentecoste;CE;63;12
+2110104;Santa Quitéria do Maranhão;MA;62;22
+2200806;Antônio Almeida;PI;62;12
+2300903;Apuiarés;CE;62;18
+2209351;Santana do Piauí;PI;61;3
+2408953;Rio do Fogo;RN;60;28
+2507804;Junco do Seridó;PB;60;15
+2203800;Flores do Piauí;PI;57;22
+2201804;Bocaina;PI;55;11
+2102309;Buriti Bravo;MA;54;16
+2206670;Morro do Chapéu do Piauí;PI;54;22
+2313609;Ubajara;CE;52;8
+2205276;Jatobá do Piauí;PI;50;25
+2400307;Afonso Bezerra;RN;50;18
+2402808;Coronel Ezequiel;RN;50;8
+2405306;Boa Saúde;RN;50;25
+2410405;Pureza;RN;50;13
+2414456;Triunfo Potiguar;RN;50;22
+2705705;Olho d'Água das Flores;AL;50;55
+2706000;Olivença;AL;50;55
+2706703;Penedo;AL;50;53
+2925907;Quijingue;BA;50;13
+2110237;Santana do Maranhão;MA;48;17
+2110708;São Domingos do Maranhão;MA;48;13
+2112308;Tuntum;MA;48;13
+2210052;São José do Divino;PI;48;6
+2922409;Mutuípe;BA;47;20
+2305308;Ibiapina;CE;46;12
+2201903;Bom Jesus;PI;45;9
+2202752;Colônia do Gurguéia;PI;45;10
+2512721;Pedro Régis;PB;45;11
+2932903;Valença;BA;45;10
+2203503;Elesbão Veloso;PI;44;11
+2200400;Altos;PI;43;12
+2202539;Caraúbas do Piauí;PI;43;17
+2211704;Wall Ferraz;PI;43;4
+2211506;Vera Mendes;PI;41;8
+2200905;Aroazes;PI;40;2
+2207108;Olho D'Água do Piauí;PI;40;7
+2304202;Crato;CE;40;10
+2306801;Jaguaribara;CE;40;5
+2309904;Pacujá;CE;40;7
+2313351;Tejuçuoca;CE;40;7
+2401800;Brejinho;RN;40;40
+2401909;Caiçara do Rio do Vento;RN;40;10
+2404507;Guamaré;RN;40;27
+2410306;Serra Caiada;RN;40;14
+2412609;São Paulo do Potengi;RN;40;30
+2509206;Massaranduba;PB;40;8
+2515906;Serraria;PB;40;8
+2702553;Estrela de Alagoas;AL;40;35
+2703106;Igaci;AL;40;33
+2706307;Palmeira dos Índios;AL;40;29
+2302800;Canindé;CE;39;9
+2304509;Frecheirinha;CE;39;4
+2407005;Luís Gomes;RN;39;129
+2101608;Barra do Corda;MA;38;15
+2303105;Cariré;CE;37;6
+2919108;Lamarão;BA;37;15
+2307700;Maranguape;CE;36;7
+2203305;Demerval Lobão;PI;35;11
+2205458;Joca Marques;PI;35;14
+2205516;Juazeiro do Piauí;PI;35;6
+2205557;Lagoa Alegre;PI;35;11
+2207751;Passagem Franca do Piauí;PI;35;11
+2301851;Banabuiú;CE;35;6
+2310803;Pereiro;CE;35;2
+2407807;Monte Alegre;RN;35;7
+2910305;Elísio Medrado;BA;35;12
+2204006;Francinópolis;PI;33;13
+2406106;Jucurutu;RN;32;6
+2104800;Grajaú;MA;31;12
+2206407;Monsenhor Gil;PI;31;8
+2207850;Pavussu;PI;31;6
+1504307;Maracanã;PA;30;18
+2107803;Parnarama;MA;30;10
+2201051;Assunção do Piauí;PI;30;2
+2205540;Lagoinha do Piauí;PI;30;12
+2205854;Madeiro;PI;30;12
+2208700;Redenção do Gurguéia;PI;30;6
+2209609;São Félix do Piauí;PI;30;3
+2308351;Milhã;CE;30;6
+2310951;Pires Ferreira;CE;30;2
+2313955;Varjota;CE;30;2
+2404200;Goianinha;RN;30;11
+2409803;Pedro Velho;RN;30;10
+2501401;Baía da Traição;PB;30;8
+2501500;Bananeiras;PB;30;7
+2501534;Baraúna;PB;30;3
+2509339;Matinhas;PB;30;7
+2510105;Nova Floresta;PB;30;7
+2511608;Pilões;PB;30;7
+2511707;Pilõezinhos;PB;30;7
+2511806;Pirpirituba;PB;30;6
+2703809;Joaquim Gomes;AL;30;36
+2705408;Monteirópolis;AL;30;33
+2708006;Santana do Ipanema;AL;30;33
+2708402;São José da Tapera;AL;30;33
+2910750;Fátima;BA;30;5
+2931509;Teofilândia;BA;30;9
+2204105;Francisco Ayres;PI;29;6
+2307304;Juazeiro do Norte;CE;29;5
+2312700;Senador Pompeu;CE;29;8
+2902708;Barra;BA;29;6
+2312205;Santa Quitéria;CE;28;5
+2209971;São João do Arraial;PI;27;9
+2200202;Água Branca;PI;26;5
+2927309;Salinas da Margarida;BA;26;7
+1500503;Almeirim;PA;25;27
+2103208;Chapadinha;MA;25;6
+2201705;Bertolínia;PI;25;3
+2202802;Conceição do Canindé;PI;25;3
+2206100;Matias Olímpio;PI;25;7
+2305209;Hidrolândia;CE;25;5
+2403608;Extremoz;RN;25;4
+2411601;São Bento do Norte;RN;25;8
+2500502;Alagoinha;PB;25;6
+2502052;Bernardino Batista;PB;25;8
+2504603;Conde;PB;25;5
+2504900;Cruz do Espírito Santo;PB;25;8
+2505204;Cuitegi;PB;25;6
+2614808;Tacaratu;PE;25;15
+2705804;Olho d'Água do Casado;AL;25;28
+2112605;Urbano Santos;MA;22;6
+2210904;Socorro do Piauí;PI;22;11
+2311108;Porteiras;CE;22;5
+2900702;Alagoinhas;BA;22;8
+2308500;Mombaça;CE;21;5
+2929404;São Miguel das Matas;BA;21;8
+2100808;Anapurus;MA;20;5
+2104677;Governador Nunes Freire;MA;20;2
+2106409;Mata Roma;MA;20;5
+2204402;Gilbués;PI;20;6
+2205300;Jerumenha;PI;20;2
+2206001;Marcos Parente;PI;20;2
+2206704;Nazaré do Piauí;PI;20;1
+2209708;São Francisco do Piauí;PI;20;3
+2210102;São José do Peixe;PI;20;3
+2401859;Caiçara do Norte;RN;20;6
+2403509;Espírito Santo;RN;20;7
+2404705;Ipanguaçu;RN;20;8
+2406700;Lajes;RN;20;8
+2407104;Macaíba;RN;20;9
+2408300;Nova Cruz;RN;20;5
+2414001;Tangará;RN;20;7
+2500106;Água Branca;PB;20;5
+2500809;Araçagi;PB;20;5
+2501005;Araruna;PB;20;5
+2503506;Cacimba de Dentro;PB;20;5
+2506707;Imaculada;PB;20;5
+2506905;Itabaiana;PB;20;5
+2515302;Sapé;PB;20;6
+2703601;Japaratinga;AL;20;24
+2707503;Porto Real do Colégio;AL;20;20
+2903607;Biritinga;BA;20;5
+2201150;Baixa Grande do Ribeiro;PI;19;5
+2203107;Cristino Castro;PI;19;2
+2307635;Madalena;CE;19;7
+2933505;Wenceslau Guimarães;BA;19;7
+2102101;Brejo;MA;18;7
+2204907;Isaías Coelho;PI;18;6
+2301307;Araripe;CE;18;7
+2309300;Nova Russas;CE;18;3
+2409407;Pau dos Ferros;RN;18;4
+2508307;Lagoa Seca;PB;18;5
+2201176;Barra D'Alcântara;PI;17;5
+2203602;Eliseu Martins;PI;17;2
+2403202;Doutor Severiano;RN;17;3
+2301406;Aratuba;CE;16;3
+2612802;Santa Terezinha;PE;16;2
+2100956;Arame;MA;15;6
+2106672;Milagres do Maranhão;MA;15;4
+2106706;Mirador;MA;15;5
+2210383;São Miguel da Baixa Grande;PI;15;3
+2301257;Ararendá;CE;15;2
+2302008;Barro;CE;15;5
+2304608;General Sampaio;CE;15;3
+2308377;Miraíma;CE;15;4
+2407203;Macau;RN;15;5
+2410207;Portalegre;RN;15;2
+2500304;Alagoa Grande;PB;15;4
+2501351;Assunção;PB;15;3
+2503555;Cacimbas;PB;15;3
+2508208;Lagoa de Dentro;PB;15;3
+2508604;Lucena;PB;15;5
+2509057;Marcação;PB;15;4
+2512408;Puxinanã;PB;15;3
+2512762;Riachão do Poço;PB;15;4
+2513000;Salgadinho;PB;15;4
+2514552;São José de Princesa;PB;15;4
+2515609;Serra da Raiz;PB;15;3
+2516508;Taperoá;PB;15;4
+2706422;Pariconha;AL;15;17
+2709103;Taquarana;AL;15;12
+2902104;Araci;BA;15;8
+2907301;Castro Alves;BA;15;15
+2515807;Serra Redonda;PB;14;3
+2200954;Aroeiras do Itaim;PI;13;4
+2209377;Santa Rosa do Piauí;PI;13;2
+2303204;Caririaçu;CE;13;3
+2307650;Maracanaú;CE;13;5
+2312106;Santana do Cariri;CE;13;2
+2314003;Várzea Alegre;CE;13;3
+2106326;Maracaçumé;MA;12;4
+2108256;Pedro do Rosário;MA;12;5
+2111102;São João dos Patos;MA;12;4
+2200459;Alvorada do Gurguéia;PI;12;1
+2202174;Campo Largo do Piauí;PI;12;4
+2206803;Nossa Senhora dos Remédios;PI;12;4
+2209658;São Francisco de Assis do Piauí;PI;12;6
+2210938;Sussuapara;PI;12;1
+2304004;Coreaú;CE;12;2
+2306108;Irauçuba;CE;12;2
+2307106;Jardim;CE;12;3
+2503605;Caiçara;PB;12;3
+2505238;Cuité de Mamanguape;PB;12;3
+2506301;Guarabira;PB;12;3
+2509107;Mari;PB;12;3
+2701001;Boca da Mata;AL;12;11
+2701803;Carneiros;AL;12;13
+2103174;Centro Novo do Maranhão;MA;11;4
+2304350;Forquilha;CE;11;3
+2307502;Lavras da Mangabeira;CE;11;3
+1504703;Moju;PA;10;8
+2102200;Buriti;MA;10;4
+2102606;Cândido Mendes;MA;10;4
+2103000;Caxias;MA;10;4
+2103307;Codó;MA;10;3
+2106375;Maranhãozinho;MA;10;2
+2107100;Morros;MA;10;4
+2110039;Santa Luzia do Paruá;MA;10;2
+2110906;São Francisco do Maranhão;MA;10;3
+2201309;Barreiras do Piauí;PI;10;2
+2202026;Buriti dos Montes;PI;10;1
+2203230;Currais;PI;10;2
+2204659;Ilha Grande;PI;10;3
+2207306;Paes Landim;PI;10;5
+2207355;Pajeú do Piauí;PI;10;3
+2209500;Santo Inácio do Piauí;PI;10;1
+2303659;Catunda;CE;10;1
+2306702;Jaguaretama;CE;10;1
+2311207;Potengi;CE;10;4
+2311959;Salitre;CE;10;2
+2401602;Bento Fernandes;RN;10;3
+2404101;Galinhos;RN;10;1
+2406205;Lagoa d'Anta;RN;10;2
+2408706;Paraú;RN;10;4
+2408805;Parazinho;RN;10;3
+2409506;Pedra Grande;RN;10;9
+2414506;Umarizal;RN;10;4
+2501906;Belém;PB;10;2
+2503803;Caldas Brandão;PB;10;3
+2505709;Dona Inês;PB;10;2
+2505808;Duas Estradas;PB;10;2
+2506400;Gurinhém;PB;10;3
+2508000;Juru;PB;10;3
+2508703;Mãe d'Água;PB;10;2
+2508901;Mamanguape;PB;10;3
+2509008;Manaíra;PB;10;3
+2511202;Pedras de Fogo;PB;10;2
+2511509;Pilar;PB;10;2
+2512036;Poço Dantas;PB;10;3
+2515971;Sobrado;PB;10;3
+2516607;Tavares;PB;10;3
+2516755;Tenório;PB;10;3
+2700102;Água Branca;AL;10;11
+2700201;Anadia;AL;10;11
+2701209;Cacimbinhas;AL;10;10
+2706802;Piaçabuçu;AL;10;11
+2709152;Teotônio Vilela;AL;10;7
+2709301;União dos Palmares;AL;10;12
+2906824;Canudos;BA;10;30
+2917805;Jaguaripe;BA;10;5
+2928703;Santo Antônio de Jesus;BA;10;5
+2930501;Serrinha;BA;10;3
+2101731;Belágua;MA;9;3
+2103158;Centro do Guilherme;MA;9;3
+2104206;Fortuna;MA;9;3
+2111748;Senador Alexandre Costa;MA;9;3
+2209302;Santa Luz;PI;9;1
+2210631;Sebastião Leal;PI;9;2
+2301604;Assaré;CE;9;2
+2305506;Iguatu;CE;9;2
+2505279;Curral de Cima;PB;9;2
+2608057;Jatobá;PE;9;5
+2708709;São Miguel dos Milagres;AL;9;8
+2110401;São Benedito do Rio Preto;MA;8;3
+2202075;Cajazeiras do Piauí;PI;8;1
+2202653;Caxingó;PI;8;3
+2208601;Prata do Piauí;PI;8;2
+2300408;Aiuaba;CE;8;4
+2302701;Campos Sales;CE;8;1
+2409605;Pedra Preta;RN;8;2
+2508505;Livramento;PB;8;2
+2509503;Montadas;PB;8;1
+2513406;Santa Luzia;PB;8;1
+2513851;Santo André;PB;8;2
+2515401;São Vicente do Seridó;PB;8;1
+2516409;Tacima;PB;8;2
+2600104;Afogados da Ingazeira;PE;8;1
+2605707;Floresta;PE;8;5
+2704005;Junqueiro;AL;8;6
+2705002;Mata Grande;AL;8;8
+2105658;Junco do Maranhão;MA;7;2
+2208502;Porto;PI;7;2
+2210375;São Luis do Piauí;PI;7;2
+2304301;Farias Brito;CE;7;2
+2410603;Rafael Godeiro;RN;7;7
+2413706;Sítio Novo;RN;7;3
+2509305;Mataraca;PB;7;2
+2515930;Sertãozinho;PB;7;2
+2614402;Solidão;PE;7;2
+2704104;Lagoa da Canoa;AL;7;8
+2104081;Fernando Falcão;MA;6;2
+2111805;Sítio Novo;MA;6;2
+2203859;Floresta do Piauí;PI;6;1
+2303931;Choró;CE;6;1
+2306009;Iracema;CE;6;1
+2309201;Nova Olinda;CE;6;2
+2309805;Pacoti;CE;6;1
+2310100;Palmácia;CE;6;1
+2310605;Penaforte;CE;6;1
+2311355;Quixelô;CE;6;1
+2403103;Currais Novos;RN;6;2
+2509800;Mulungu;PB;6;2
+2514404;São José de Espinharas;PB;6;2
+2602506;Brejinho;PE;6;1
+2614600;Tabira;PE;6;1
+2703205;Igreja Nova;AL;6;6
+2704203;Limoeiro de Anadia;AL;6;6
+2706109;Ouro Branco;AL;6;6
+2907004;Cardeal da Silva;BA;6;3
+2100550;Amapá do Maranhão;MA;5;1
+2102358;Buritirana;MA;5;2
+2105351;Itaipava do Grajaú;MA;5;2
+2105476;Jenipapo dos Vieiras;MA;5;2
+2109239;Presidente Médici;MA;5;2
+2207959;Nova Santa Rita;PI;5;3
+2209153;Santa Cruz dos Milagres;PI;5;1
+2209450;Santo Antônio dos Milagres;PI;5;1
+2209906;São João da Serra;PI;5;1
+2304285;Eusébio;CE;5;2
+2304806;Granjeiro;CE;5;2
+2304905;Groaíras;CE;5;2
+2304954;Guaiúba;CE;5;1
+2310407;Paramoti;CE;5;1
+2310506;Pedra Branca;CE;5;1
+2400901;Antônio Martins;RN;5;1
+2402105;Campo Redondo;RN;5;1
+2407401;Martins;RN;5;1
+2407708;Montanhas;RN;5;2
+2407906;Monte das Gameleiras;RN;5;2
+2408201;Nísia Floresta;RN;5;2
+2504702;Congo;PB;5;1
+2505352;Damião;PB;5;1
+2507507;João Pessoa;PB;5;1
+2507705;Juazeirinho;PB;5;1
+2509701;Monteiro;PB;5;1
+2511905;Pitimbu;PB;5;1
+2512903;Rio Tinto;PB;5;1
+2513943;São Domingos do Cariri;PB;5;1
+2514453;São José dos Ramos;PB;5;2
+2514503;São José de Piranhas;PB;5;1
+2514602;São José do Bonfim;PB;5;2
+2514701;São José do Sabugi;PB;5;1
+2515500;Serra Branca;PB;5;1
+2516102;Soledade;PB;5;1
+2516300;Sumé;PB;5;1
+2601805;Betânia;PE;5;1
+2606903;Iguaraci;PE;5;1
+2607703;Itapetim;PE;5;1
+2703759;Jequiá da Praia;AL;5;3
+2704401;Major Isidoro;AL;5;6
+2704609;Maravilha;AL;5;6
+2707404;Porto de Pedras;AL;5;5
+2708105;Santana do Mundaú;AL;5;4
+2708303;São José da Laje;AL;5;5
+2708808;São Sebastião;AL;5;5
+2708956;Senador Rui Palmeira;AL;5;6
+2906006;Campo Formoso;BA;5;2
+2920601;Maragogipe;BA;5;2
+2921500;Monte Santo;BA;5;1
+2933208;Vera Cruz;BA;5;3
+2100055;Açailândia;MA;4;1
+2101103;Axixá;MA;4;1
+2104099;Formosa da Serra Negra;MA;4;2
+2104602;Governador Eugênio Barros;MA;4;1
+2104628;Governador Luiz Rocha;MA;4;1
+2105450;Jatobá;MA;4;1
+2106201;Luís Domingues;MA;4;1
+2201988;Brejo do Piauí;PI;4;1
+2210953;Tamboril do Piauí;PI;4;2
+2309102;Mulungu;CE;4;1
+2309706;Pacatuba;CE;4;1
+2310902;Piquet Carneiro;CE;4;2
+2407302;Marcelino Vieira;RN;4;2
+2413300;Serra de São Bento;RN;4;2
+2500601;Alhandra;PB;4;1
+2501104;Areia;PB;4;1
+2503902;Camalaú;PB;4;1
+2504033;Capim;PB;4;1
+2505006;Cubati;PB;4;1
+2505402;Desterro;PB;4;1
+2508554;Logradouro;PB;4;1
+2509404;Mogeiro;PB;4;1
+2510659;Parari;PB;4;1
+2512002;Pocinhos;PB;4;1
+2512507;Queimadas;PB;4;1
+2512606;Quixabá;PB;4;1
+2513109;Salgado de São Félix;PB;4;1
+2513158;Santa Cecília;PB;4;1
+2514800;São José dos Cordeiros;PB;4;1
+2515005;São Miguel de Taipu;PB;4;1
+2604106;Caruaru;PE;4;1
+2703304;Inhapi;AL;4;4
+2707800;Roteiro;AL;4;3
+2906808;Cansanção;BA;4;1
+2928604;Santo Amaro;BA;4;3
+1707405;Esperantina;TO;3;2
+2100204;Alcântara;MA;3;1
+2103604;Coroatá;MA;3;1
+2104305;Godofredo Viana;MA;3;1
+2200277;Alegrete do Piauí;PI;3;1
+2206951;Novo Santo Antônio;PI;3;1
+2301703;Aurora;CE;3;1
+2403301;Encanto;RN;3;1
+2403905;Francisco Dantas;RN;3;1
+2404002;Frutuoso Gomes;RN;3;1
+2408904;Parelhas;RN;3;1
+2410900;Riachuelo;RN;3;2
+2506103;Fagundes;PB;3;1
+2516003;Solânea;PB;3;1
+2701357;Campestre;AL;3;3
+2705903;Olho d'Água Grande;AL;3;3
+2706406;Pão de Açúcar;AL;3;3
+2900603;Aiquara;BA;3;2
+2914208;Irajuba;BA;3;1
+2922805;Nova Itarana;BA;3;1
+2924108;Pedrão;BA;3;2
+2931400;Teodoro Sampaio;BA;3;2
+2100105;Afonso Cunha;MA;2;1
+2101970;Boa Vista do Gurupi;MA;2;1
+2103406;Coelho Neto;MA;2;1
+2103901;Duque Bacelar;MA;2;1
+2105922;Lagoa do Mato;MA;2;1
+2108454;Peritoró;MA;2;1
+2109551;Ribamar Fiquene;MA;2;1
+2111078;São João do Soter;MA;2;1
+2112100;Timbiras;MA;2;1
+2207934;Pedro Laurentino;PI;2;1
+2210003;São João do Piauí;PI;2;1
+2402402;Carnaúba dos Dantas;RN;2;2
+2409332;Santa Maria;RN;2;3
+2410801;Riacho de Santana;RN;2;1
+2412302;São José do Campestre;RN;2;1
+2500908;Arara;PB;2;1
+2502706;Borborema;PB;2;1
+2507903;Juripiranga;PB;2;1
+2700300;Arapiraca;AL;2;3
+2701605;Canapi;AL;2;2
+2703007;Ibateguara;AL;2;1
+2706208;Palestina;AL;2;2
+2707206;Poço das Trincheiras;AL;2;2
+2708501;São Luís do Quitunde;AL;2;2
+2903805;Boa Vista do Tupim;BA;2;1
+2400406;Água Nova;RN;1;1
+2400505;Alexandria;RN;1;1
+2400604;Almino Afonso;RN;1;1
+2400802;Angicos;RN;1;1
+2406908;Lucrécia;RN;1;1
+2407252;Major Sales;RN;1;1
+2411908;São Francisco do Oeste;RN;1;1
+2412500;São Miguel;RN;1;1
+2413805;Taboleiro Grande;RN;1;1
+2414902;Viçosa;RN;1;1
+2602605;Brejo da Madre de Deus;PE;1;1
+2701506;Campo Grande;AL;1;1
+2702405;Delmiro Gouveia;AL;1;1
+2702702;Feliz Deserto;AL;1;1
