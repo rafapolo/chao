@@ -24,7 +24,7 @@ import polars as pl
 import shapely
 from PIL import Image, ImageDraw, ImageFont
 
-from culturas_meta import CULTURAS, DESDE_Q, FAMILIA_NOVAS, LSPA, MAPBIOMAS, SICOR
+from culturas_meta import CULTURAS, DESDE_Q, LSPA, MAPBIOMAS, SICOR
 
 S = Path(__file__).parent
 D = S / "dados"
@@ -33,7 +33,7 @@ SAI = SITE / "cultura"
 BASE = "https://rafapolo.github.io/chao/"
 MIN_CELULA = 5
 MIN_SECAO = 30        # operações ou perdas, no país, para a seção do SICOR aparecer
-MAPA_ATE = 2024       # último ano que o mapa interativo tem (producao.parquet)
+MAPA_ATE = int(pl.read_parquet(D / "producao.parquet", columns=["ano"])["ano"].max())   # último ano do mapa interativo
 MESES = "jan fev mar abr mai jun jul ago set out nov dez".split()
 UFS = {"11": "RO", "12": "AC", "13": "AM", "14": "RR", "15": "PA", "16": "AP", "17": "TO", "21": "MA", "22": "PI", "23": "CE",
        "24": "RN", "25": "PB", "26": "PE", "27": "AL", "28": "SE", "29": "BA", "31": "MG", "32": "ES", "33": "RJ", "35": "SP",
@@ -47,7 +47,7 @@ esc = html.escape
 
 src = (S / "monta_pagina.py").read_text()
 FAMILIAS = ast.literal_eval(re.search(r"^FAMILIAS = (\[.*?^\])", src, re.S | re.M).group(1))
-FAM = {p: f for f, ps in FAMILIAS for p in ps} | {p: f for f, ps in FAMILIA_NOVAS.items() for p in ps}
+FAM = {p: f for f, ps in FAMILIAS for p in ps}
 CORES = dict(re.findall(r"--f(\d+): (#[0-9a-f]{6})", (S / "template.html").read_text()))
 COR_FAM = {f: CORES[str(i + 1)] for i, (f, _) in enumerate(FAMILIAS)}
 assert set(FAM) == set(CULTURAS)
@@ -242,8 +242,8 @@ a{color:var(--acento);text-underline-offset:3px}a:focus-visible,input:focus-visi
 .mig{font-size:14px;color:var(--ink3);margin:22px 0 0}.mig a{color:var(--ink2);display:inline-block;padding:3px 0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 10px;text-wrap:balance}h2{font-size:24px;line-height:1.25;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
 .sci{color:var(--ink3);margin:0 0 14px}.lead{font-size:18px;color:var(--ink2);max-width:68ch;margin:0 0 22px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden;margin:0 0 26px}
-.kpis div{background:var(--painel);padding:14px 16px}.kpis dt{font-size:13px;color:var(--ink3)}.kpis dd{margin:2px 0 0;font-size:21px;font-weight:650;line-height:1.25}.kpis small{display:block;font-size:13px;font-weight:400;color:var(--ink2)}
+.kpis{display:flex;flex-wrap:wrap;gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden;margin:0 0 26px}.kpis div{flex:1 1 200px;min-width:0}
+.kpis div{background:var(--painel);padding:14px 16px 13px}.kpis dt{font-size:12.5px;color:var(--ink3);letter-spacing:.02em;text-transform:uppercase}.kpis dd{margin:4px 0 0;font-size:24px;font-weight:650;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}.kpis dd span{font-size:15px;font-weight:500;color:var(--ink2);margin-left:4px}.kpis dd+dd{margin:0;white-space:normal}.kpis small{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--ink3);white-space:normal;line-height:1.35}
 nav.sec{position:sticky;top:0;background:var(--fundo);border-bottom:1px solid var(--linha);z-index:2}
 nav.sec .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}nav.sec a{white-space:nowrap;padding:13px 10px;color:var(--ink2);text-decoration:none;font-size:14px}nav.sec a:hover{color:var(--ink)}
 section{padding:34px 0;border-bottom:1px solid var(--linha)}section>p{max-width:70ch;margin:0 0 16px;color:var(--ink2)}section p b{color:var(--ink)}
@@ -264,7 +264,7 @@ input[type=search]{width:100%;max-width:420px;font:inherit;padding:11px 14px;bor
 .notas{font-size:14px;color:var(--ink3)}.notas li{margin:5px 0}footer{padding:26px 0 50px;font-size:14px;color:var(--ink3)}
 .lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;list-style:none;padding:0;margin:14px 0}.lista a{display:block;background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:13px 15px;text-decoration:none;color:var(--ink);height:100%}.lista a:hover{border-color:var(--ink3)}.lista small{color:var(--ink3);display:block}.lista svg{width:100%;height:34px;display:block;margin-top:6px}
 [hidden]{display:none!important}
-@media(max-width:640px){.mapa{grid-template-columns:1fr}.cal{grid-template-columns:62px repeat(12,minmax(0,1fr));gap:2px;font-size:12px}.cal .m{font-size:0}.cal .m::first-letter{font-size:12px;text-transform:uppercase}.kpis{grid-template-columns:1fr 1fr}.kpis dd{font-size:18px}section{padding:26px 0}th,td{padding-right:8px;font-size:14px}.some{display:none}svg text{font-size:25px}.uf th:last-child,.uf td:last-child{display:none}.uf .bar{width:76px}.uf td{font-size:13px}.heat td.v{padding:6px 4px;font-size:13px}}@media(min-width:641px){.so-cel{display:none}}
+@media(max-width:640px){.mapa{grid-template-columns:1fr}.cal{grid-template-columns:62px repeat(12,minmax(0,1fr));gap:2px;font-size:12px}.cal .m{font-size:0}.cal .m::first-letter{font-size:12px;text-transform:uppercase}.kpis div{flex-basis:140px;padding:12px 13px}.kpis dd{font-size:20px}.kpis dd span{font-size:13px}section{padding:26px 0}th,td{padding-right:8px;font-size:14px}.some{display:none}svg text{font-size:25px}.uf th:last-child,.uf td:last-child{display:none}.uf .bar{width:76px}.uf td{font-size:13px}.heat td.v{padding:6px 4px;font-size:13px}}@media(min-width:641px){.so-cel{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
 
@@ -376,18 +376,26 @@ for p, (nome, art, sci, outros) in CULTURAS.items():
     else:
         lead += (f" O recorde de área é de {pico['ano']}, com {de_un(pico['area'])} hectares." if pico["ano"] != a1 else f" É o recorde da série, que começa em {a0}.")
 
-    k = [("Área colhida", f"{grande(u['area'])} ha", f"{pct(u['area'] / TOTAL_ULT, 1) if u['area'] / TOTAL_ULT >= .0005 else 'menos de 0,1%'} da área das lavouras" if viva else f"em {a1}")]
+    def kv(v, unid="", ant=""):
+        """número grande e unidade menor: 47,6 + mi ha; inteiro abaixo de 10 mil sem abreviar"""
+        for lim, div, suf in ((1e9, 1e9, "bi"), (1e6, 1e6, "mi"), (1e4, 1e3, "mil")):
+            if v >= lim * .9995:
+                x = v / div
+                return f"{ant}{n0(x, 1 if x < 100 and suf != 'mil' else 0).removesuffix(',0')}<span>{(suf + ' ' + unid).strip()}</span>"
+        return f"{ant}{n0(v, 0 if v >= 100 or v == int(v) else 1)}<span>{unid}</span>"
+    pa = u["area"] / TOTAL_ULT
+    k = [("Área colhida", kv(u["area"], "ha"), (f"{pct(pa, 1) if pa >= .0005 else 'menos de 0,1%'} da área de lavouras, {a1}" if viva else f"em {a1}, o último ano"))]
     if u["q"]:
-        k.append(("Produção", f"{grande(u['q'])} {un}", f"em {a1}"))
-        k.append(("Rendimento", f"{n0(rend(u), 0 if rend(u) >= 100 else 1)} {rend_un}", "média do país"))
+        k.append(("Produção", kv(u["q"], un), f"em {a1}"))
+        k.append(("Rendimento", kv(rend(u), rend_un), "média do país"))
     if u["real"]:
-        k.append(("Valor", reais(u["real"]), f"em R$ de {ULT}" if not viva else f"pago ao produtor, {ULT}"))
-    k.append(("Municípios", n0(nmu), f"com colheita em {a1}"))
+        k.append(("Valor", kv(u["real"], "", "R$ "), f"ao produtor, {a1}" + ("" if viva else f", em R$ de {ULT}")))
+    k.append(("Municípios", kv(nmu), f"com colheita em {a1}"))
     if viva:
-        k.append(("Posição", f"{RANK[p]}ª", f"entre as {len(RANK)} culturas, em área"))
+        k.append(("Posição", f"{RANK[p]}ª<span>de {len(RANK)}</span>", "entre as culturas, em área"))
     else:
-        k.append(("Recorde", f"{grande(pico['area'])} ha", f"em {pico['ano']}"))
-    kpis = "<dl class=kpis>" + "".join(f"<div><dt>{a}</dt><dd>{b}<small>{c}</small></dd></div>" for a, b, c in k) + "</dl>"
+        k.append(("Recorde", kv(pico["area"], "ha"), f"em {pico['ano']}"))
+    kpis = "<dl class=kpis>" + "".join(f"<div><dt>{a}</dt><dd>{b}</dd><dd><small>{c}</small></dd></div>" for a, b, c in k) + "</dl>"
 
     # --- série ---
     if not unico:
@@ -491,7 +499,7 @@ for p, (nome, art, sci, outros) in CULTURAS.items():
         hist = "<details><summary>Maiores áreas já colhidas num ano, em toda a série</summary>" + tabela(["Município", "#Recorde (ha)", "#Ano do recorde", "#Anos com colheita", "#Última colheita"], [(lk(r["id_municipio"]), n0(r["mx"]), r["am"], r["n"], r["fim"]) for r in ht.iter_rows(named=True)]) + "</details>"
     if not viva and a1 != ar:
         hist = f"<div class=card style='margin-top:20px'><h3>As últimas colheitas, em {a1}</h3>" + tabela(["", "Município", "#Área (ha)", f"#Produção ({un})", f"#{rend_un}"], [(f"{i + 1}º", lk(r["id_municipio"]), n0(r["area"]), n0(r["q"]) if r["q"] is not None else "–", n0(r["q"] / r["area"] * fator, 0 if fator == 1000 else 1) if r["q"] else "–") for i, r in enumerate(ult_mu.head(8).iter_rows(named=True))]) + "</div>" + hist
-    secs.append(("municipios", "Municípios", f"<h2>Municípios que mais {'plantam' if viva else 'plantavam'} {nm}{auge}</h2><p><b>{esc(NOME[m1['id_municipio']])}</b> {'tem' if viva else 'tinha'} a maior área, {de_un(m1['area'])} hectares. {' '.join(extra)}</p>{busca}<div class=card>{tm}</div>{hist}<p style='margin-top:16px'><a class='bt s' href='municipios-{ar}.csv' download>Baixar os {n0(nmu)} municípios (CSV)</a></p>"))
+    secs.append(("municipios", "Municípios", f"<h2>Municípios que mais {'plantam' if viva else 'plantavam'} {nm}{auge}</h2><p><b>{esc(NOME[m1['id_municipio']])}</b> {'tem' if viva else 'tinha'} a maior área, {de_un(m1['area'])} hectares. {' '.join(extra)}</p>{busca}<div class=card>{tm}</div>{hist}"))
 
     # --- quem ganhou e quem perdeu ---
     if not unico and a1 - 10 in L and viva:
@@ -600,8 +608,10 @@ for p, (nome, art, sci, outros) in CULTURAS.items():
     mun_csv = mu.select("id_municipio", pl.col("id_municipio").replace_strict(SO_NOME).alias("municipio"), "uf", pl.col("area").cast(pl.Int64).alias("area_colhida_ha"), pl.col("q").cast(pl.Int64).alias("quantidade_" + slug(un).replace("-", "_")))
     assert not mun_csv["municipio"].str.contains(";").any()
     mun_csv.write_csv(dire / f"municipios-{ar}.csv", separator=";")
-    secs.append(("dados", "Dados", f"<h2>Dados e notas</h2><p><a class='bt s' href='brasil.csv' download>Série do Brasil (CSV)</a><a class='bt s' href='municipios-{ar}.csv' download>Municípios em {ar} (CSV)</a></p><ul class=notas>" + "".join(f"<li>{x}</li>" for x in notas) + "</ul>"))
+    # sem a seção de dados (pedido): os CSV ficam publicados para a busca de município e o Dataset do JSON-LD
 
+    # o mapa abre a página, logo abaixo dos números: é o que se procura primeiro
+    secs.sort(key=lambda x: x[0] != "onde")
     irm = [q for q in CULTURAS if FAM[q] == fam and q != p]
     fam_html = (f"<section><h2>Outras culturas: {fam.lower()}</h2><ul class=irmas>" + "".join(f'<li><a href="../{SLUG[q]}/">{esc(CULTURAS[q][0])}</a></li>' for q in irm) + "</ul></section>" if irm else "")
     titulo = f"{nome}: área, produção e maiores municípios do Brasil" + (f" ({a0}–{a1})" if not unico else f" ({a1})")

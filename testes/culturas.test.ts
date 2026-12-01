@@ -68,7 +68,7 @@ test("as páginas estão no git (o Pages publica o que foi commitado, não o dis
 
 test("os slugs das páginas com link ao mapa existem no mapa", () => {
   const com = slugs.filter(s => html(s).includes('href="../../?c='));
-  expect(com.length).toBe(69);   // as 14 que estreiam em 2025 ainda não estão no mapa
+  expect(com.length).toBe(83);
 });
 
 test("os números conferem: soja 2025 e o arbóreo, que acaba em 2013", () => {

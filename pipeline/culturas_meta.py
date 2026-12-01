@@ -89,11 +89,6 @@ CULTURAS = {
     "Alfafa fenada": ("Alfafa fenada", "a", "Medicago sativa", ["alfafa"]),
 }
 
-# culturas que estreiam em 2025 e ainda não estão em FAMILIAS (monta_pagina.py)
-FAMILIA_NOVAS = {"Cereais": ["Milho verde"], "Oleaginosas": ["Gergelim", "Canola"], "Raízes e tubérculos": ["Inhame"],
-                 "Hortaliças e temperos": ["Alface", "Abóbora", "Repolho", "Cenoura", "Pimentão", "Chuchu"],
-                 "Frutas e castanhas": ["Cupuaçu", "Acerola", "Morango", "Graviola"]}
-
 # Primeiro ano em que a quantidade tem a unidade de hoje. As frutas trocaram de unidade em
 # 2001 (laranja: 124 → 21 por hectare) e o café passou de em coco para beneficiado em 2002
 # (1,56 → 1,10 t/ha). Abacaxi e coco seguem em mil frutos; a castanha de caju sempre foi em t.
