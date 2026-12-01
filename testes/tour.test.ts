@@ -28,7 +28,8 @@ for (const motor of ESCOLHIDOS) {
       // o filme inteiro, com a saída, cabe em 2 minutos
       expect(await p.evaluate(() => (window as any).tour.total())).toBeLessThanOrEqual(119_300);
       await p.waitForFunction(() => !(window as any).tour.ativo(), null, { timeout: 60_000 });
-      expect(await roda<string>(p, "return T.est.modo + T.est.disputa + T.est.ano")).toBe("pamtrue2024");
+      // antes do clique vale o estado de abertura: o último ano da PAM
+      expect(await roda<string>(p, "return T.est.modo + T.est.disputa + (T.est.ano === T.M.anos.pam)")).toBe("pamtruetrue");
       expect(p.url()).not.toContain("tour");
       expect(x.erros).toEqual([]);
       await fecha(x);

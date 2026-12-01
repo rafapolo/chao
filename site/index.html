@@ -462,6 +462,17 @@
   .ficha .imprimir { margin-top: 8px; padding: 5px 10px; min-height: 30px; border-radius: 6px; border: 1px solid var(--linha); background: none; color: var(--ink-2); cursor: pointer; font-size: 12px; }
   .ficha .imprimir:hover { border-color: var(--acento); color: var(--ink); }
   .so-impressao { display: none; }
+  .ficha .imprimir-fim { display: none; }
+  @media (max-width: 600px) {
+    .ficha #imprimir { display: none; }
+    .ficha .imprimir-fim { display: block; width: 100%; margin: 18px 0 4px; }
+    /* pares: o nome numa linha, os quatro valores embaixo, cada um com um quarto da largura */
+    .ficha .pares thead tr, .ficha .pares tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 6px; }
+    .ficha .pares thead th:first-child { display: none; }
+    .ficha .pares tbody th { grid-column: 1 / -1; padding-bottom: 0; }
+    .ficha .pares td { border-top: none; padding-top: 2px; }
+    .ficha .pares th, .ficha .pares td { padding-left: 0; }
+  }
   @media (max-width: 600px) { .ficha .imprimir { min-height: 44px; } .ficha .pl small, .ficha .pares th, .ficha .pares td, .ficha .pares tbody th, .ficha .pares tbody small { font-size: 12px; } }
 
   /* ---------- relatório do município: a ficha impressa, em papel claro ----------
@@ -965,7 +976,7 @@
   const BIOMAS = [...new Set(M.mun.bioma.filter(b => b && b !== '0'))].sort();
   const SOJA = ITEM_POR_SLUG['soja'] ?? 0;
   const est = {
-    modo: 'pam', itens: [SOJA], metrica: '', ano: 2024, uf: '', bioma: '', regiao: '', mun: -1,
+    modo: 'pam', itens: [SOJA], metrica: '', ano: M.anos.pam, uf: '', bioma: '', regiao: '', mun: -1,
     disputa: false, evento: -1, origem: 'natural', mascara: true, glebas: false,
     credFin: -1, credAtiv: -1, credProg: -1,   // filtros do crédito (-1 = todos)
     agrupa: '',   // agrupar por região ('' = cada município)
@@ -2573,10 +2584,12 @@
     const un = unidadeFaixa();
     const rs = un.startsWith('R$');
     const media = est.modo === 'clima' || medidaSerie()?.[2] === '%';
-    let txt = `${nomeRecorte()}${media ? ' (média dos municípios)' : agrupavel() ? ' (soma dos municípios)' : ''}:${rs ? 'R$ ' : ''}${atual ? curto(atual[1]) : '—'} ${rs ? un.slice(3) : un}`;
+    let txt = `${nomeRecorte()}${media ? ' (média dos municípios)' : agrupavel() ? ' (soma dos municípios)' : ''}: ${rs ? 'R$ ' : ''}${atual ? curto(atual[1]) : '—'} ${rs ? un.slice(3) : un}`;
     // crédito com UF no recorte: o total da UF, de todas as fontes (com e sem município)
     const U = est.modo === 'cred' && est.uf && CRED_SOMA.has(est.metrica) && SOB.credrs?.meta.uf[est.uf];
     if (U) { const k = U.safra.indexOf(est.ano); if (k >= 0) txt += ` · todo o crédito da UF: R$ ${curto(U.valor[k])}`; }
+    // no celular a faixa é estreita: sem o "(média dos municípios)" antes de cortar a unidade
+    if (fctx.measureText(txt).width > r.width) txt = txt.replace(/ \((média|soma) dos municípios\)/, '');
     fctx.fillText(txt, 0, 0);
   }
   function unidadeFaixa() {
@@ -3364,7 +3377,7 @@
     let h = `<div class="cab-ficha"><button class="fechar" aria-label="Fechar ficha">×</button>
       <h2>${M.mun.nome[m]}</h2>
       <div class="sub">${M.mun.uf[m]} · ${M.mun.bioma[m] || '—'} · ${fmt(km2)} km² · código IBGE ${M.mun.id[m]}</div>
-      <button class="imprimir" id="imprimir" ${preparando ? 'disabled' : ''}>${preparando ? 'baixando os dados…' : 'Imprimir relatório'}</button>
+      <button class="imprimir" id="imprimir" data-imprime ${preparando ? 'disabled' : ''}>${preparando ? 'baixando os dados…' : 'Imprimir relatório'}</button>
       <nav class="temas" aria-label="Temas da ficha"></nav></div>${imprimindo ? cabecalhoImpressao(m) : ''}`;
 
     h += `<h3>Área do município</h3><div class="kv">
@@ -3392,12 +3405,17 @@
       // a previsão do LSPA para a UF, na maior lavoura do município (sem dado por município)
       const iL = lav.map(([i]) => i).find(i => LSPA_ITENS.has(i));
       if (CAD && iL !== undefined) {
-        const [l0, l1] = M.lspa.anos, u = UF_IDX[m], x0 = lspaPorUF(l0, 'ls_area', [iL])[u], x1 = lspaPorUF(l1, 'ls_area', [iL])[u];
-        if (x0 > 0 && x1 > 0) h += `<div class="nota">Previsão do LSPA para ${M.mun.uf[m]} (${lspaMes()}): ${ITENS[iL].nome.toLowerCase()} de ${curto(x0)} ha em ${l0} para ${curto(x1)} ha em ${l1} (${x1 >= x0 ? '+' : ''}${fmt((x1 / x0 - 1) * 100, 1)}% de área).</div>`;
+        // de um lado a PAM do último ano somada na UF, do outro a previsão do LSPA para o ano seguinte
+        const l0 = M.anos.pam, l1 = M.lspa.anos[1], u = UF_IDX[m], x1 = lspaPorUF(l1, 'ls_area', [iL])[u], ar = serieItem(iL).area;
+        let x0 = 0;
+        for (let k = 0; k < NM; k++) if (UF_IDX[k] === u) { const v = ar[k * NA + l0 - A0]; if (v > 0) x0 += v; }
+        if (l1 > l0 && x0 > 0 && x1 > 0) h += `<div class="nota">Previsão do LSPA para ${M.mun.uf[m]} (${lspaMes()}): ${ITENS[iL].nome.toLowerCase()} de ${curto(x0)} ha na PAM de ${l0} para ${curto(x1)} ha previstos em ${l1} (${x1 >= x0 ? '+' : ''}${fmt((x1 / x0 - 1) * 100, 1)}% de área).</div>`;
       }
     } else h += '<div class="vazio">Nenhuma lavoura declarada.</div>';
 
     h += fichaPlantar(m) + fichaPares(m);
+    // no celular o botão do topo some (a folha é baixa): imprimir fica no fim da ficha
+    h += `<button class="imprimir imprimir-fim" data-imprime ${preparando ? 'disabled' : ''}>${preparando ? 'baixando os dados…' : 'Imprimir relatório'}</button>`;
 
     // série: declarado × satélite. O select troca a cultura só aqui, sem mexer no mapa;
     // sem escolha, segue a cultura do mapa (ou a que vence, em lavoura principal)
@@ -3560,7 +3578,7 @@
     f.querySelector('.fechar').onclick = () => seleciona(-1);
     const ce = f.querySelector('#carrega-extras');
     if (ce) ce.onclick = () => { ce.textContent = 'carregando…'; ce.disabled = true; garante(EXTRAS, true); };
-    f.querySelector('#imprimir').onclick = imprimeRelatorio;
+    f.querySelectorAll('[data-imprime]').forEach(b => { b.onclick = imprimeRelatorio; });
     const cp = f.querySelector('.carrega-plantar');
     if (cp) cp.onclick = () => { cp.textContent = 'carregando…'; garante(['plantar', 'calend'], true); };
     const pm = f.querySelector('.pl-mais');
