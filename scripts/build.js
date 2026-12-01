@@ -91,7 +91,7 @@ writeFileSync(join(DIST, "index.html"), html);
 cpSync(join(SITE, "dados"), join(DIST, "dados"), { recursive: true });
 cpSync(join(SITE, "cultura"), join(DIST, "cultura"), { recursive: true });
 cpSync(join(SITE, "series"), join(DIST, "series"), { recursive: true });
-for (const f of ["favicon.svg", ".nojekyll", "sitemap.xml"]) cpSync(join(SITE, f), join(DIST, f));
+for (const f of ["favicon.svg", ".nojekyll", "sitemap.xml", "og.jpg"]) cpSync(join(SITE, f), join(DIST, f));
 
 // ── 4. Tamanhos ─────────────────────────────────────────────────────────────
 const kb = n => (n / 1024).toFixed(1) + " KB";
