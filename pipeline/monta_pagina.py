@@ -765,6 +765,99 @@ for chave, k in [("g_ccar", "ccar"), ("g_cd", "desm")]:
     SER[chave] = {"anos": [int(d["ano"].min()), int(d["ano"].max())], "int": False, "grade": True}
 bi.meta = {"series": SER, "delta": delta_cel, "passo": PASSO_IMOVEL}
 
+# ---------- o que plantar aqui e comparação com pares (3ª etapa, só para a ficha) ----------
+print("o que plantar")
+from culturas_meta import DESDE_Q, SICOR as SICOR_DE   # noqa: E402 (o nome SICOR já é o da lista desta página)
+bpl = Bloco()
+# vizinhos: municípios que fazem divisa. A malha é simplificada por cobertura (as divisas
+# continuam encaixadas), então a interseção exata basta; quem só se toca num ponto não conta
+geo_m = shapely.make_valid(shapely.from_wkb(mun["wkb"].to_numpy()))
+va, vb = shapely.STRtree(geo_m).query(geo_m, predicate="intersects")
+va, vb = va[va < vb], vb[va < vb]
+comum = shapely.length(shapely.intersection(shapely.boundary(geo_m[va]), shapely.boundary(geo_m[vb])))
+va, vb = va[comum > 0], vb[comum > 0]
+VIZ = pl.DataFrame({"a": np.concatenate([va, vb]), "b": np.concatenate([vb, va])}).sort(["a", "b"])
+bpl.add("viz_n", np.bincount(VIZ["a"].to_numpy(), minlength=NMUN), "u8"); bpl.add("viz", VIZ["b"], "u16")
+print(f"    {len(va)} divisas, {NMUN - VIZ['a'].n_unique()} municípios sem vizinho")
+# PAM por município × lavoura: somas de 5 anos e dos 5 anteriores, com a área COLHIDA e o valor
+# em R$ do último ano pelo IPCA (a mesma conta de monta_culturas.py). Cada par (valor e área,
+# valor e quantidade) só soma os anos em que os dois lados existem.
+cu = idx_mun(pl.read_parquet(D / "culturas.parquet").filter(pl.col("area") > 0))
+ULT_PL = int(cu["ano"].max())
+ipca = dict(pl.read_parquet(D / "ipca.parquet").select("ano", "indice").iter_rows())
+P5 = pl.col("ano").is_between(ULT_PL - 4, ULT_PL)
+PA5 = pl.col("ano").is_between(ULT_PL - 9, ULT_PL - 5)
+comv = pl.col("valor") > 0
+comq = comv & (pl.col("q") > 0) & (pl.col("ano") >= pl.col("item").str.slice(2).replace_strict(DESDE_Q, default=0))
+fator_ipca = pl.col("ano").replace_strict({a: ipca[ULT_PL] / ipca[a] for a in range(ULT_PL - 9, ULT_PL + 1)}, default=None, return_dtype=pl.Float64)
+pla = (cu.with_columns((pl.col("valor") * 1000 * fator_ipca).alias("real"))
+       .group_by("m", "item").agg(
+           pl.col("ano").n_unique().alias("anos"),
+           *[e for s, w in (("", P5), ("0", PA5)) for e in (
+               w.sum().alias("n" + s), pl.col("area").filter(w).sum().alias("area" + s),
+               pl.col("real").filter(w & comv).sum().alias("rv" + s), pl.col("area").filter(w & comv).sum().alias("av" + s),
+               pl.col("real").filter(w & comq).sum().alias("rq" + s), pl.col("q").filter(w & comq).sum().alias("q" + s),
+               (w & comq).sum().alias("nq" + s))])
+       .filter((pl.col("n") > 0) & (pl.col("rv") > 0))
+       .with_columns(pl.col("item").replace_strict(IIDX, return_dtype=pl.Int32).alias("i")).sort(["m", "i"]))
+assert pla["m"].len() < 2 ** 32
+bpl.add("p_m", dif(pla["m"]), "u16"); bpl.add("p_i", pla["i"], "u8")
+bpl.add("p_anos", pla["anos"].clip(0, 255), "u8")
+# n = anos com área; nq = anos com preço (0 a 5 cada): n + 6·n0 e nq + 6·nq0
+bpl.add("p_n", pla["n"] + 6 * pla["n0"], "u8"); bpl.add("p_nq", pla["nq"] + 6 * pla["nq0"], "u8")
+bpl.add("p_area", log16(pla["area"].to_numpy()), "u16"); bpl.add("p_area0", log16(pla["area0"].to_numpy()), "u16")
+bpl.add("p_ha", log16((pla["rv"] / pla["av"]).to_numpy()), "u16")          # R$ por hectare colhido
+preco = lambda s: log16(pla.select((1000 * pl.col("rq" + s) / pl.col("q" + s)).fill_nan(None))[:, 0].to_numpy())
+bpl.add("p_t", preco(""), "u16"); bpl.add("p_t0", preco("0"), "u16")      # R$ por mil t ou mil frutos (÷ 1000² = R$/kg)
+
+# pares: um valor por município e indicador, só intensidades (a soma seria comparação de tamanho).
+# São contas sobre o que o mapa já publica; as medianas saem no JS
+rural = np.maximum((mun["area_km2"] - mun["area_mascara_km2"]).to_numpy(), 0.01)
+km2 = mun["area_km2"].to_numpy()
+
+
+def por_mun(df, col, vazio=np.nan):
+    out = np.full(NMUN, vazio, dtype=np.float64)
+    out[df["m"].to_numpy()] = df[col].cast(pl.Float64).fill_null(float("nan")).to_numpy()
+    return out
+
+
+som = lambda df, col: df.group_by("m").agg(pl.col(col).sum())
+le = lambda arq: idx_mun(pl.read_parquet(D / f"{arq}.parquet"))
+p25 = prod.filter(pl.col("ano") == ULT_PL)
+mbx, mbu = le("mapbiomas"), anos_mb[1]
+mbc = lambda c: por_mun(som(mbx.filter((pl.col("ano") == mbu) & (pl.col("classe") == c)), "area_ha"), "area_ha", 0) / km2
+pr_ = le("prodes_mun").filter(pl.col("ano").is_between(2019, 2023))   # 2024 e 2025 ainda não cobrem os seis biomas
+fo_ = le("fogo_mun").filter(pl.col("ano").is_between(ULT_PL - 4, ULT_PL))
+SAFRA_P = 2024   # a última safra completa
+cr_ = le("credito_mun").filter((pl.col("safra") == SAFRA_P) & (pl.col("operacoes") >= MIN_CELULA))
+pb_ = le("pib").filter((pl.col("ano") == 2021) & (pl.col("va") > 0)).with_columns((100 * pl.col("va_agro").clip(0) / pl.col("va")).alias("p"))
+se_ = le("seeg").filter(pl.col("ano") == pl.col("ano").max())
+cu_u = cu.filter((pl.col("ano") == ULT_PL) & comv)
+PARES = [
+    ("Lavouras, % da área rural", str(ULT_PL), "%", por_mun(som(p25.filter(pl.col("item").str.head(2).is_in(["T|", "P|"])), "area"), "area", 0) / rural),
+    ("Valor das lavouras por hectare colhido", str(ULT_PL), "R$", por_mun(som(cu_u, "valor"), "valor") * 1000 / por_mun(som(cu_u, "area"), "area")),
+    ("Bovinos por km² rural", str(ULT_PL), "", por_mun(som(p25.filter(pl.col("item") == "R|Bovino"), "quantidade"), "quantidade", 0) / rural),
+    ("Vegetação natural, % do município", str(mbu), "%", mbc("Vegetação natural")),
+    ("Pastagem, % do município", str(mbu), "%", mbc("Pastagem")),
+    ("Desmatado em cinco anos, % do município", "2019–2023", "%", 100 * por_mun(som(pr_, "incremento"), "incremento", 0) / km2),
+    ("Emissões da agropecuária, t CO₂e por km²", str(se_["ano"][0]), "", por_mun(se_, "agro") / km2),
+    ("Crédito rural com município, R$ por ha rural", f"{SAFRA_P}/{(SAFRA_P + 1) % 100}", "R$", por_mun(som(cr_, "valor"), "valor") / (rural * 100)),
+    ("Agropecuária, % do valor adicionado", "2021", "%", por_mun(pb_, "p")),
+    ("Focos de fogo por ano em 100 km²", f"{ULT_PL - 4}–{ULT_PL}", "", por_mun(som(fo_, "focos"), "focos", 0) / 5 / km2 * 100),
+    ("Estabelecimento médio (ha)", "Censo 2017", "", por_mun(cen, "area_media")),
+    ("Agricultura familiar, % dos estabelecimentos", "Censo 2017", "%", por_mun(cen, "p_estab_fam")),
+    ("Com orientação técnica, %", "Censo 2017", "%", por_mun(cen, "p_orient")),
+    ("Com irrigação, %", "Censo 2017", "%", por_mun(cen, "p_irrig")),
+]
+for k, (_, _, _, v) in enumerate(PARES):
+    # ×100: a escala log tem passo de 0,5% sobre 1 + v e apagaria os valores perto de zero
+    bpl.add(f"c{k}", log16(np.where(np.isfinite(v), v * 100, np.nan)), "u16")
+bpl.meta = {"delta": ["p_m"], "ano": ULT_PL,
+            "pares": [{"nome": n, "ano": a, "un": u} for n, a, u, _ in PARES],
+            "sicor": {IIDX[c]: [SIDX[x] for x in SICOR_DE.get(c[2:], []) if x in SIDX]
+                      for c in sorted(IIDX) if c[:2] in ("T|", "P|") and any(x in SIDX for x in SICOR_DE.get(c[2:], []))}}
+
 sedes = (pl.DataFrame({"id_municipio": IDS}).join(pl.read_parquet(D / "sedes.parquet"), on="id_municipio", how="left")
          .join(mun.select("id_municipio", pl.col("lon").alias("lon2"), pl.col("lat").alias("lat2")), on="id_municipio")
          .with_columns(pl.col("lon").fill_null(pl.col("lon2")), pl.col("lat").fill_null(pl.col("lat2"))))
@@ -843,6 +936,12 @@ fix["censo"] = {"mun": "5107925", "estab": int(cen.filter(pl.col("id_municipio")
                 "estab_br": int(cen["estab"].sum())}
 fix["pib"] = {"mun": "5107925", "ano": 2021,
               "va_agro": float(pb.filter((pl.col("id_municipio") == "5107925") & (pl.col("ano") == 2021))["va_agro"][0])}
+# o que plantar: Nova Friburgo (RJ), de onde saiu o pedido (Lumiar)
+nf = pl.read_parquet(D / "culturas.parquet").filter((pl.col("id_municipio") == "3303401") & (pl.col("ano").is_between(ULT_PL - 4, ULT_PL)))
+fix["plantar"] = {"mun": "3303401", "vizinhos": sorted(mun["nome"].to_list()[b] for b in VIZ.filter(pl.col("a") == IDX["3303401"])["b"]),
+                  **{k: (lambda t: {"m2": sum(r["valor"] / 10 * ipca[ULT_PL] / ipca[r["ano"]] for r in t) / sum(r["area"] for r in t),
+                                    "kg": sum(r["valor"] * ipca[ULT_PL] / ipca[r["ano"]] for r in t) / sum(r["q"] for r in t)})(
+                      nf.filter(pl.col("item") == it).to_dicts()) for k, it in (("morango", "T|Morango"), ("tomate", "T|Tomate"))}}
 (RAIZ / "testes" / "fixture.json").write_text(json.dumps(fix, ensure_ascii=False, indent=1))
 
 # ---------- página ----------
@@ -852,7 +951,7 @@ BLOCOS = [("MALHA", "malha", bm), ("PROD", "prod", bp), ("PRODQV", "prodqv", bq)
           ("CRED", "cred", bc), ("CAD", "cad", bk), ("CONTORNOS", "contornos", bt), ("CREDRS", "credrs", br),
           ("ECON", "econ", be), ("TERRA", "terra", bd), ("FOGO", "fogo", bf), ("CLIMA", "clima", bcl), ("CALEND", "calend", bca),
           ("MERCADO", "mercado", bx), ("EMIS", "emis", bs), ("GENTE", "gente", bg),
-          ("IMOVEL", "imovel", bi), ("CENSO", "censo", bce)]
+          ("IMOVEL", "imovel", bi), ("CENSO", "censo", bce), ("PLANTAR", "plantar", bpl)]
 GZ = {nome: comprime(nome, bloco) for _, nome, bloco in BLOCOS}
 
 # site/: a página (publicada por .github/workflows/pages.yml). HTML leve e um arquivo gzip

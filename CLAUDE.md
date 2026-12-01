@@ -64,7 +64,7 @@ python3 baixa_culturas.py && python3 monta_culturas.py   # ../site/cultura/<slug
 cd .. && bun run build       # site/ -> dist/: HTML, CSS e JS minificados + service worker (é o que o Pages publica)
 
 cd .. && bun install && bun run preparar   # uma vez: chromium, firefox, webkit
-bun test                                   # 155 testes nos 3 motores (3 pulados: offline no WebKit, file:// fora do Chromium), ~3 min; CHAO_MOTORES=chromium para um só
+bun test                                   # 170 testes nos 3 motores (3 pulados: offline no WebKit, file:// fora do Chromium), ~3 min; CHAO_MOTORES=chromium para um só
 bun testes/_perf.ts                        # primeiro mapa e tudo pronto com rede 4G simulada
 ```
 
@@ -117,7 +117,7 @@ Formato de cada bloco: `u32 tamanho | cabeçalho JSON | arrays`, em gzip.
   (antes das etapas: 8,5 s com 20,6 MB). Até ela chegar, as outras fontes e medidas ficam desligadas; um
   estado de URL que precise delas espera tudo antes de desenhar.
 - A terceira etapa (`data-etapa="sob-demanda"`: prodqv, contornos, credrs, econ, terra, fogo, clima,
-  calend, mercado, emis, gente, imovel; 19 MB) só é pedida quando um modo a usa (`blocos:` em
+  calend, mercado, emis, gente, imovel, censo, plantar; 20 MB) só é pedida quando um modo a usa (`blocos:` em
   `MODOS`), por `carrega(id)` com cache de promessa e `garante([ids])`. A ficha não baixa
   bloco: mostra o que já veio e oferece o botão "Mostrar também".
 - Modo novo de série município × ano: uma entrada em `SERIES` (bloco, medidas, unidade) e,
@@ -262,6 +262,27 @@ para o primeiro mapa são 6,6 MB (HTML e 1ª etapa), e o resto vem por etapa.
   município ou trocar de modo a ficha rola até o tema do modo. Em tela de até 1700 px ela
   recolhe a legenda ao abrir e a reabre ao fechar (só se foi ela quem recolheu), e a linha
   do tempo sai de baixo dela. `/` leva à busca de município; os atalhos estão no `sobre`.
+
+## O que plantar, pares, relatório e embed
+
+- Bloco `plantar` (0,8 MB, 3ª etapa, só da ficha), escrito no `monta_pagina.py` a partir dos parquets
+  que já existem. Funções próprias no template: `fichaPlantar`, `fichaPares`, `dadosPlantar`,
+  `medianasPares`. A ficha não baixa o bloco: a seção traz um botão (`plantar` e `calend`).
+- Vizinhos: divisa com comprimento > 0 na malha, que é simplificada por cobertura (14.685 divisas;
+  Fernando de Noronha e Ilhabela não têm). Quem só se toca num ponto não conta.
+- R$/m² = valor ÷ área **colhida** e R$/kg = valor ÷ quantidade, soma de 5 anos da PAM em R$ do
+  último ano (a conta de `monta_culturas.py`, com `DESDE_Q`; abacaxi e coco em R$ por fruto). É valor
+  bruto, não lucro, e a ficha diz isso. Nos vizinhos, receita somada ÷ área somada.
+- Tendência (área, preço real): 5 anos contra os 5 anteriores, só com 3 anos ou mais em cada lado.
+  "Série curta" = 1 ou 2 anos na PAM (as 14 culturas que entraram em 2025).
+- Área média abaixo de 3 ha vai para o fim e leva marca: a PAM arredonda para o hectare, e o topo do
+  R$/m² do país é quase todo de talhão de 1 ou 2 ha (alface a R$ 249/m²).
+- Calendário por `SICOR` de `culturas_meta.py`; sem data aqui, soma as células já publicadas dos vizinhos.
+- Pares: um valor por município e indicador (`PARES`, só intensidades, ×100 antes do log), e a mediana
+  dos *outros* municípios (vizinhos, UF, bioma) no JS. O crédito soma só as combinações já publicadas.
+- Imprimir: a própria ficha. `beforeprint` põe `html.imprime` (tokens claros), relê as cores e remonta
+  a ficha com tudo aberto; `afterprint` desfaz. O botão baixa os `EXTRAS` e o `prodqv` antes. Sem PDF no build.
+- `embed=1`: só o mapa e um crédito que liga ao mapa inteiro; o estado é o da URL, e `gravaUrl` mantém o parâmetro.
 
 ## Testes
 
