@@ -238,7 +238,7 @@ body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.6 system-ui,-
 a{color:var(--acento);text-underline-offset:3px}a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
 .topo{border-bottom:1px solid var(--linha)}.topo .w{display:flex;gap:16px;align-items:center;min-height:52px;justify-content:space-between}
-.topo a{text-decoration:none;color:var(--ink);padding:10px 0}.topo b{font-size:18px}
+.topo a{text-decoration:none;color:var(--ink);padding:10px 0}.topo b{font-size:18px}.marca{display:flex;align-items:center;gap:8px}.marca .logo{flex:none;display:block}
 .mig{font-size:14px;color:var(--ink3);margin:22px 0 0}.mig a{color:var(--ink2);display:inline-block;padding:3px 0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 10px;text-wrap:balance}h2{font-size:24px;line-height:1.25;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
 .sci{color:var(--ink3);margin:0 0 14px}.lead{font-size:18px;color:var(--ink2);max-width:68ch;margin:0 0 22px}
@@ -311,7 +311,7 @@ def pagina(titulo, desc, url, corpo, ld, og, prof, cor="#d9702e"):
 <link rel="stylesheet" href="{r}cultura/c.css">
 <script type="application/ld+json">{j}</script>
 </head><body style="--cor:{cor}">
-<header class="topo"><div class="w"><a href="{r}"><b>Chão</b></a><a href="{r}cultura/">Todas as culturas</a></div></header>
+<header class="topo"><div class="w"><a href="{r}" class="marca"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121211"/><path d="M16 27.5V14.5" stroke="#c3c2b7" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16c0-6.2 3.6-9.8 10.2-9.8 0 6.4-3.7 9.8-10.2 9.8z" fill="#b9a43f"/><path d="M16 20.5c0-5.2-3-8.3-8.8-8.3 0 5.2 3.1 8.3 8.8 8.3z" fill="#26bf9e"/></svg><b>Chão</b></a><a href="{r}cultura/">Todas as culturas</a></div></header>
 {corpo}
 <footer><div class="w">Chão: o campo brasileiro, município a município. <a href="{r}">Abrir o mapa interativo</a>.</div></footer>
 <script src="{r}cultura/c.js" defer></script>

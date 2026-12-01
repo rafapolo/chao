@@ -4,7 +4,7 @@ body{margin:0;background:var(--fundo);color:var(--ink);font:16px/1.6 system-ui,-
 a{color:var(--acento);text-underline-offset:3px}a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .w{max-width:1040px;margin:0 auto;padding:0 20px}
 .topo{border-bottom:1px solid var(--linha)}.topo .w{display:flex;gap:16px;align-items:center;min-height:52px;justify-content:space-between}
-.topo a{text-decoration:none;color:var(--ink);padding:10px 0}.topo b{font-size:18px}
+.topo a{text-decoration:none;color:var(--ink);padding:10px 0}.topo b{font-size:18px}.marca{display:flex;align-items:center;gap:8px}.marca .logo{flex:none;display:block}
 .mig{font-size:14px;color:var(--ink3);margin:22px 0 0}.mig a{color:var(--ink2);display:inline-block;padding:3px 0}
 h1{font-size:clamp(28px,5vw,44px);line-height:1.12;margin:8px 0 10px;text-wrap:balance}h2{font-size:24px;line-height:1.25;margin:0 0 8px}h3{font-size:16px;margin:0 0 4px}
 .sci{color:var(--ink3);margin:0 0 14px}.lead{font-size:18px;color:var(--ink2);max-width:68ch;margin:0 0 22px}

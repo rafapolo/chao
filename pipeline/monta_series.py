@@ -128,7 +128,7 @@ def escreve(web, tpl, ids, nomes, ufs, grupos, pdv, nome_item):
 <link rel="canonical" href="https://rafapolo.github.io/chao/series/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../cultura/c.css">
 <script type="application/ld+json">{esq}</script></head><body style="--cor:#d9702e">
-<header class="topo"><div class="w"><a href="../"><b>Chão</b></a><a href="../cultura/">Todas as culturas</a></div></header>
+<header class="topo"><div class="w"><a href="../" class="marca"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121211"/><path d="M16 27.5V14.5" stroke="#c3c2b7" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16c0-6.2 3.6-9.8 10.2-9.8 0 6.4-3.7 9.8-10.2 9.8z" fill="#b9a43f"/><path d="M16 20.5c0-5.2-3-8.3-8.8-8.3 0 5.2 3.1 8.3 8.8 8.3z" fill="#26bf9e"/></svg><b>Chão</b></a><a href="../cultura/">Todas as culturas</a></div></header>
 <main><div class="w"><nav class="mig" aria-label="Caminho"><a href="../">Chão</a> › Séries em CSV</nav>
 <h1>Séries por município e ano, em CSV</h1>
 <p class="lead">Os números do mapa, um arquivo por assunto: {mb(total)} comprimidos ({mb(aberto)} abertos). Ponto e vírgula entre as colunas, ponto decimal, UTF-8, em gzip. O <a href="dicionario.csv" download>dicionário das colunas</a> traz unidade, período, fonte e armadilha de cada uma; <a href="municipios.csv" download>municipios.csv</a> liga o código do IBGE ao nome.</p>
