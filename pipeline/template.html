@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chão</title>
 <meta name="description" content="O campo brasileiro, município a município: o que se planta e se cria, a terra, o dinheiro, o clima e quem vive dele.">
-<link rel="canonical" href="https://rafapolo.github.io/chao/">
+<link rel="canonical" href="https://rodado.xyz/plataformas/chao/">
 <meta name="theme-color" content="#121211">
 <meta property="og:title" content="Chão">
 <meta property="og:description" content="O campo brasileiro, município a município: o que se planta e se cria, a terra, o dinheiro, o clima e quem vive dele.">
-<meta property="og:image" content="https://rafapolo.github.io/chao/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://rodado.xyz/plataformas/chao/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121211'/%3E%3Cpath d='M16 27.5V14.5' stroke='%23c3c2b7' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 16c0-6.2 3.6-9.8 10.2-9.8 0 6.4-3.7 9.8-10.2 9.8z' fill='%23b9a43f'/%3E%3Cpath d='M16 20.5c0-5.2-3-8.3-8.8-8.3 0 5.2 3.1 8.3 8.8 8.3z' fill='%2326bf9e'/%3E%3C/svg%3E">
@@ -590,7 +590,7 @@
   <h2 id="sobre-tit">Sobre os dados</h2>
   <div class="nota" id="nota"></div>
   <p class="fino">Teclado: <kbd>espaço</kbd> toca a linha do tempo · <kbd>←</kbd> <kbd>→</kbd> trocam o ano · <kbd>/</kbd> busca um município · <kbd>M</kbd> liga o som · <kbd>Esc</kbd> fecha a ficha.</p>
-  <p class="fino">Para pôr o mapa em outra página, acrescente <kbd>embed=1</kbd> ao endereço: some tudo menos o mapa, com a cultura, o ano e o recorte que a URL já diz (<kbd>uf=RJ</kbd> mostra um estado, <kbd>mun=</kbd> aproxima um município).<code>&lt;iframe src="https://rafapolo.github.io/chao/?embed=1&amp;c=cafe&amp;a=2025&amp;uf=MG" width="100%" height="480" style="border:0" title="Chão"&gt;&lt;/iframe&gt;</code></p>
+  <p class="fino">Para pôr o mapa em outra página, acrescente <kbd>embed=1</kbd> ao endereço: some tudo menos o mapa, com a cultura, o ano e o recorte que a URL já diz (<kbd>uf=RJ</kbd> mostra um estado, <kbd>mun=</kbd> aproxima um município).<code>&lt;iframe src="https://rodado.xyz/plataformas/chao/?embed=1&amp;c=cafe&amp;a=2025&amp;uf=MG" width="100%" height="480" style="border:0" title="Chão"&gt;&lt;/iframe&gt;</code></p>
   <p class="fino">Fontes: IBGE (PAM, PPM, PEVS, Censo Agropecuário, IPCA, PIB, população, malha 2022, setores 2010, CNEFE) · MapBiomas coleção 11 · Banco Central (SICOR, Proagro, ESTBAN, SCR) · BNDES · INPE (PRODES, DETER, queimadas, SISAM) · INMET · Defesa Civil (S2ID) · IBAMA · INCRA · CGU (Garantia-Safra, Seguro-Defeso) · MDS (CadÚnico) · MTE (RAIS, CAGED) · Receita (CAFIR) · MDIC (Comex Stat) · Trase · SEEG · Serviço Florestal Brasileiro (SICAR) · FUNAI · MMA (CNUC). Todas pelo espelho do projeto rodado.</p>
 </dialog>
 <a id="embed-credito" target="_blank" rel="noopener" hidden></a>
@@ -2992,7 +2992,7 @@
   const BLOCOS_RELATORIO = [...EXTRAS, 'prodqv'];
   function cabecalhoImpressao(m) {
     const faltam = EXTRAS.filter(id => !SOB[id]).map(id => NOME_EXTRA[id]);
-    return `<div class="so-impressao"><b>Chão · relatório do município</b> · https://rafapolo.github.io/chao/?mun=${M.mun.id[m]}<br>
+    return `<div class="so-impressao"><b>Chão · relatório do município</b> · https://rodado.xyz/plataformas/chao/?mun=${M.mun.id[m]}<br>
       Impresso em ${new Date().toLocaleDateString('pt-BR')}. Ano escolhido no mapa: ${est.ano}. Dados até: PAM ${M.anos.pam}, PPM e PEVS ${M.anos.prod[1]}, MapBiomas ${M.anos.mb[1]}, SICOR safra ${M.anos.safra.at(-1)}/${String(M.anos.safra.at(-1) + 1).slice(2)}, Censo Agropecuário 2017, CAR out/2025. Os outros anos vêm em cada seção, e as fontes, no fim.${faltam.length ? '<br>Fora deste relatório, por não ter sido baixado: ' + faltam.join(', ') + '.' : ''}</div>`;
   }
   async function imprimeRelatorio() {

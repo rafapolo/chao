@@ -30,7 +30,7 @@ S = Path(__file__).parent
 D = S / "dados"
 SITE = S.parent / "site"
 SAI = SITE / "cultura"
-BASE = "https://rafapolo.github.io/chao/"
+BASE = "https://rodado.xyz/plataformas/chao/"
 MIN_CELULA = 5
 MIN_SECAO = 30        # operações ou perdas, no país, para a seção do SICOR aparecer
 MAPA_ATE = int(pl.read_parquet(D / "producao.parquet", columns=["ano"])["ano"].max())   # último ano do mapa interativo

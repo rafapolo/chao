@@ -5,7 +5,7 @@
 O campo brasileiro, município a município: o que se planta e se cria de 1974 a 2025, a
 terra, o dinheiro, o clima e quem vive dele.
 
-- **Na web:** https://rafapolo.github.io/chao/
+- **Na web:** https://rodado.xyz/plataformas/chao/
 - **Sem internet:** depois da primeira visita, a página abre do cache do navegador. Para
   rodar localmente, sirva a pasta `site/` (`cd site && python3 -m http.server`) e abra
   http://localhost:8000/; por `file://` os dados não abrem.
@@ -75,7 +75,7 @@ A ficha de cada município junta:
   `index.html?c=soja&a=2010&mun=5107925` abre a soja de 2010 com a ficha de Sorriso (MT), e
   `index.html?a=1985&d=1` abre a lavoura principal de 1985.
 
-A versão para a web fica em `site/` e é publicada em https://rafapolo.github.io/chao/: uma
+A versão para a web fica em `site/` e é publicada em https://rodado.xyz/plataformas/chao/: uma
 página leve que baixa os dados aos poucos. O mapa aparece com a primeira etapa, a segunda
 chega por trás, e o resto só quando um modo pede. Para vê-la localmente:
 `bunx serve site`.

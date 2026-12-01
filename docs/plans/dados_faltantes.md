@@ -2,7 +2,7 @@
 
 Aberto em 2026-10-22. O feito (fases 1 a 8, mais a medição da 9) está em
 [`dados_faltantes_feito.md`](dados_faltantes_feito.md),
-no `~/Projetos/chao`, já na `main` e publicado em https://rafapolo.github.io/chao/ (repositório `rafapolo/chao`, nome público "Chão").
+no `~/Projetos/chao`, já na `main` e publicado em https://rodado.xyz/plataformas/chao/ (repositório `rafapolo/chao`, nome público "Chão").
 
 O mecanismo para dado novo está pronto. Um `baixa_*.py` gera a extração com a conferência
 dela. O bloco vai em `monta_pagina.py`, com `data-etapa="sob-demanda"` no template. O modo

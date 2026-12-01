@@ -8,7 +8,7 @@ import { ESCOLHIDOS, LENTO, MOTORES, RAIZ } from "./comum";
 
 const build = Bun.spawnSync(["bun", "scripts/build.js"], { cwd: RAIZ });
 if (build.exitCode !== 0) throw new Error("build falhou:\n" + build.stderr.toString());
-const DIST = join(RAIZ, "dist"), CULT = join(DIST, "cultura"), BASE = "https://rafapolo.github.io/chao/";
+const DIST = join(RAIZ, "dist"), CULT = join(DIST, "cultura"), BASE = "https://rodado.xyz/plataformas/chao/";
 const slugs = readdirSync(CULT).filter(f => statSync(join(CULT, f)).isDirectory()).sort();
 const html = (s: string) => readFileSync(join(CULT, s, "index.html"), "utf8");
 const servidor = Bun.serve({

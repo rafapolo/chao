@@ -9,7 +9,7 @@
   "keywords": ["agropecuária", "Brasil", "municípios", "uso da terra", "crédito rural", "desmatamento", "dados abertos"],
   "related_identifiers": [
     { "identifier": "https://github.com/rafapolo/chao", "relation": "isSupplementTo", "resource_type": "software" },
-    { "identifier": "https://rafapolo.github.io/chao/", "relation": "isDocumentedBy" },
+    { "identifier": "https://rodado.xyz/plataformas/chao/", "relation": "isDocumentedBy" },
     { "identifier": "10.3390/ijgi8110513", "relation": "cites", "resource_type": "publication-article" },
     { "identifier": "10.3390/rs12172735", "relation": "cites", "resource_type": "publication-article" },
     { "identifier": "10.48650/DCE3-JJ97", "relation": "isDerivedFrom", "resource_type": "dataset" }

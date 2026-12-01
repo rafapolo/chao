@@ -68,4 +68,4 @@ Modelos para ler antes de começar:
 
 - [ ] Pôr o cartão do Chão na seção WebDocs de `../rodado/pages/index.html` e `en.html`, com
   uma miniatura 640×480 em `pages/assets/teaser/webdoc-chao.webp` e o link
-  `https://rafapolo.github.io/chao/?tour=1`.
+  `https://rodado.xyz/plataformas/chao/?tour=1`.

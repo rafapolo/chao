@@ -117,7 +117,7 @@ def escreve(web, tpl, ids, nomes, ufs, grupos, pdv, nome_item):
                   f"<br><small>{html.escape(f)}. {html.escape(a)}</small></li>" for k, (t, f, a) in ARQ.items())
     esq = json.dumps({"@context": "https://schema.org", "@type": "Dataset", "name": "Chão: séries município × ano", "inLanguage": "pt-BR",
                       "description": "Séries por município e ano do mapa Chão, em CSV, com dicionário das colunas.",
-                      "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"https://rafapolo.github.io/chao/series/{k}.csv.gz"} for k in ARQ]},
+                      "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"https://rodado.xyz/plataformas/chao/series/{k}.csv.gz"} for k in ARQ]},
                      ensure_ascii=False)
     pesos = "".join(f"<li><b>{html.escape(n)}</b>, peso {p} ({html.escape(per)}): {html.escape(como)}. {html.escape(aus[0].upper() + aus[1:])}.</li>"
                     for _, n, p, per, _, como, aus in seg.COMPONENTES)
@@ -125,7 +125,7 @@ def escreve(web, tpl, ids, nomes, ufs, grupos, pdv, nome_item):
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Séries do campo brasileiro em CSV, por município e ano</title>
 <meta name="description" content="Produtividade sem tendência, risco, exportação, clima, desmatamento e mais, por município e ano, em CSV com dicionário.">
-<link rel="canonical" href="https://rafapolo.github.io/chao/series/">
+<link rel="canonical" href="https://rodado.xyz/plataformas/chao/series/">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="stylesheet" href="../cultura/c.css">
 <script type="application/ld+json">{esq}</script></head><body style="--cor:#d9702e">
 <header class="topo"><div class="w"><a href="../" class="marca"><svg class="logo" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121211"/><path d="M16 27.5V14.5" stroke="#c3c2b7" stroke-width="2.4" stroke-linecap="round"/><path d="M16 16c0-6.2 3.6-9.8 10.2-9.8 0 6.4-3.7 9.8-10.2 9.8z" fill="#b9a43f"/><path d="M16 20.5c0-5.2-3-8.3-8.8-8.3 0 5.2 3.1 8.3 8.8 8.3z" fill="#26bf9e"/></svg><b>Chão</b></a><a href="../cultura/">Todas as culturas</a></div></header>

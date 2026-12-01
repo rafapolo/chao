@@ -95,7 +95,10 @@ Formato de cada bloco: `u32 tamanho | cabeçalho JSON | arrays`, em gzip.
 - `site/`: a fonte da versão web, e o que a suíte principal testa (`testes/comum.ts` a serve
   por HTTP). O workflow `.github/workflows/pages.yml` roda `bun run
   build`, que minifica o HTML (−27%) em `dist/` e escreve o `sw.js`, como no `../swissviz`, e
-  publica `dist/` em https://rafapolo.github.io/chao/. `dist/` fica fora do git.
+  publica `dist/` em https://rafapolo.github.io/chao/ (espelho). O endereço oficial é
+  https://rodado.xyz/plataformas/chao/: o `pages.yml` do `../rodado` faz o mesmo build e monta
+  o `dist/` ali, acionado pelo `aciona-rodado.yml` daqui (evento `chao-updated`). Canonical,
+  og:url, og:image e sitemap apontam para o rodado. `dist/` fica fora do git.
 - Service worker: a página guarda no cache `chao-dados` cada bloco que baixa (o nome tem o
   hash; o SW não pré-carrega bloco, senão a 1ª visita baixaria tudo duas vezes). O SW serve
   o bloco do cache e a página da rede, com o cache como reserva: a 2ª visita abre sem rede.
