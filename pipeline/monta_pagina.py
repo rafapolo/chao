@@ -26,6 +26,8 @@ import numpy as np
 import polars as pl
 import shapely
 
+from residuo import residuo
+
 S = Path(__file__).parent
 D = S / "dados"
 RAIZ = S.parent
@@ -718,8 +720,10 @@ for col, marca in [("cd_valor", "desm"), ("cd_area", "desm"), ("ce_valor", "emb"
                    ("pp_area", "perda"), ("ccar_valor", "car")]:
     d = ima.filter(pl.col(col).is_not_null())
     assert d[f"ops_{marca}"].min() >= MIN_CELULA and d[f"imo_{marca}"].min() >= MIN_CELULA, col
-    resto = d["ops_car"] - d[f"ops_{marca}"]
-    assert ((resto == 0) | (resto >= MIN_CELULA)).all(), col
+    chaves = ["id_municipio", "ano"]
+    assert (d["ops_car"] >= d[f"ops_{marca}"]).all(), col
+    total = d.select(*chaves, ops="ops_car")
+    assert residuo(total, {col: d.select(*chaves, ops=f"ops_{marca}")}, ["ops"], MIN_CELULA).is_empty(), col
 # o ce de antes da SEMA-MT já saiu: onde o grupo que ela acrescentou tem 1 a 4 operações ou
 # imóveis, hoje − antes o revelaria, e o ce fica sem dado (celulas_publicadas.py)
 corta_ce = pl.read_parquet(D / "imovel_ce_corta.parquet").with_columns(pl.lit(True).alias("corta_ce"))
