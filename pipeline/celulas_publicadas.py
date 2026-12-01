@@ -124,3 +124,22 @@ COPY (
   UNION SELECT * FROM g2 UNION SELECT * FROM g3 UNION SELECT * FROM g4 ORDER BY ALL
 ) TO '{{saida}}' (FORMAT parquet);
 """)
+
+# 6. a mesma comparação para o crédito com desmatamento (cd) e o ligado a CAR (ccar): a
+# reextração de 2026-12-01 mudou a marca de 1.084 pares e a presença de outros; onde o grupo
+# que mudou tem 1 a 4 operações ou imóveis, hoje − antes o revelaria (medido em 2026-12-01:
+# 262 município × safra de cd e 375 de ccar com valor publicado)
+versao = roda("imovel_versao_corta", f"""
+COPY (
+  WITH j AS (SELECT coalesce(a.id_municipio, n.id_municipio)::VARCHAR id_municipio, coalesce(a.ano, n.ano) ano,
+                    id_referencia_bacen, numero_ordem, id_imovel,
+                    coalesce(a.desm, false) <> coalesce(n.desm, false) md, (a.ano IS NULL) <> (n.ano IS NULL) mc
+             FROM '{IM}/marca_299362d.parquet' a FULL JOIN '{IM}/marca.parquet' n USING (id_referencia_bacen, numero_ordem, id_imovel))
+  SELECT 'cd' k, id_municipio, ano FROM j WHERE md GROUP BY ALL
+    HAVING count(DISTINCT (id_referencia_bacen, numero_ordem)) BETWEEN 1 AND 4 OR count(DISTINCT id_imovel) BETWEEN 1 AND 4
+  UNION ALL
+  SELECT 'ccar', id_municipio, ano FROM j WHERE mc GROUP BY ALL
+    HAVING count(DISTINCT (id_referencia_bacen, numero_ordem)) BETWEEN 1 AND 4 OR count(DISTINCT id_imovel) BETWEEN 1 AND 4
+  ORDER BY ALL
+) TO '{{saida}}' (FORMAT parquet);
+""")

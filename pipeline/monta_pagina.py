@@ -742,6 +742,13 @@ corta_ce = pl.read_parquet(D / "imovel_ce_corta.parquet").with_columns(pl.lit(Tr
 ima = (ima.join(corta_ce, on=["id_municipio", "ano"], how="left")
        .with_columns(pl.when(pl.col("corta_ce")).then(None).otherwise(pl.col(c)).alias(c) for c in ("ce_valor", "ce_area"))
        .drop("corta_ce"))
+# a reextração de 2026-12-01 contra a versão 299362d (celulas_publicadas.py, parte 6)
+vc = pl.read_parquet(D / "imovel_versao_corta.parquet")
+for k, cols in (("cd", ("cd_valor", "cd_area")), ("ccar", ("ccar_valor",))):
+    ch = vc.filter(pl.col("k") == k).select("id_municipio", pl.col("ano").cast(ima["ano"].dtype), pl.lit(True).alias("_c"))
+    ima = (ima.join(ch, on=["id_municipio", "ano"], how="left")
+           .with_columns(pl.when(pl.col("_c")).then(None).otherwise(pl.col(c)).alias(c) for c in cols).drop("_c"))
+    print(f"    {k} sem dado em {ch.height} município × safra (mudou de versão com menos de {MIN_CELULA})")
 print(f"    ce sem dado em {corta_ce.height} município × safra (grupo da SEMA-MT com menos de {MIN_CELULA})")
 ima = ima.with_columns((100 * pl.col("desm_car_km2") / pl.col("desm_km2")).alias("dpct"))
 imm = idx_mun(pl.read_parquet(D / "imovel_mun.parquet")).with_columns(
