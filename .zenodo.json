@@ -1,0 +1,16 @@
+{
+  "title": "Chão: o campo brasileiro, município a município (1974–2025)",
+  "upload_type": "dataset",
+  "description": "<p>Mapa e séries por município do campo brasileiro: o que se planta e se cria de 1974 a 2025, a terra, o crédito, o clima, o desmatamento e quem vive do campo, a partir de bases públicas. Cada fonte tem licença própria: ver docs/licencas.md.</p>",
+  "creators": [{ "name": "rafapolo" }],
+  "version": "2026.10.26",
+  "language": "por",
+  "keywords": ["agropecuária", "Brasil", "municípios", "uso da terra", "crédito rural", "desmatamento", "dados abertos"],
+  "related_identifiers": [
+    { "identifier": "https://github.com/rafapolo/chao", "relation": "isSupplementTo", "resource_type": "software" },
+    { "identifier": "https://rafapolo.github.io/chao/", "relation": "isDocumentedBy" },
+    { "identifier": "10.3390/ijgi8110513", "relation": "cites", "resource_type": "publication-article" },
+    { "identifier": "10.3390/rs12172735", "relation": "cites", "resource_type": "publication-article" },
+    { "identifier": "10.48650/DCE3-JJ97", "relation": "isDerivedFrom", "resource_type": "dataset" }
+  ]
+}

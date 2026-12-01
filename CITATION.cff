@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "Se usar o Chão, cite-o com estes dados e cite também a fonte original de cada número (docs/licencas.md)."
+title: "Chão: o campo brasileiro, município a município (1974–2025)"
+type: dataset
+abstract: >-
+  Mapa e séries por município do campo brasileiro: o que se planta e se cria de 1974 a 2025,
+  a terra, o crédito, o clima, o desmatamento e quem vive do campo, a partir de bases públicas.
+authors:
+  - alias: rafapolo
+version: "2026.10.26"
+repository-code: "https://github.com/rafapolo/chao"
+url: "https://rafapolo.github.io/chao/"
+keywords:
+  - agropecuária
+  - Brasil
+  - municípios
+  - uso da terra
+  - crédito rural
+  - desmatamento
+  - dados abertos
+references:
+  - type: article
+    title: "TerraBrasilis: A Spatial Data Analytics Infrastructure for Large-Scale Thematic Mapping"
+    authors:
+      - family-names: Assis
+        given-names: "L. F. F. G."
+      - family-names: Ferreira
+        given-names: "K. R."
+      - family-names: Vinhas
+        given-names: "L."
+      - family-names: Maurano
+        given-names: "L."
+      - family-names: Almeida
+        given-names: "C."
+      - family-names: Carvalho
+        given-names: "A."
+      - family-names: Rodrigues
+        given-names: "J."
+      - family-names: Maciel
+        given-names: "A."
+      - family-names: Camargo
+        given-names: "C."
+    journal: "ISPRS International Journal of Geo-Information"
+    volume: 8
+    year: 2019
+    doi: 10.3390/ijgi8110513
+  - type: article
+    title: "Reconstructing Three Decades of Land Use and Land Cover Changes in Brazilian Biomes with Landsat Archive and Earth Engine"
+    authors:
+      - family-names: Souza
+        given-names: "Carlos M."
+      - name: "et al. (33 autores; ver o DOI)"
+    journal: "Remote Sensing"
+    volume: 12
+    year: 2020
+    doi: 10.3390/rs12172735
+  - type: data
+    title: "Brazil soy supply chain (Trase)"
+    authors:
+      - name: "Trase"
+    doi: 10.48650/DCE3-JJ97
