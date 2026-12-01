@@ -15,11 +15,11 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  publica:
+  # o build e o deploy em jobs separados, como no exemplo oficial: no mesmo job o
+  # deploy-pages procurava o artefato logo depois do upload e às vezes não o achava
+  # ("No artifacts named github-pages", 2026-12-01, duas vezes seguidas)
+  monta:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -39,5 +39,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+  publica:
+    needs: monta
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v4
