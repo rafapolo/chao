@@ -85,6 +85,8 @@ PRODES e DETER batem; a diferença é uma TI repetida, que lá soma duas vezes e
 Tempo no beelink, medido em 2026-12-01 com 4 threads e 8 GB: 12 s (40 CARs), 13 s (200), 15 s
 (1.000 CARs de MT, PA e RJ; 17 s com as saídas). Quase tudo é fixo (a varredura das camadas); cada
 1.000 imóveis a mais custa perto de 3 s.
+Os mesmos 999 imóveis devolvidos como polígono (o traces.geojson lido de volta) levam 15 s e dão as
+mesmas áreas (diferença máxima 0,05 ha, das 6 casas decimais).
 """
 import argparse
 import csv
@@ -712,7 +714,9 @@ def traces(itens):
     for i in itens:
         if i["geom"] is None:
             continue
-        prop = {"ProductionPlace": i["id"], "ProducerCountry": "BR"}
+        # nunca o CPF/CNPJ no arquivo que vai à UE: o id desempatado de le_csv o traz
+        lugar = i["car"] if i["tipo"] == "car" else i["id"]
+        prop = {"ProductionPlace": "item" if so_doc(lugar) else lugar, "ProducerCountry": "BR"}
         if i["produtor"]:
             prop["ProducerName"] = i["produtor"]
         if i["ponto"]:
